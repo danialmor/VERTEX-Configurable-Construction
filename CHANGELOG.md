@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.2.3 — 2026-12-11 — VERTEX project identity
+
+- Added DimProject-compatible project codes (3–6 Latin digits).
+- Unique code validation, persistent assignment and code display in the project selector and viewport.
+- Preserved internal IDs, existing progress and legacy imports without inventing registered codes.
+- Added a local code-based integration API for future VERTEX connection.
+
 ## 0.2.2 — 2026-12-11 — Collapsible side panels
 
 - Independent left and right side panel collapse and expansion.
