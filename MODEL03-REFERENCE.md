@@ -1,5 +1,5 @@
-# Model 03 — Reference Cutaway (proposed)
-Status: reference specification only; model asset not yet generated or approved. Do not list as a selectable completed model before asset validation.
+# Model 03 — Reference Cutaway
+Status: Hunyuan 3D v3.1 Pro generated an original textured GLB. Repository import initiated; visual approval and stage integration remain pending. Do not list as a selectable completed model before asset validation.
 
 ## Visual target
 Owner reference supplied December 11, 2026: wide residential architectural cutaway with exactly seven upper residential floors, one ground/pilotis level and three basement parking/service floors. Preserve existing Model 01 and Model 02. Do not replace the target with a generic primitive building or a flat image. The visible front and side composition, scale relationships, materials and details are acceptance criteria. Hidden sides and dimensions cannot be determined precisely from one image; document assumptions and obtain approval if exact geometry is needed.
@@ -16,5 +16,9 @@ Owner reference supplied December 11, 2026: wide residential architectural cutaw
 ## Deliverables and validation
 Use an image-to-3D tool for reference reconstruction if available (fal Hunyuan 3D / Pixal3D / Tripo candidates, not yet tested). Check mesh integrity and texture fidelity against the reference. A generated single mesh is not a construction simulator. Split/remodel in Blender as needed, with separate named glTF nodes for site, excavation, retention, foundation, each structural level, walls, frames, mechanical, electrical, individual finishes, stair, lift, parking, courtyard, facade, glazing, fit-out and roof. Use existing VERTEX activity IDs, including structure:B3/B2/B1/G/L1…L7; retain local project identifiers. Make reusable level modules for configurable floor counts. Use fixed origin, metre-scale geometry, shared PBR materials, GLB with embedded textures, and optimize for tablet WebGL. Integrate only after visual review and stage visibility checks. Do not claim exact 3D reconstruction or photorealistic parity solely from a successful mesh-generation call.
 
-## Current blocker
-No image-to-3D plugin connection confirmed. No new GLB or finished model has been generated. No runtime, project data, or model library changes in this specification-only commit.
+## Generated asset and import
+- Engine: Hunyuan 3D v3.1 Pro; Normal mode, PBR enabled, target 500,000 faces.
+- Original generated GLB: 65,230,784 bytes; preview PNG: 196,198 bytes (provider-reported).
+- Destination: `assets/models/model-03/model.glb`, `preview.png`, `asset.json`.
+- GitHub Actions workflow `Import Model 03 asset` downloads, validates GLB header/JSON and PNG signature, computes SHA-256, records mesh/node/material counts and commits the binaries to main. Run: https://github.com/danialmor/VERTEX-Configurable-Construction/actions/runs/48742386445.
+- Upload completion must be verified from the workflow and resulting repository commit. No application release or model selection has been changed. Independent stage components, geometric accuracy and actual browser appearance are not yet verified.
