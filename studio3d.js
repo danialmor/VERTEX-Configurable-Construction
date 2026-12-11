@@ -62,14 +62,14 @@ function partitions(parts,p,s){
  }}}
  return result;
 }
-function clearGroup(g){if(!g)return;for(const o of [...g.children]){if(o.geometry)o.geometry.dispose();g.remove(o)}}
+function clearGroup(g){if(!g)return;for(const o of [...g.children]){o.traverse(n=>{if(n.geometry)n.geometry.dispose()});g.remove(o)}}
 function createMesh(data){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.positions,3));g.setAttribute('normal',new T.Float32BufferAttribute(data.normals,3));g.setAttribute('color',new T.Float32BufferAttribute(data.colors,3));g.setAttribute('uv',new T.Float32BufferAttribute(data.uv,2));g.computeBoundingSphere();const m=new T.Mesh(g,materials[data.name]);const solid=!['glass','xray','future','emissive'].includes(data.name);m.castShadow=solid;m.receiveShadow=solid;m.userData.kind=data.name;return m}
 function rebuild(s){
- const data=window.VERTEX3D.exportGeometry(s);profile=data.profile;clearGroup(group);clearGroup(lights);const bins=partitions(data.parts,profile,s);for(const d of bins.values())group.add(createMesh(d));
+ const data=window.VERTEX3D.exportGeometry(s);profile=data.profile;clearGroup(group);clearGroup(lights);if(data.layers?.length){for(const layer of data.layers){const node=new T.Group();node.name=layer.id;node.userData.layerId=layer.id;const parts=layer.ranges.map(([a,b],i)=>data.parts[i].subarray(a,b));const bins=partitions(parts,profile,{...s,trade:{}});for(const d of bins.values())node.add(createMesh(d));group.add(node)}}else{const bins=partitions(data.parts,profile,s);for(const d of bins.values())group.add(createMesh(d))}
  const {width:W,depth:D,height:H}=profile;const low=-s.p.basements*H-1.68,high=Math.max(0,...s.levels.map(l=>(l.n+1)*H))+3.5,center=V(W/2,(high+low)/2,D/2),span=Math.max(W+8,D+8,high-low);
  ground.position.set(W/2,low-.08,D/2);ground.scale.set(span*4,span*4,1);
  sun.target.position.copy(center);sun.position.copy(center).add(V(-.58,.95,.72).normalize().multiplyScalar(span*2));sun.target.updateMatrixWorld();Object.assign(sun.shadow.camera,{left:-span*.84,right:span*.84,top:span*.84,bottom:-span*.84,near:.1,far:span*4.5});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.035;
- if(s.trade.elec&&s.trade.paint){const levels=s.shown.filter(l=>l.n>=0),step=Math.max(1,Math.ceil(levels.length/5));for(let i=0;i<levels.length;i+=step){const l=levels[i],lamp=new T.PointLight(0xffc184,23,5.4,2);lamp.position.set(W*.87,l.n*H+H-.52,D-1.8);lights.add(lamp)}}
+ if(s.trade.elec&&s.trade.paint){const levels=s.shown.filter(l=>l.n>=0&&(s.p.modelProfile!=='layered'||s.layerIds?.includes('m4:elec:'+l.id+':light-fixtures'))),step=Math.max(1,Math.ceil(levels.length/5));for(let i=0;i<levels.length;i+=step){const l=levels[i],lamp=new T.PointLight(0xffc184,23,5.4,2);lamp.position.set(W*.87,l.n*H+H-.52,D-1.8);lights.add(lamp)}}
  renderer.shadowMap.needsUpdate=true;
 }
 function init(s){
@@ -98,7 +98,7 @@ function labels(s,w,h){
 }
 function render(s){
  const w=s.host.clientWidth,h=s.host.clientHeight;if(!w||!h)return;
- const next=JSON.stringify([s.p.basements,s.p.modelProfile,s.p.pilotis,s.levels.map(l=>l.id),s.shown.map(l=>l.id),s.trade,s.exc,s.ret,s.found,s.xray,s.ghost]);if(next!==signature){rebuild(s);signature=next}
+ const next=JSON.stringify([s.p.basements,s.p.modelProfile,s.p.pilotis,s.levels.map(l=>l.id),s.shown.map(l=>l.id),s.trade,s.exc,s.ret,s.found,s.xray,s.ghost,s.layerIds]);if(next!==signature){rebuild(s);signature=next}
  const {width:W,depth:D,height:H}=profile,all=s.full||s.ghost?s.levels:s.shown,high=Math.max(0,...all.map(l=>(l.n+1)*H))+(s.full||s.trade.roof?3.5:1),low=-s.p.basements*H-1.70,center=V(W/2,(high+low)/2,D/2),eye=V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),right=V(0,1,0).cross(eye).normalize(),up=eye.clone().cross(right);
  let mx=0,my=0;for(let x of [-2,W+2])for(let y of [low,high])for(let z of [-2,D+2]){const v=V(x,y,z).sub(center);mx=Math.max(mx,Math.abs(v.dot(right)));my=Math.max(my,Math.abs(v.dot(up)))}
  const aspect=w/h,scale=1.12,sy=Math.max(my,mx/aspect)*scale/s.zoom,sx=sy*aspect;
@@ -110,7 +110,7 @@ function hide(){if(canvas)canvas.style.display='none';if(overlay)overlay.style.d
 window.VERTEXStudio={
  draw(s){if(failed)return false;try{if(!renderer)init(s);last=s;render(s);canvas.style.display='block';overlay.style.display='block';host.classList.add('studio-active');s.old.style.display='none';return true}catch(e){console.error('Architectural Studio unavailable',e);failed=true;failureReason=String(e?.message||e);hide();return false}},
  hide,reset(){az=-.38;el=.28},png(){return canvas?.style.display==='block'?canvas.toDataURL('image/png'):null},
- stats(){return {renderer:'Three.js r160',active:!!canvas&&canvas.style.display==='block'&&!failed,error:failureReason,meshCount:group?.children.length||0,triangles:renderer?.info.render.triangles||0}},
+ stats(){return {renderer:'Three.js r160',active:!!canvas&&canvas.style.display==='block'&&!failed,error:failureReason,meshCount:group?.children.length||0,layerCount:group?.children.filter(o=>o.userData.layerId).length||0,layerIds:group?.children.filter(o=>o.userData.layerId).map(o=>o.userData.layerId)||[],triangles:renderer?.info.render.triangles||0}},
  buildForTest(parts,p,s){return [...partitions(parts,p,s).values()].map(g=>({kind:g.name,vertices:g.positions.length/3,finite:g.positions.every(Number.isFinite)&&g.normals.every(Number.isFinite)&&g.colors.every(Number.isFinite)&&g.uv.every(Number.isFinite)}))}
 };
 if(typeof window.draw==='function')window.draw();
