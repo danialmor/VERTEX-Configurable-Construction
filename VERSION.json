@@ -1,7 +1,16 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.4.3",
+      "date": "2026-12-11",
+      "title": "Correct horizontal model rotation",
+      "changes": [
+        "Reversed horizontal drag rotation in Architectural Studio and Standard WebGL so the model follows left/right pointer movement.",
+        "Preserved vertical rotation, scroll zoom, zoom buttons, 2D panning and saved project progress."
+      ]
+    },
     {
       "version": "0.4.2",
       "date": "2026-12-11",
