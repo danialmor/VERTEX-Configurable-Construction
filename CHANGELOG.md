@@ -2,6 +2,11 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.4.1 — 2026-12-11 — Reversed model scroll zoom
+
+- Reversed mouse-wheel and trackpad scroll zoom in Studio, Standard WebGL and the original 2D view: scroll down to zoom in, scroll up to zoom out.
+- Kept the plus/minus zoom buttons, rotation and saved project progress unchanged.
+
 ## 0.4.0 — 2026-12-11 — Rebuilt residential architecture
 
 - Rebuilt Residential X-Ray profile with wider illustrative 32 × 14 m footprint and eight structural bays.
