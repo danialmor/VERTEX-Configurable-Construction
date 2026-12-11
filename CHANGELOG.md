@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.5.0 — 2026-12-11 — Model library and project settings
+
+- Added a dedicated Settings dialog with a model library and per-project model selection.
+- Named and preserved the existing Residential X-Ray geometry as Model 01.
+- Added Model 02 — Twin-Wing Terraces, with two wings, recessed circulation core, alternating balcony depths and roof terraces.
+- Retained existing Compact Residence and Glass Residence options and saved project progress when switching models.
+
 ## 0.4.3 — 2026-12-11 — Correct horizontal model rotation
 
 - Reversed horizontal drag rotation in Architectural Studio and Standard WebGL so the model follows left/right pointer movement.
