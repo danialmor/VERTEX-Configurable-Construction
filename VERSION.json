@@ -1,7 +1,18 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.2.3",
+      "date": "2026-12-11",
+      "title": "VERTEX project identity",
+      "changes": [
+        "Added DimProject-compatible project codes (3–6 Latin digits).",
+        "Unique code validation, persistent assignment and code display in the project selector and viewport.",
+        "Preserved internal IDs, existing progress and legacy imports without inventing registered codes.",
+        "Added a local code-based integration API for future VERTEX connection."
+      ]
+    },
     {
       "version": "0.2.2",
       "date": "2026-12-11",
