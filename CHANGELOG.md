@@ -9,6 +9,8 @@ All notable changes to VERTEX Configurable Construction are recorded here. Dates
 - Finished-building preview is separate from actual project progress.
 - Preserved project codes, activity sequence, saved state and original 2D fallback.
 
+- Added optional directional shadow mapping, grain materials and warm interior illumination.
+
 ## 0.2.3 — 2026-12-11 — VERTEX project identity
 
 - Added DimProject-compatible project codes (3–6 Latin digits).
