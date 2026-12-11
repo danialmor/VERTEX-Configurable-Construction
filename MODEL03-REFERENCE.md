@@ -1,5 +1,5 @@
 # Model 03 — Reference Cutaway
-Status: Hunyuan 3D v3.1 Pro generated an original textured GLB. Repository import initiated; visual approval and stage integration remain pending. Do not list as a selectable completed model before asset validation.
+Status: Hunyuan 3D v3.1 Pro generated an original textured GLB. Original binary upload verified (commit 805ba82); visual approval and stage integration remain pending. Do not list as a selectable completed model before asset validation.
 
 ## Visual target
 Owner reference supplied December 11, 2026: wide residential architectural cutaway with exactly seven upper residential floors, one ground/pilotis level and three basement parking/service floors. Preserve existing Model 01 and Model 02. Do not replace the target with a generic primitive building or a flat image. The visible front and side composition, scale relationships, materials and details are acceptance criteria. Hidden sides and dimensions cannot be determined precisely from one image; document assumptions and obtain approval if exact geometry is needed.
@@ -21,4 +21,4 @@ Use an image-to-3D tool for reference reconstruction if available (fal Hunyuan 3
 - Original generated GLB: 65,230,784 bytes; preview PNG: 196,198 bytes (provider-reported).
 - Destination: `assets/models/model-03/model.glb`, `preview.png`, `asset.json`.
 - GitHub Actions workflow `Import Model 03 asset` downloads, validates GLB header/JSON and PNG signature, computes SHA-256, records mesh/node/material counts and commits the binaries to main. Run: https://github.com/danialmor/VERTEX-Configurable-Construction/actions/runs/48742386445.
-- Upload completion must be verified from the workflow and resulting repository commit. No application release or model selection has been changed. Independent stage components, geometric accuracy and actual browser appearance are not yet verified.
+- Upload verified via successful Actions run, push logs and asset.json. The GLB contains one mesh, one node, one material and three images. Version 0.5.2 adds a separate preview-only Settings card and original GLB viewer. Vertical reveal uses a clipping plane; this does not create independent construction layers. Independent stage components, geometric accuracy and actual browser appearance are not yet verified.
