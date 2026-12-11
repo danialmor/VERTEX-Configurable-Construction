@@ -216,6 +216,38 @@ function floor(l,p,t,xray,ghost=false){if(p.modelProfile==='terrace'&&l.n>=0){te
  referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top);
 }
 function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];target=geometry;site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);for(const l of s.shown)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
+/* Labels are anchored in world coordinates, projected each frame. No edge pins. */
+function labelAnchors(s,p){
+ const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=s.shown||[],above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
+ if(s.labels)for(const l of levels)items.push({text:l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:'#a9c8dd',kind:'level'});
+ if(!s.callouts)return items;
+ const push=(text,on,pos,color)=>{if(on)items.push({text,pos,color,kind:'system'})};
+ push('Excavation',s.exc,[-.65,low*.45-.15,D+.35],'#dba36a');
+ push('Retention',s.ret,[-.2,low*.67-.05,D-.25],'#dba36a');
+ push('Foundation',s.found,[W*.25,low-.35,D+.12],'#b4a1ea');
+ push('Structure',levels.length>0,[W*.40,y,D+.13],'#69d5ff');
+ push('Facade',t.facade&&above.length,[W*.10,y+H*.5,D+.50],'#b9d4e7');
+ push('Mechanical',t.mech&&above.length,[W*.30,top-H*.52,D-.38],'#64c8f2');
+ push('Electrical',t.elec&&above.length,[W*.39,y-H*.60,D+.22],'#f4cf67');
+ push('Finishes',t.paint&&above.length,[W*.86,top-H*.55,D-.85],'#dfb6f4');
+ push('Interiors',t.decor&&above.length,[W*.89,y-H*.55,D-.65],'#d1c6a9');
+ push('Elevator',t.lift&&above.length,[W*(s.p.modelProfile==='terrace'?.52:.67),y+H*.45,D+.85],'#8edbff');
+ push('Roof garden',t.roof&&above.length,[W*.57,top+.65,D*.55],'#94ce93');
+ push('Landscaping',t.yard,[W*.78,.35,D+1.1],'#94ce93');
+ return items;
+}
+function projectedLabels(s,p,project,w,h){
+ const result=[],occupied=[];
+ for(const a of labelAnchors(s,p)){
+  const [px,py]=project(a.pos);if(!Number.isFinite(px)||!Number.isFinite(py))continue;
+  const bw=a.kind==='level'?26:Math.max(46,a.text.length*5.9+13),bh=a.kind==='level'?16:20,x=px-bw/2,y=py-bh/2;
+  if(x<3||x+bw>w-3||y<60||y+bh>h-3)continue;
+  if(occupied.some(b=>x<b.x+b.w+3&&x+bw+3>b.x&&y<b.y+b.h+3&&y+bh+3>b.y))continue;
+  const b={...a,x,y,w:bw,h:bh};occupied.push(b);result.push(b);
+ }
+ return result;
+}
+
 function shader(type,src){let a=gl.createShader(type);gl.shaderSource(a,src);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a}
 function init(host,old){canvas=document.createElement('canvas');canvas.id='webglModel';canvas.setAttribute('aria-label','Rotatable 3D construction model');gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw Error('WebGL unavailable');
  const vs='attribute vec3 p,n,c;attribute float g;uniform vec3 center,right,up,eye;uniform vec2 size,offset;varying vec3 col,world,norm;varying float grain;void main(){vec3 v=p-center;gl_Position=vec4(dot(v,right)/size.x+offset.x,dot(v,up)/size.y+offset.y,-dot(v,eye)/250.0,1.0);col=c;norm=n;world=p;grain=g;}';
@@ -257,7 +289,7 @@ function render(s){const host=s.host,w=host.clientWidth,h=host.clientHeight;if(!
  gl.viewport(0,0,cw,ch);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);setShadowUniforms(s);
  for(const [name,v] of [['center',center],['right',right],['up',up],['eye',eye]])gl.uniform3fv(gl.getUniformLocation(program,name),v);gl.uniform2f(gl.getUniformLocation(program,'size'),sx,sy);gl.uniform2f(gl.getUniformLocation(program,'offset'),2*s.panX/w,-2*s.panY/h-.04);
  gl.disable(gl.BLEND);gl.depthMask(true);drawBuffer(solidBuffer,solidCount,1);if(glassCount){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBuffer(glassBuffer,glassCount,.36);gl.depthMask(true);gl.disable(gl.BLEND)}if(ghostCount){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawBuffer(ghostBuffer,ghostCount,.10);gl.depthMask(true);gl.disable(gl.BLEND)}
- const labelHost=document.getElementById('webglLabels');if(labelHost){labelHost.replaceChildren();if(s.labels)for(const l of s.shown){let v=sub([W+.25,(l.n+.48)*H,D+.1],center),px=(dot(v,right)/sx+2*s.panX/w+1)*w/2,py=(1-dot(v,up)/sy+2*s.panY/h+.04)*h/2;if(px<0||px>w-20||py<0||py>h)continue;let e=document.createElement('span');e.textContent=l.id;e.style.cssText='position:absolute;left:'+px+'px;top:'+py+'px;color:#b9e8ff;font:600 10px system-ui;pointer-events:none;background:#0b111bbb;padding:2px 4px;border-radius:3px';labelHost.append(e)}}
+ const labelHost=document.getElementById('webglLabels');if(labelHost){labelHost.replaceChildren();const project=pos=>{let v=sub(pos,center);return [(dot(v,right)/sx+2*s.panX/w+1)*w/2,(1-dot(v,up)/sy+2*s.panY/h+.04)*h/2]};for(const l of projectedLabels(s,{width:W,depth:D,height:H},project,w,h)){const e=document.createElement('span');e.className='model-tag '+l.kind;e.textContent=l.text;e.style.cssText='position:absolute;left:'+l.x+'px;top:'+l.y+'px;width:'+l.w+'px;height:'+l.h+'px;color:'+l.color+';border-color:'+l.color+'55';labelHost.append(e)}}
 }
-window.VERTEX3D={draw(s){if(failed)return false;try{if(!gl){init(s.host,s.old);let labels=document.createElement('div');labels.id='webglLabels';labels.style.cssText='position:absolute;inset:0;pointer-events:none';s.host.insertBefore(labels,canvas.nextSibling)}last=s;render(s);s.old.style.display='none';canvas.style.display='block';document.getElementById('webglLabels').style.display='block';return true}catch(e){console.error('VERTEX WebGL:',e);failed=true;if(canvas)canvas.style.display='none';s.old.style.display='';return false}},hide(){if(canvas)canvas.style.display='none';const l=document.getElementById('webglLabels');if(l)l.style.display='none';if(last)last.old.style.display=''},reset(){az=-.38;el=.32},png(){return canvas?.style.display==='block'?canvas.toDataURL('image/png'):null},stats(){return {solidTriangles:solidCount/3,ghostTriangles:ghostCount/3,glassTriangles:glassCount/3}},exportGeometry(s){const parts=build(s);return {parts:parts.map(a=>new Float32Array(a)),profile:{width:W,depth:D,height:H},stride:10}},buildForTest(s){return build(s).map(a=>({vertices:a.length/10,finite:a.every(Number.isFinite)}))}};
+window.VERTEX3D={draw(s){if(failed)return false;try{if(!gl){init(s.host,s.old);let labels=document.createElement('div');labels.id='webglLabels';labels.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';s.host.insertBefore(labels,canvas.nextSibling)}last=s;render(s);s.old.style.display='none';canvas.style.display='block';document.getElementById('webglLabels').style.display='block';return true}catch(e){console.error('VERTEX WebGL:',e);failed=true;if(canvas)canvas.style.display='none';s.old.style.display='';return false}},hide(){if(canvas)canvas.style.display='none';const l=document.getElementById('webglLabels');if(l)l.style.display='none';if(last)last.old.style.display=''},reset(){az=-.38;el=.32},png(){return canvas?.style.display==='block'?canvas.toDataURL('image/png'):null},stats(){return {solidTriangles:solidCount/3,ghostTriangles:ghostCount/3,glassTriangles:glassCount/3}},projectedLabels,labelAnchors,exportGeometry(s){const parts=build(s);return {parts:parts.map(a=>new Float32Array(a)),profile:{width:W,depth:D,height:H},stride:10}},buildForTest(s){return build(s).map(a=>({vertices:a.length/10,finite:a.every(Number.isFinite)}))}};
 })();
