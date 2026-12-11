@@ -98,7 +98,7 @@ function labels(s,w,h){
 }
 function render(s){
  const w=s.host.clientWidth,h=s.host.clientHeight;if(!w||!h)return;
- const next=JSON.stringify([s.p.basements,s.p.modelProfile,s.p.pilotis,s.levels.map(l=>l.id),s.shown.map(l=>l.id),s.trade,s.exc,s.ret,s.found,s.xray,s.ghost,s.layerIds]);if(next!==signature){rebuild(s);signature=next}
+ const next=JSON.stringify([s.p.basements,s.p.modelProfile,s.p.pilotis,s.levels.map(l=>l.id),s.shown.map(l=>l.id),s.trade,s.exc,s.ret,s.found,s.xray,s.ghost,s.layerIds,s.previewMode]);if(next!==signature){rebuild(s);signature=next}
  const {width:W,depth:D,height:H}=profile,all=s.full||s.ghost?s.levels:s.shown,high=Math.max(0,...all.map(l=>(l.n+1)*H))+(s.full||s.trade.roof?3.5:1),low=-s.p.basements*H-1.70,center=V(W/2,(high+low)/2,D/2),eye=V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),right=V(0,1,0).cross(eye).normalize(),up=eye.clone().cross(right);
  let mx=0,my=0;for(let x of [-2,W+2])for(let y of [low,high])for(let z of [-2,D+2]){const v=V(x,y,z).sub(center);mx=Math.max(mx,Math.abs(v.dot(right)));my=Math.max(my,Math.abs(v.dot(up)))}
  const aspect=w/h,scale=1.12,sy=Math.max(my,mx/aspect)*scale/s.zoom,sx=sy*aspect;
