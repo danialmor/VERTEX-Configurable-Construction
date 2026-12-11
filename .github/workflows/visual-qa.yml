@@ -1,0 +1,61 @@
+name: 3D browser visual QA
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'model3d.js', 'studio3d.js', 'vendor/**', '.github/workflows/visual-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - name: Render finished building using WebGL
+        run: |
+          mkdir -p visual-qa
+          python3 -m http.server 8765 > /tmp/vertex-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const browser = await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+          const page = await browser.newPage({viewport:{width:1366,height:900},deviceScaleFactor:1});
+          const errors=[];
+          page.on('pageerror', e=>errors.push(e.message));
+          page.on('console', m=>{if(m.type()==='error'||m.type()==='warning') console.log(m.type()+': '+m.text())});
+          try {
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+            await page.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:30000});
+            const before=await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState()));
+            await page.locator('#finishedPreview').click();
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().triangles>50000,{},{timeout:30000});
+            const info=await page.evaluate(()=>({studio:window.VERTEXStudio.stats(),version:document.querySelector('#appVersion').textContent,state:JSON.stringify(window.VERTEXConstruction.getState())}));
+            assert.equal(info.state,before,'preview must not mutate progress');
+            assert.equal(info.studio.active,true,'Studio must be the actual renderer');
+            assert.equal(info.version,'v0.4.0');
+            await page.screenshot({path:'visual-qa/finished-desktop.png',fullPage:true});
+            await page.locator('#studioModel').screenshot({path:'visual-qa/finished-model.png'});
+            await page.locator('#finishedPreview').click();
+            assert.equal(await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState())),before);
+            await page.setViewportSize({width:820,height:1180});
+            await page.locator('#finishedPreview').click();
+            await page.screenshot({path:'visual-qa/finished-tablet.png',fullPage:true});
+            assert.deepEqual(errors,[]);
+            fs.writeFileSync('visual-qa/result.json',JSON.stringify({studio:info.studio,version:info.version,errors},null,2));
+          } finally {
+            await browser.close();
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertex-visual-qa
+          path: visual-qa/
+          if-no-files-found: warn
