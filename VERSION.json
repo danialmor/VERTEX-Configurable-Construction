@@ -1,7 +1,18 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-11",
+      "title": "Architectural Studio renderer",
+      "changes": [
+        "Added locally hosted Three.js r160 renderer with physically based surface materials, studio lighting, shadows and reflective glazing.",
+        "Added procedural concrete, soil, stone, metal, timber, foliage and fabric textures with surface bump detail.",
+        "Added translucent structural X-Ray sections and reference-style system callouts.",
+        "Added Studio / Standard renderer selection, with native 3D and original 2D fallback. Preserved project progress and the finished-building preview."
+      ]
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-11",
