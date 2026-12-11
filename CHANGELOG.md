@@ -2,6 +2,11 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.4.3 — 2026-12-11 — Correct horizontal model rotation
+
+- Reversed horizontal drag rotation in Architectural Studio and Standard WebGL so the model follows left/right pointer movement.
+- Preserved vertical rotation, scroll zoom, zoom buttons, 2D panning and saved project progress.
+
 ## 0.4.2 — 2026-12-11 — Fixed-height workspace and collapsible activity groups
 
 - Construction sequence groups now expand and collapse independently, with completed/total counters and an automatically open current activity group.
