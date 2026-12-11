@@ -1,7 +1,18 @@
 {
-  "version": "0.4.3",
+  "version": "0.5.0",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.5.0",
+      "date": "2026-12-11",
+      "title": "Model library and project settings",
+      "changes": [
+        "Added a dedicated Settings dialog with a model library and per-project model selection.",
+        "Named and preserved the existing Residential X-Ray geometry as Model 01.",
+        "Added Model 02 — Twin-Wing Terraces, with two wings, recessed circulation core, alternating balcony depths and roof terraces.",
+        "Retained existing Compact Residence and Glass Residence options and saved project progress when switching models."
+      ]
+    },
     {
       "version": "0.4.3",
       "date": "2026-12-11",
