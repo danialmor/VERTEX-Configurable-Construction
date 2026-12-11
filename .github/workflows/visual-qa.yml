@@ -71,7 +71,7 @@ jobs:
             await page.locator('#finishedPreview').click();
             assert.equal(await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState())),before);
             await page.locator('#settingsOpen').click();
-            assert.equal(await page.locator('#modelLibrary img.model-preview').count(),4,'Each model must have its own geometry preview');
+            assert.equal(await page.locator('#modelLibrary img.model-preview').count(),5,'Each model must have its own geometry preview');
             await page.waitForFunction(()=>[...document.querySelectorAll('#modelLibrary img.model-preview')].every(i=>i.complete&&i.naturalWidth===440));
             await page.screenshot({path:'visual-qa/model-library.png',fullPage:true});
             await page.locator('#modelLibrary input[value="terrace"]').check();
