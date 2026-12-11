@@ -1,7 +1,18 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.5.1",
+      "date": "2026-12-11",
+      "title": "Integrated model background, moving tags and model previews",
+      "changes": [
+        "Matched the Studio canvas background to the dark dashboard using transparent rendering.",
+        "Replaced edge-pinned callouts and connector lines with compact, world-anchored tags that follow rotation and zoom.",
+        "Added completed-building previews generated from the real geometry of all four model profiles in Settings.",
+        "Preserved model geometry, project codes, saved progress, and rotation and zoom controls."
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-12-11",
