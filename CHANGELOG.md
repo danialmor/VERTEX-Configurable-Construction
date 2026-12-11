@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.3.1 — 2026-12-11 — Architectural Studio renderer
+
+- Added locally hosted Three.js r160 renderer with physically based surface materials, studio lighting, shadows and reflective glazing.
+- Added procedural concrete, soil, stone, metal, timber, foliage and fabric textures with surface bump detail.
+- Added translucent structural X-Ray sections and reference-style system callouts.
+- Added Studio / Standard renderer selection, with native 3D and original 2D fallback. Preserved project progress and the finished-building preview.
+
 ## 0.3.0 — 2026-12-11 — Detailed architectural cutaway
 
 - Upgraded native WebGL geometry with detailed facade, translucent glazing, exposed structure, MEP, stairs, elevator, furniture, parking vehicles, roof garden and site details.
