@@ -39,7 +39,7 @@ jobs:
             const info=await page.evaluate(()=>({studio:window.VERTEXStudio.stats(),version:document.querySelector('#appVersion').textContent,state:JSON.stringify(window.VERTEXConstruction.getState())}));
             assert.equal(info.state,before,'preview must not mutate progress');
             assert.equal(info.studio.active,true,'Studio must be the actual renderer');
-            assert.equal(info.version,'v0.4.0');
+            assert.equal(info.version,'v'+JSON.parse(fs.readFileSync('VERSION.json','utf8')).version);
             await page.screenshot({path:'visual-qa/finished-desktop.png',fullPage:true});
             await page.locator('#studioModel').screenshot({path:'visual-qa/finished-model.png'});
             await page.locator('#finishedPreview').click();
