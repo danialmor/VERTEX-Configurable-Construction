@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.6.0 — 2026-12-11 — Model 04 — Layered Construction
+
+- Added Model 04 as a separate configurable architectural cutaway with named construction geometry for every component and applicable floor.
+- Added 416 independent work packages for the reference configuration of 3 basements, pilotis and 7 upper floors; floor counts remain configurable.
+- Added separate courtyard and roof garden layers, individual structural components, per-floor finishes, mechanical and electrical subcomponents, and basement services.
+- Added non-destructive layer visibility controls in finished-building preview and named scene groups in Studio. Existing models and project identities are retained; Model 04 has distinct progress IDs.
+
 ## 0.5.2 — 2026-12-11 — Model 03 original asset preview
 
 - Added Model 03 — Reference Cutaway to Settings as a preview-only asset with its original preview image.
