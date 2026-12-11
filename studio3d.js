@@ -4,7 +4,7 @@ import * as T from './vendor/three.module.min.js';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const byId=id=>document.getElementById(id);
-let renderer,scene,camera,canvas,host,overlay,group,lights,ground,sun,env,materials,signature='',last,profile,failed=false,az=-.38,el=.28;
+let renderer,scene,camera,canvas,host,overlay,group,lights,ground,sun,env,materials,signature='',last,profile,failed=false,failureReason='',az=-.38,el=.28;
 const colors={soil:[.48,.31,.20],earth:[.62,.43,.28],concrete:[.65,.68,.70],wood:[.53,.37,.24],steel:[.37,.43,.47]};
 function noiseFactory(seed){let n=seed|0;return ()=>{n=(Math.imul(n,1664525)+1013904223)|0;return (n>>>0)/4294967296}}
 function texture(kind){
@@ -85,7 +85,7 @@ function init(s){
  host.insertBefore(canvas,s.old.nextSibling);overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.id='studioLabels';overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';host.append(overlay);
  let drag=null;canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,az,el];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;az=drag[2]+(e.clientX-drag[0])*.008;el=clamp(drag[3]+(e.clientY-drag[1])*.006,.10,1.12);if(last)render(last)});const stop=()=>drag=null;canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
  canvas.addEventListener('wheel',e=>{e.preventDefault();byId(e.deltaY<0?'plus':'minus')?.click()},{passive:false});canvas.addEventListener('dblclick',()=>byId('fit')?.click());
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;hide();if(typeof window.draw==='function')window.draw()});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;failureReason='WebGL context lost';hide();if(typeof window.draw==='function')window.draw()});
 }
 function labelElement(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text)e.textContent=text;overlay.append(e);return e}
 function labels(s,w,h){
@@ -119,9 +119,9 @@ function render(s){
 }
 function hide(){if(canvas)canvas.style.display='none';if(overlay)overlay.style.display='none';host?.classList.remove('studio-active')}
 window.VERTEXStudio={
- draw(s){if(failed)return false;try{if(!renderer)init(s);last=s;render(s);canvas.style.display='block';overlay.style.display='block';host.classList.add('studio-active');s.old.style.display='none';return true}catch(e){console.error('Architectural Studio unavailable',e);failed=true;hide();return false}},
+ draw(s){if(failed)return false;try{if(!renderer)init(s);last=s;render(s);canvas.style.display='block';overlay.style.display='block';host.classList.add('studio-active');s.old.style.display='none';return true}catch(e){console.error('Architectural Studio unavailable',e);failed=true;failureReason=String(e?.message||e);hide();return false}},
  hide,reset(){az=-.38;el=.28},png(){return canvas?.style.display==='block'?canvas.toDataURL('image/png'):null},
- stats(){return {renderer:'Three.js r160',meshCount:group?.children.length||0,triangles:renderer?.info.render.triangles||0}},
+ stats(){return {renderer:'Three.js r160',active:!!canvas&&canvas.style.display==='block'&&!failed,error:failureReason,meshCount:group?.children.length||0,triangles:renderer?.info.render.triangles||0}},
  buildForTest(parts,p,s){return [...partitions(parts,p,s).values()].map(g=>({kind:g.name,vertices:g.positions.length/3,finite:g.positions.every(Number.isFinite)&&g.normals.every(Number.isFinite)&&g.colors.every(Number.isFinite)&&g.uv.every(Number.isFinite)}))}
 };
 if(typeof window.draw==='function')window.draw();
