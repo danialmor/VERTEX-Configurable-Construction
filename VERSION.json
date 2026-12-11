@@ -1,7 +1,18 @@
 {
-  "version": "0.5.2",
+  "version": "0.6.0",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-11",
+      "title": "Model 04 — Layered Construction",
+      "changes": [
+        "Added Model 04 as a separate configurable architectural cutaway with named construction geometry for every component and applicable floor.",
+        "Added 416 independent work packages for the reference configuration of 3 basements, pilotis and 7 upper floors; floor counts remain configurable.",
+        "Added separate courtyard and roof garden layers, individual structural components, per-floor finishes, mechanical and electrical subcomponents, and basement services.",
+        "Added non-destructive layer visibility controls in finished-building preview and named scene groups in Studio. Existing models and project identities are retained; Model 04 has distinct progress IDs."
+      ]
+    },
     {
       "version": "0.5.2",
       "date": "2026-12-11",
