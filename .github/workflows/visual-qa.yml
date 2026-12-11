@@ -32,6 +32,25 @@ jobs:
           page.on('console', m=>{if(m.type()==='error'||m.type()==='warning') console.log(m.type()+': '+m.text())});
           try {
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+            const noPageScroll = async () => {
+              const metrics = await page.evaluate(() => ({
+                h:document.documentElement.scrollHeight, vh:window.innerHeight,
+                w:document.documentElement.scrollWidth, vw:window.innerWidth,
+                model:document.querySelector('#view').getBoundingClientRect().height
+              }));
+              assert.ok(metrics.h<=metrics.vh+1,'Page vertical overflow: '+JSON.stringify(metrics));
+              assert.ok(metrics.w<=metrics.vw+1,'Page horizontal overflow: '+JSON.stringify(metrics));
+              assert.ok(metrics.model>0,'Model viewport must remain visible');
+            };
+            await noPageScroll();
+            await page.locator('#expandGroups').click();
+            assert.ok(await page.locator('#tasks details').count()>1);
+            assert.equal(await page.locator('#tasks details:not([open])').count(),0);
+            await noPageScroll();
+            await page.locator('#collapseGroups').click();
+            assert.equal(await page.locator('#tasks details[open]').count(),0);
+            await page.locator('#tasks summary').first().click();
+            assert.equal(await page.locator('#tasks details[open]').count(),1);
             await page.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:30000});
             const before=await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState()));
             await page.locator('#finishedPreview').click();
@@ -44,6 +63,10 @@ jobs:
             await page.locator('#studioModel').screenshot({path:'visual-qa/finished-model.png'});
             await page.locator('#finishedPreview').click();
             assert.equal(await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState())),before);
+            await page.setViewportSize({width:820,height:1180});
+            await noPageScroll();
+            await page.setViewportSize({width:1180,height:650});
+            await noPageScroll();
             await page.setViewportSize({width:820,height:1180});
             await page.locator('#finishedPreview').click();
             await page.screenshot({path:'visual-qa/finished-tablet.png',fullPage:true});
