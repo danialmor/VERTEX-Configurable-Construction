@@ -4,7 +4,7 @@
 'use strict';
 const cache=new Map(),W=440,H=290;
 const trades=Object.fromEntries(['masonry','frames','rough','foam','mech','elec','tiles','ceramic','gypsum','knauf','stone','paint','roof','stairs','lift','parking','yard','facade','doors','decor'].map(x=>[x,true]));
-function sample(id){const p={modelProfile:id,basements:2,floors:5,pilotis:true},levels=[{id:'B2',n:-2},{id:'B1',n:-1},{id:'G',n:0},...Array.from({length:5},(_,i)=>({id:'L'+(i+1),n:i+1}))];return {p,levels,shown:levels,trade:trades,exc:true,ret:true,found:true,xray:true,ghost:false,full:true}}
+function sample(id){if(id==='layered'){const p={modelProfile:id,basements:3,floors:7,pilotis:true},levels=window.VERTEXLayered.levels(p),layerIds=window.VERTEXLayered.sequence(p).map(t=>t.id);return {p,levels,shown:levels,layerIds,trade:trades,exc:true,ret:true,found:true,xray:true,ghost:false,full:true}}const p={modelProfile:id,basements:2,floors:5,pilotis:true},levels=[{id:'B2',n:-2},{id:'B1',n:-1},{id:'G',n:0},...Array.from({length:5},(_,i)=>({id:'L'+(i+1),n:i+1}))];return {p,levels,shown:levels,trade:trades,exc:true,ret:true,found:true,xray:true,ghost:false,full:true}}
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const eye=[-.356,.305,.883],right=[.927,0,.374],up=[.114,.952,-.283],light=[-.42,.81,.41];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -26,6 +26,6 @@ function raster(triangles){
  }
  for(const t of triangles)if(t.alpha===1)draw(t);for(const t of triangles.filter(t=>t.alpha<1).sort((a,b)=>a.z-b.z))draw(t);return pixels;
 }
-function preview(id){if(cache.has(id))return cache.get(id);const g=window.VERTEX3D.exportGeometry(sample(id)),triangles=projectData(g),pixels=raster(triangles),c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');const image=ctx.createImageData(W,H);image.data.set(pixels);ctx.putImageData(image,0,0);const url=c.toDataURL('image/png');cache.set(id,url);return url}
-window.VERTEXModelPreview={render:preview,sample,buildForTest(id){const g=window.VERTEX3D.exportGeometry(sample(id)),ts=projectData(g),pixels=raster(ts);return {triangles:ts.length,pixels:pixels.length,finite:ts.every(t=>t.v.every(v=>v.every(Number.isFinite))),checksum:pixels.reduce((a,b,i)=>(a+Math.imul(i+1,b))>>>0,0)}}};
+function renderState(s){const g=window.VERTEX3D.exportGeometry(s),triangles=projectData(g),pixels=raster(triangles),c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');const image=ctx.createImageData(W,H);image.data.set(pixels);ctx.putImageData(image,0,0);return c}function preview(id){if(cache.has(id))return cache.get(id);const url=renderState(sample(id)).toDataURL('image/png');cache.set(id,url);return url}
+window.VERTEXModelPreview={render:preview,renderState,sample,buildForTest(id){const g=window.VERTEX3D.exportGeometry(sample(id)),ts=projectData(g),pixels=raster(ts);return {triangles:ts.length,pixels:pixels.length,finite:ts.every(t=>t.v.every(v=>v.every(Number.isFinite))),checksum:pixels.reduce((a,b,i)=>(a+Math.imul(i+1,b))>>>0,0)}}};
 })();
