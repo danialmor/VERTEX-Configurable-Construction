@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.3.0 — 2026-12-11 — Detailed architectural cutaway
+
+- Upgraded native WebGL geometry with detailed facade, translucent glazing, exposed structure, MEP, stairs, elevator, furniture, parking vehicles, roof garden and site details.
+- Three configurable building profiles: Residential X-Ray, Compact Residence and Glass Residence.
+- Finished-building preview is separate from actual project progress.
+- Preserved project codes, activity sequence, saved state and original 2D fallback.
+
 ## 0.2.3 — 2026-12-11 — VERTEX project identity
 
 - Added DimProject-compatible project codes (3–6 Latin digits).
