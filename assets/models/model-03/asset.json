@@ -1,0 +1,17 @@
+{
+  "id": "model-03",
+  "name": "Reference Cutaway",
+  "status": "generated-asset-not-stage-integrated",
+  "engine": "Hunyuan 3D v3.1 Pro",
+  "targetFaces": 500000,
+  "glb": "model.glb",
+  "preview": "preview.png",
+  "bytes": 65230784,
+  "sha256": "583e7fa38ecc6593f0afe34a129f588bdf259806727ee973043dcf79433c0628",
+  "previewSha256": "6a949aca8e501fd0b60d26f65b2736698a9156307dbf7b532e18c3c5767ee0e7",
+  "meshCount": 1,
+  "nodeCount": 1,
+  "materialCount": 1,
+  "imageCount": 3,
+  "notes": "Original generated mesh; visual fidelity and independent construction stages remain unverified."
+}
