@@ -167,7 +167,7 @@ function init(host,old){canvas=document.createElement('canvas');canvas.id='webgl
  program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  solidBuffer=gl.createBuffer();ghostBuffer=gl.createBuffer();glassBuffer=gl.createBuffer();try{initShadow(precision)}catch(e){shadow=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);console.warn('Optional shadow pass unavailable',e)}host.insertBefore(canvas,old.nextSibling);let drag=null;
  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(!drag)return;az=drag[2]+(e.clientX-drag[0])*.008;el=Math.max(.12,Math.min(1.15,drag[3]+(e.clientY-drag[1])*.006));if(last)render(last)};
+ canvas.onpointermove=e=>{if(!drag)return;az=drag[2]-(e.clientX-drag[0])*.008;el=Math.max(.12,Math.min(1.15,drag[3]+(e.clientY-drag[1])*.006));if(last)render(last)};
  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
  canvas.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY!==0)document.getElementById(e.deltaY>0?'plus':'minus')?.click()},{passive:false});
  canvas.ondblclick=()=>{az=-.38;el=.32;document.getElementById('fit')?.click()};
