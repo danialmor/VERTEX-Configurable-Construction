@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.4.0 — 2026-12-11 — Rebuilt residential architecture
+
+- Rebuilt Residential X-Ray profile with wider illustrative 32 × 14 m footprint and eight structural bays.
+- Added projecting stone facade, deeper balcony modules, outward glass lift tower, alternating stair flights and visible MEP risers.
+- Added explicit renderer status and failure diagnostics, with cache-versioned scripts.
+- Preserved saved project codes, construction progress and fallback renderers.
+
 ## 0.3.1 — 2026-12-11 — Architectural Studio renderer
 
 - Added locally hosted Three.js r160 renderer with physically based surface materials, studio lighting, shadows and reflective glazing.
