@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.4.2 — 2026-12-11 — Fixed-height workspace and collapsible activity groups
+
+- Construction sequence groups now expand and collapse independently, with completed/total counters and an automatically open current activity group.
+- Added Expand all and Collapse all controls; keep manual group choices during activity updates and project switching.
+- Constrained the application to viewport height, with independent sidebar scrolling and a flexible central 3D viewport.
+- Retained existing side-panel toggles, model zoom behavior, project IDs and progress.
+
 ## 0.4.1 — 2026-12-11 — Reversed model scroll zoom
 
 - Reversed mouse-wheel and trackpad scroll zoom in Studio, Standard WebGL and the original 2D view: scroll down to zoom in, scroll up to zoom out.
