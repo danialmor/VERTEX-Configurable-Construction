@@ -2,7 +2,7 @@ name: 3D browser visual QA
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'model3d.js', 'studio3d.js', 'vendor/**', '.github/workflows/visual-qa.yml']
+    paths: ['index.html', 'model3d.js', 'studio3d.js', 'model-previews.js', 'vendor/**', '.github/workflows/visual-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,9 +61,19 @@ jobs:
             assert.equal(info.version,'v'+JSON.parse(fs.readFileSync('VERSION.json','utf8')).version);
             await page.screenshot({path:'visual-qa/finished-desktop.png',fullPage:true});
             await page.locator('#studioModel').screenshot({path:'visual-qa/finished-model.png'});
+            assert.equal(await page.locator('#studioLabels path').count(),0,'No edge connector lines');
+            const tags=()=>page.locator('#studioLabels text').evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.getAttribute('x'),n.getAttribute('y')]));
+            const oldTags=await tags();
+            assert.ok(oldTags.length>0,'Model tags must be visible');
+            await page.locator('#plus').click();
+            assert.notDeepEqual(await tags(),oldTags,'Tags must follow zoom');
+            await page.locator('#fit').click();
             await page.locator('#finishedPreview').click();
             assert.equal(await page.evaluate(()=>JSON.stringify(window.VERTEXConstruction.getState())),before);
             await page.locator('#settingsOpen').click();
+            assert.equal(await page.locator('#modelLibrary img.model-preview').count(),4,'Each model must have its own geometry preview');
+            await page.waitForFunction(()=>[...document.querySelectorAll('#modelLibrary img.model-preview')].every(i=>i.complete&&i.naturalWidth===440));
+            await page.screenshot({path:'visual-qa/model-library.png',fullPage:true});
             await page.locator('#modelLibrary input[value="terrace"]').check();
             await page.locator('#settingsApply').click();
             const selected=await page.evaluate(()=>window.VERTEXConstruction.getState());
