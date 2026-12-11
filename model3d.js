@@ -1,7 +1,7 @@
-/* VERTEX 0.3.1 — shared parametric geometry and native WebGL fallback. */
+/* VERTEX 0.4.0 — reference-oriented architectural composition. */
 (function(){
 'use strict';
-const profiles={residential:{w:24,d:13,h:3.15,bays:6,trim:[.77,.76,.72],glass:[.25,.48,.60]},compact:{w:18,d:11,h:3.05,bays:5,trim:[.68,.56,.45],glass:[.27,.42,.49]},glass:{w:28,d:14,h:3.45,bays:7,trim:[.46,.51,.55],glass:[.22,.55,.69]}};let W=24,D=13,H=3.15,P=profiles.residential;function configure(p){P=profiles[p.modelProfile]||profiles.residential;W=P.w;D=P.d;H=P.h}
+const profiles={residential:{w:32,d:14,h:3.15,bays:8,trim:[.77,.76,.72],glass:[.25,.48,.60]},compact:{w:18,d:11,h:3.05,bays:5,trim:[.68,.56,.45],glass:[.27,.42,.49]},glass:{w:28,d:14,h:3.45,bays:7,trim:[.46,.51,.55],glass:[.22,.55,.69]}};let W=24,D=13,H=3.15,P=profiles.residential;function configure(p){P=profiles[p.modelProfile]||profiles.residential;W=P.w;D=P.d;H=P.h}
 let gl,canvas,program,solidBuffer,ghostBuffer,glassBuffer,solidCount=0,ghostCount=0,glassCount=0,key='',last=null,failed=false,az=-.38,el=.32;
 let geometry=[],ghostGeometry=[],glassGeometry=[];let shadow=null,shadowFrame=null;const LIGHT=unitLight();function unitLight(){let v=[-.48,.84,.64],m=Math.hypot(...v);return v.map(x=>x/m)}
 const palette={concrete:[.65,.68,.70],soil:[.48,.31,.20],earth:[.62,.43,.28],steel:[.37,.43,.47],gold:[.92,.67,.15],cyan:[.25,.78,.97],glass:[.29,.56,.67],brick:[.68,.46,.31],plaster:[.79,.74,.65],white:[.87,.85,.80],green:[.28,.45,.21],dark:[.20,.26,.29],wood:[.53,.37,.24],blue:[.14,.55,.82],red:[.79,.18,.13]};
@@ -62,6 +62,61 @@ function rail(x,y,z,w,color=charcoal){for(let xx=x;xx<=x+w+.01;xx+=.64)box(xx,y,
 function stairs(x,y,z,w,h){const steps=14,rise=h/steps,run=.23;for(let i=0;i<steps;i++){let zz=z+i*run;box(x,y+i*rise,zz,w,rise+.07,run+.03,stone,.45);if(i%2===0){box(x+w-.045,y+i*rise+.1,zz,.035,.76,.035,charcoal);if(i<steps-2)beam([x+w-.03,y+i*rise+.86,zz],[x+w-.03,y+(i+2)*rise+.86,zz+2*run],charcoal,.024)}}box(x,y+h-.12,z+steps*run,w,.12,.45,stone,.3)}
 function elevator(x,y,z,w,h){const c=palette.cyan;for(let xx of [x,x+w])for(let zz of [z,z+1.25])box(xx,y,zz,.085,h,.085,charcoal);box(x,y+.03,z,w,.12,1.25,palette.steel);box(x,y+h-.13,z,w,.13,1.25,palette.steel);for(let yy of [y+.12,y+h-.16]){box(x,yy,z+1.26,w,.04,.03,c);glow(x+w*.20,yy+.04,z+1.29,w*.60,.035,.045,[.28,.88,1])}glazing(x+.085,y+.15,z+1.26,w-.17,h-.30,.025,[.20,.55,.75]);glazing(x+.015,y+.15,z+.08,.025,h-.30,1.13,[.20,.55,.75]);box(x+w*.44,y+.15,z+.08,.06,h-.30,.07,chrome);box(x+w*.49,y+.15,z+.08,.06,h-.30,.07,chrome)}
 function pipeRun(x,y,z,h,c,r){beam([x,y,z],[x,y+h,z],c,r);for(let yy of [y+.35,y+h-.43]){tube([x,yy-.035,z],[x,yy+.035,z],r*1.4,c,12);beam([x,yy,z],[x+.48,yy,z],c,r*.7)}}
+
+/* Architectural modules: all remain stage-gated and in world-space metres. */
+function referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top){
+ if(p.modelProfile!=='residential')return;
+ const bas=l.n<0,ground=l.n===0&&p.pilotis,slab=[.77,.76,.72],frame=[.13,.19,.23],sand=[.88,.82,.72];
+ if(bas){
+  if(t.parking){for(let xx of [W*.20,W*.52,W*.80]){box(xx-.3,y+.08,front-.32,.6,.035,.25,[.83,.72,.24]);}
+   if(t.elec)for(let xx of [W*.19,W*.43,W*.67,W*.87])glow(xx-.55,y+H-.40,front-1.6,1.1,.035,.14,[1,.91,.72]);}
+  return;
+ }
+ // Left projecting facade wing, deep window recesses, layered stone joints and dark mullions.
+ if(t.facade&&!ground){
+  const a=x-.20,b=x+w*.225;
+  for(let i=0;i<3;i++){let xx=a+(b-a)*i/3,bw=(b-a)/3,zz=front+.34+(i===0?.45:0);
+   box(xx,y+.04,zz,bw,.48,.28,slab,.55);box(xx,y+H-.52,zz,bw,.47,.28,slab,.55);
+   box(xx,y+.49,zz,.33,H-1.01,.28,slab,.55);box(xx+bw-.33,y+.49,zz,.33,H-1.01,.28,slab,.55);
+   if(t.doors){box(xx+.33,y+.50,zz-.025,bw-.66,.055,.30,frame,.15);for(let j of [0,.5,1])box(xx+.33+j*(bw-.66)-.025,y+.53,zz+.05,.05,H-1.11,.07,frame,.15);
+    glazing(xx+.36,y+.55,zz+.015,bw-.72,H-1.17,.025,[.25,.44,.55]);
+    if(t.elec&&t.paint)box(xx+.43,y+.63,zz-.12,bw-.86,H-1.34,.04,[.82,.62,.34],.12);}
+   for(let j=1;j<=3;j++)box(xx+.012,y+j*H/4,zz+.284,.306,.012,.014,[.49,.50,.49]);
+  }
+  if(xray){let xx=x+w*.235;box(xx,y,front+.18,.13,H,.24,frame);glow(xx+.15,y,front+.42,.033,H,.032,[.19,.73,1]);}
+ }
+ // Frontal recessed apartment bays, continuous thick balcony edges and glass rails.
+ if(t.facade&&!ground){const bays=[[.48,.615],[.825,.985]];
+  for(const [a,b] of bays){let xx=x+w*a,ww=w*(b-a),zz=front+.52;
+   box(xx,y+.015,front-.12,ww,.19,.85,slab,.55);box(xx,y+.015,zz+.18,ww,.20,.10,[.71,.70,.67],.35);
+   box(xx,top-.10,front-.12,ww,.18,.85,slab,.45);box(xx,y+.19,front-.10,.24,H-.59,.26,slab,.40);
+   box(xx+ww-.22,y+.19,front-.10,.22,H-.59,.26,slab,.40);
+   if(t.doors){rail(xx+.08,y+.205,zz+.15,ww-.16);for(let q=1;q<=2;q++)box(xx+ww*q/3,y+.20,front-.50,.055,H-.56,.07,frame,.15);}
+   if(t.paint){box(xx+.25,y+.16,front-2.65,ww-.5,H-.58,.12,sand,.27);box(xx+.27,y+.16,front-2.60,.14,H-.61,2.1,[.71,.58,.43],.35);}
+   if(t.decor){sofa(xx+.38,y+.20,front-1.55,Math.min(ww-.8,2.1));box(xx+.62,y+.23,front-.53,.90,.30,.42,palette.wood,.3);planter(xx+ww-.75,y+.20,front+.02,.53,.42,Math.floor(l.n*19+a*100));}
+   if(t.elec&&t.paint){glow(xx+.28,y+H-.48,front-1.1,ww-.56,.035,.08,warm);for(let j of [.28,.75])glow(xx+ww*j,y+H-.47,front-2.05,.08,.04,.08,warm);}
+  }
+ }
+ // Lift tower and zig-zag stairs projected in front of the slab. This makes the
+ // circulation core visibly continuous, instead of hiding it inside the frame.
+ if(t.lift){let xx=x+w*.642,zz=front+.16,ww=w*.062;
+  for(let dx of [0,ww])for(let dz of [0,1.12])box(xx+dx,y,zz+dz,.10,H,.10,frame,.12);
+  for(let yy of [y+.12,y+H-.15]){box(xx,yy,zz,ww+.1,.12,1.22,frame,.18);glow(xx+.1,yy+.11,zz+1.23,ww-.11,.037,.04,[.20,.72,1]);}
+  glazing(xx+.10,y+.24,zz+1.22,ww-.10,H-.48,.02,[.18,.49,.68]);for(let dx of [.33,.66])box(xx+ww*dx,y+.20,zz+1.24,.035,H-.40,.035,frame);
+ }
+ if(t.stairs){let xx=x+w*.723,ww=w*.091,zz=front+.05,rise=(H-.15)/14;
+  for(let i=0;i<14;i++){let k=l.n%2===0?i:13-i,sx=xx+k*(ww-.35)/14;box(sx,y+.10+i*rise,zz,(ww-.35)/14+.06,rise+.07,1.04,slab,.43);
+   if(i%2===0){box(sx,y+.10+i*rise+.16,zz+1.05,.036,.69,.035,frame);if(i<12){let nx=xx+(l.n%2===0?k+2:k-2)*(ww-.35)/14;beam([sx,y+.10+i*rise+.85,zz+1.07],[nx,y+.10+(i+2)*rise+.85,zz+1.07],frame,.024)}}}
+  box(xx-.08,y+.02,zz,ww+.13,.14,1.08,slab,.4);box(xx-.08,y+H-.14,zz,ww+.13,.14,1.08,slab,.4);
+ }
+ // More legible mechanical services against the facade in the exposed zone.
+ if(t.mech&&xray){let xx=x+w*.30,zz=front+.27;for(let i=0;i<3;i++){let px=xx+i*.24,col=i===2?palette.red:palette.blue;pipeRun(px,y,zz,H,col,.093);beam([px,y+H-.56,zz],[px+.82,y+H-.56,zz],col,.085);tube([px+.82,y+H-.56,zz],[px+.82,y+H-.56,zz-.30],.09,col,12);}
+  box(xx-.54,y+.86,zz-.16,.44,.61,.30,palette.steel,.3);for(let j=0;j<5;j++)box(xx-.50,y+.91+j*.10,zz+.15,.36,.025,.02,frame);}
+ if(t.elec&&xray){let xx=x+w*.385,zz=front+.25;for(let k=0;k<2;k++)pipeRun(xx+k*.12,y,zz,H,palette.gold,.047);box(xx-.13,y+H-.44,zz-.07,.60,.045,.30,palette.gold);for(let j=0;j<4;j++)box(xx-.1+j*.14,y+H-.39,zz-.06,.025,.04,.29,palette.gold);}
+ // Double-height-looking lobby canopy and ground-floor landscape.
+ if(ground&&t.facade){let xx=x+w*.78,ww=w*.21;box(xx,y+H-.57,front-.04,ww,.22,1.26,frame,.15);box(xx,y+H-.60,front+1.12,ww,.025,.08,slab,.2);if(t.elec)glow(xx+.2,y+H-.61,front+.82,ww-.4,.026,.065,warm);if(t.doors)for(let j=0;j<4;j++){let px=xx+j*ww/4;box(px,y+.15,front+.01,.055,H-.72,.075,frame);glazing(px+.06,y+.17,front+.025,ww/4-.08,H-.77,.02);}}
+}
+
 function floor(l,p,t,xray,ghost=false){const y=l.n*H,bas=l.n<0,ground=l.n===0&&p.pilotis,x=bas?0:.50,z=bas?0:.40,w=bas?W:W-1,d=bas?D:D-.80,front=z+d,top=y+H-.20,cols=grid(x+.36,x+w-.36,P.bays+1),zs=grid(z+.45,z+d-.45,4),c=ghost?palette.cyan:palette.concrete;
  // Structural frame: individual columns, beams and slab, with blue X-ray detailing only on the exposed bay.
  const cut=xray&&!ghost&&p.modelProfile!=='compact'&&t.facade, split=x+w*.43, edge=x+w*.19;
@@ -74,7 +129,7 @@ function floor(l,p,t,xray,ghost=false){const y=l.n*H,bas=l.n<0,ground=l.n===0&&p
  if(bas){if(t.parking){box(.1,y+.025,.1,W-.2,.045,D-.2,[.27,.29,.29],.65);for(let xx=1;xx<W-1;xx+=2.6){box(xx,y+.075,.6,.045,.01,4,palette.gold);box(xx,y+.075,D-4.65,.045,.01,4,palette.gold)}for(let xx of cols)for(let zz of zs){box(xx-.23,y+.05,zz-.23,.46,.32,.46,palette.gold);for(let a=0;a<3;a++)box(xx-.20+a*.14,y+.05,zz+.235,.04,.32,.025,charcoal)}for(let i=0;i<Math.min(4,Math.floor(w/4));i++)car(2.4+i*4.6,y+.075,D-2.1,[ [.72,.75,.78],[.16,.19,.22],[.55,.58,.61],[.36,.40,.45]][i])}
  if(t.mech){for(let i=0;i<3;i++){let zz=1.2+i*.3;beam([.4,y+H-.60,zz],[W-.4,y+H-.60,zz],i===0?palette.red:palette.blue,.075);beam([W-1,y+H-.60,zz],[W-1,y+.1,zz],palette.red,.07)}if(l.id==='B1'&&t.parking){let xx=W-3.1,zz=D-2.1;tube([xx,y+.28,zz],[xx,y+2.25,zz],.57,palette.red,18);oval(xx,y+2.26,zz,.57,.17,.57,palette.red,12,5);for(let i=0;i<3;i++){let px=xx+1+i*.36;pipeRun(px,y+.15,zz,.95,palette.red,.07);tube([px-.15,y+.40,zz],[px+.15,y+.40,zz],.14,palette.red,10)}box(xx+1.15,y+.14,zz-1.2,1.10,1.65,.42,palette.steel,.3)}}
  if(t.elec){beam([.4,y+H-.44,front-.65],[W-.4,y+H-.44,front-.65],palette.gold,.045);for(let xx of cols)glow(xx,y+H-.34,front-1.2,.9,.03,.11,[.91,.86,.68])}
- if(t.stairs)stairs(W*.72,y+.04,D*.45,1.4,H-.10);if(t.lift)elevator(W*.63,y,front-1.45,1.45,H);
+ if(t.stairs)stairs(W*.72,y+.04,D*.45,1.4,H-.10);if(t.lift)elevator(W*.63,y,front-1.45,1.45,H);referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top);
  return}
  // The reference uses left-hand facade, central exposed MEP, right-hand apartment fit-out.
  const wall=t.paint?[.87,.81,.72]:t.gypsum?palette.white:t.rough?palette.plaster:palette.brick;
@@ -89,8 +144,8 @@ function floor(l,p,t,xray,ghost=false){const y=l.n*H,bas=l.n<0,ground=l.n===0&&p
  }}
  if(t.frames){for(let i=0;i<P.bays;i++){if(xray&&i>0&&i<Math.ceil(P.bays*.47))continue;let xx=cols[i]+.35,ww=cols[i+1]-xx-.3,zz=front-.15;for(let a of [xx,xx+ww,xx+ww*.5])box(a,y+.12,zz,.065,H-.39,.09,charcoal);for(let yy of [y+.12,y+H-.27])box(xx,yy,zz,ww,.07,.09,charcoal);if(t.doors&&(!xray||i===0||ground)){glazing(xx+.07,y+.19,zz+.03,ww-.14,H-.54,.025);box(xx+.12,y+.23,z+.45,.82,2.10,.085,palette.wood,.3)}}}
  if(t.stone)box(x+w*.55,y+.14,front-1.15,w*.40,.035,.98,stone,.45);
- if(t.stairs)stairs(x+w*.73,y+.12,front-3.45,w*.07,H-.15);
- if(t.lift)elevator(x+w*.63,y,front-1.35,w*.075,H);
+ if(t.stairs&&p.modelProfile!=='residential')stairs(x+w*.73,y+.12,front-3.45,w*.07,H-.15);
+ if(t.lift&&p.modelProfile!=='residential')elevator(x+w*.63,y,front-1.35,w*.075,H);
  if(t.mech){let xx=x+w*.29,zz=front-.55;for(let i=0;i<3;i++){let px=xx+i*.24,col=i===2?palette.red:palette.blue;pipeRun(px,y,zz,H,col,.075);beam([px,y+H-.57,zz],[px,y+H-.57,z+.9],col,.075);beam([px,y+H-.57,z+.9],[x+w*.59,y+H-.57,z+.9],col,.075)}box(xx-.43,y+.75,zz-.3,.38,.53,.27,palette.steel,.3);for(let j=0;j<4;j++)box(xx-.40,y+.81+j*.09,zz-.02,.31,.025,.02,charcoal)}
  if(t.elec){let xx=x+w*.39,zz=front-.50;for(let k=0;k<2;k++)pipeRun(xx+k*.13,y,zz,H,palette.gold,.042);beam([xx,y+H-.43,zz],[x+w-.45,y+H-.43,zz],palette.gold,.045);box(xx+.23,y+.85,zz-.05,.42,.62,.18,palette.steel,.2)}
  if(t.knauf)box(x+.25,y+H-.40,z+.24,xray?w*.31:w-.50,.075,d-.48,palette.white,.1);
@@ -98,9 +153,10 @@ function floor(l,p,t,xray,ghost=false){const y=l.n*H,bas=l.n<0,ground=l.n===0&&p
  if(t.facade){for(let i=0;i<P.bays;i++){let xx=cols[i],ww=cols[i+1]-xx;if(xray&&i>0)continue;box(xx-.16,y+.04,front+.08,.34,H-.08,.20,P.trim,.55);box(xx+.18,y+.04,front+.08,ww-.35,.50,.20,P.trim,.45);box(xx+.18,y+H-.52,front+.08,ww-.35,.45,.20,P.trim,.45);if(t.doors)glazing(xx+.20,y+.55,front+.10,ww-.40,H-1.10,.025);for(let k=1;k<4;k++)box(xx+.18,y+.04+k*.11,front+.285,ww-.35,.013,.014,tint(P.trim,.70))}
  // Side cladding with vertical dark glazing and stone panel seams, exposed in the reference camera.
  if(!ground){for(let j=0;j<4;j++){let zz=z+.3+j*(d-.6)/4,dd=(d-.6)/4;box(x-.24,y+.02,zz,.18,H-.04,.32,P.trim,.55);box(x-.24,y+.02,zz+.33,.18,.49,dd-.33,P.trim,.5);box(x-.24,y+H-.48,zz+.33,.18,.45,dd-.33,P.trim,.5);if(t.doors)glazing(x-.23,y+.52,zz+.34,.025,H-.99,dd-.35,P.glass)}}
- if(t.doors&&xray&&!ground){for(let i=Math.ceil(P.bays*.48);i<P.bays;i++){let xx=cols[i]+.25,ww=cols[i+1]-cols[i]-.50;if(xx>x+w*.59&&xx<x+w*.80)continue;box(xx,y+.03,front+.01,ww,.12,.47,stone,.3);rail(xx,y+.15,front+.46,ww)}}
+ if(t.doors&&xray&&!ground&&p.modelProfile!=='residential'){for(let i=Math.ceil(P.bays*.48);i<P.bays;i++){let xx=cols[i]+.25,ww=cols[i+1]-cols[i]-.50;if(xx>x+w*.59&&xx<x+w*.80)continue;box(xx,y+.03,front+.01,ww,.12,.47,stone,.3);rail(xx,y+.15,front+.46,ww)}}
  }
  if(ground&&t.decor){sofa(x+w*.80,y+.13,front-2.1,1.75);sofa(x+w*.86,y+.13,front-3.8,1.5);box(x+w*.82,y+.15,front-2.9,.8,.42,.55,palette.wood,.2)}
+ referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top);
 }
 function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];target=geometry;site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);for(const l of s.shown)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length)yard((s.shown.at(-1).n+1)*H,true);if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
 function shader(type,src){let a=gl.createShader(type);gl.shaderSource(a,src);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a}
