@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.5.1 — 2026-12-11 — Integrated model background, moving tags and model previews
+
+- Matched the Studio canvas background to the dark dashboard using transparent rendering.
+- Replaced edge-pinned callouts and connector lines with compact, world-anchored tags that follow rotation and zoom.
+- Added completed-building previews generated from the real geometry of all four model profiles in Settings.
+- Preserved model geometry, project codes, saved progress, and rotation and zoom controls.
+
 ## 0.5.0 — 2026-12-11 — Model library and project settings
 
 - Added a dedicated Settings dialog with a model library and per-project model selection.
