@@ -7,3 +7,4 @@
 - Maintain a fixed coordinate system and independently addressable construction components.
 - Validate browser behavior, multiple basement and floor configurations, sequential completion, undo and project switching before claiming a feature is complete.
 - Never commit tokens, credentials or private project data.
+- For every user-visible release, increment the semantic version, update VERSION.json and CHANGELOG.md, and synchronize the embedded release manifest in index.html. Record only verified changes and disclose testing limitations. Publish the release metadata and corresponding application build together when possible. Keep the release notification storage key separate from project data.
