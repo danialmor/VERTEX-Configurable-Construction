@@ -1,0 +1,38 @@
+{
+  "version": "0.2.1",
+  "date": "2026-12-11",
+  "history": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-11",
+      "title": "Version tracking and About",
+      "changes": [
+        "Visible version indicator in the header.",
+        "New-release notification and online update checks.",
+        "About dialog with version history and GitHub links.",
+        "Version manifest and changelog for future releases."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-11",
+      "title": "WebGL 3D engine",
+      "changes": [
+        "Native WebGL geometry with rotation and zoom.",
+        "Configurable basements, floors and construction sequence.",
+        "Wider illustrative building footprint and construction systems.",
+        "Original 2D view retained as fallback."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": null,
+      "title": "Initial simulator",
+      "changes": [
+        "Independent project configurations and progress.",
+        "Sequential activity completion and undo.",
+        "Original isometric renderer, reference image and JSON import/export."
+      ]
+    }
+  ]
+}
