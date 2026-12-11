@@ -1,0 +1,68 @@
+name: Import Model 03 asset
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-model03.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model03-asset-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and validate original GLB and preview
+        run: |
+          set -euo pipefail
+          mkdir -p assets/models/model-03
+          curl --fail --location --retry 2 --max-time 180 --output assets/models/model-03/model.glb 'https://v3b.fal.media/files/b/0ab5f7e3/9KWEIN-DJEXkLk0gnpmgW_model.glb'
+          curl --fail --location --retry 2 --max-time 60 --output assets/models/model-03/preview.png 'https://v3b.fal.media/files/b/0ab5f7e3/e6vCJLKNp0JIxXZKEnBQQ_preview.png'
+          python3 - <<'PY'
+          import json, struct, hashlib
+          from pathlib import Path
+          root = Path('assets/models/model-03')
+          b = (root / 'model.glb').read_bytes()
+          png = (root / 'preview.png').read_bytes()
+          assert len(b) == 65230784, 'GLB size mismatch'
+          magic, version, length = struct.unpack_from('<4sII', b)
+          assert magic == b'glTF' and version == 2 and length == len(b), 'Invalid GLB header'
+          size, kind = struct.unpack_from('<I4s', b, 12)
+          assert kind == b'JSON' and 20 + size <= len(b), 'Invalid GLB JSON chunk'
+          g = json.loads(b[20:20+size])
+          assert g.get('meshes'), 'No meshes'
+          assert len(png) == 196198 and png.startswith(bytes.fromhex('89504e470d0a1a0a')), 'Invalid preview PNG'
+          meta = {
+            'id': 'model-03', 'name': 'Reference Cutaway',
+            'status': 'generated-asset-not-stage-integrated',
+            'engine': 'Hunyuan 3D v3.1 Pro', 'targetFaces': 500000,
+            'glb': 'model.glb', 'preview': 'preview.png',
+            'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest(),
+            'previewSha256': hashlib.sha256(png).hexdigest(),
+            'meshCount': len(g.get('meshes', [])),
+            'nodeCount': len(g.get('nodes', [])),
+            'materialCount': len(g.get('materials', [])),
+            'imageCount': len(g.get('images', [])),
+            'notes': 'Original generated mesh; visual fidelity and independent construction stages remain unverified.'
+          }
+          (root / 'asset.json').write_text(json.dumps(meta, indent=2) + '\n')
+          print(json.dumps(meta, indent=2))
+          PY
+      - name: Commit verified original assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/model-03/
+          if git diff --cached --quiet; then
+            echo "Assets already committed."
+            exit 0
+          fi
+          git commit -m "Archive original generated Model 03 GLB and preview"
+          git pull --rebase origin main
+          git push origin HEAD:main
