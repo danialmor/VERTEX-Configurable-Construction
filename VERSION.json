@@ -1,7 +1,18 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-11",
+      "title": "Rebuilt residential architecture",
+      "changes": [
+        "Rebuilt Residential X-Ray profile with wider illustrative 32 × 14 m footprint and eight structural bays.",
+        "Added projecting stone facade, deeper balcony modules, outward glass lift tower, alternating stair flights and visible MEP risers.",
+        "Added explicit renderer status and failure diagnostics, with cache-versioned scripts.",
+        "Preserved saved project codes, construction progress and fallback renderers."
+      ]
+    },
     {
       "version": "0.3.1",
       "date": "2026-12-11",
