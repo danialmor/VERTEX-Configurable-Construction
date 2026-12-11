@@ -10,7 +10,8 @@
         "Upgraded native WebGL geometry with detailed facade, translucent glazing, exposed structure, MEP, stairs, elevator, furniture, parking vehicles, roof garden and site details.",
         "Three configurable building profiles: Residential X-Ray, Compact Residence and Glass Residence.",
         "Finished-building preview is separate from actual project progress.",
-        "Preserved project codes, activity sequence, saved state and original 2D fallback."
+        "Preserved project codes, activity sequence, saved state and original 2D fallback.",
+        "Added optional directional shadow mapping, grain materials and warm interior illumination."
       ]
     },
     {
