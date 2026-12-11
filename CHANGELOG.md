@@ -2,6 +2,13 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.2.2 — 2026-12-11 — Collapsible side panels
+
+- Independent left and right side panel collapse and expansion.
+- Central 3D viewport expands automatically when side panels close.
+- Compact edge tabs and slide-out panels on smaller screens.
+- Panel visibility preferences saved separately from project data.
+
 ## 0.2.1 — 2026-12-11 — Version tracking and About
 
 - Visible version indicator in the header.
