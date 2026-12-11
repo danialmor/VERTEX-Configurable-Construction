@@ -1,7 +1,18 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "date": "2026-12-11",
   "history": [
+    {
+      "version": "0.2.2",
+      "date": "2026-12-11",
+      "title": "Collapsible side panels",
+      "changes": [
+        "Independent left and right side panel collapse and expansion.",
+        "Central 3D viewport expands automatically when side panels close.",
+        "Compact edge tabs and slide-out panels on smaller screens.",
+        "Panel visibility preferences saved separately from project data."
+      ]
+    },
     {
       "version": "0.2.1",
       "date": "2026-12-11",
