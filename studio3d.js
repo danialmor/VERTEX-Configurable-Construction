@@ -73,9 +73,9 @@ function rebuild(s){
  renderer.shadowMap.needsUpdate=true;
 }
 function init(s){
- host=s.host;renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});canvas=renderer.domElement;canvas.id='studioModel';canvas.setAttribute('aria-label','Architectural studio 3D model');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
+ host=s.host;renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});canvas=renderer.domElement;canvas.id='studioModel';canvas.setAttribute('aria-label','Architectural studio 3D model');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
- scene=new T.Scene();scene.background=new T.Color(0xeceff1);camera=new T.OrthographicCamera(-1,1,1,-1,.1,500);
+ scene=new T.Scene();scene.background=null;renderer.setClearColor(0x000000,0);camera=new T.OrthographicCamera(-1,1,1,-1,.1,500);
  try{env=environment();scene.environment=env.texture}catch(e){console.warn('Studio environment fallback',e)}
  materials=makeMaterials();group=new T.Group();lights=new T.Group();scene.add(group,lights);
  scene.add(new T.HemisphereLight(0xf7faff,0x898079,1.70));
@@ -89,30 +89,19 @@ function init(s){
 }
 function labelElement(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text)e.textContent=text;overlay.append(e);return e}
 function labels(s,w,h){
- overlay.replaceChildren();overlay.setAttribute('viewBox','0 0 '+w+' '+h);const {width:W,depth:D,height:H}=profile;
- function point(x,y,z){const p=V(x,y,z).project(camera);return [(p.x+1)*w/2,(1-p.y)*h/2]}
- if(s.labels)for(const l of s.shown){let [x,y]=point(W+.24,(l.n+.46)*H,D+.1);if(x>2&&x<w-24&&y>65&&y<h-15){labelElement('rect',{x:x+2,y:y-9,width:24,height:16,rx:4,fill:'#203244',opacity:.86});labelElement('text',{x:x+14,y:y+2,fill:'#ffffff','font-size':9,'text-anchor':'middle','font-weight':600},l.id)}}
- if(!s.callouts||w<700||h<400)return;
- const t=s.trade,top=s.shown.length?(s.shown.at(-1).n+1)*H:0,mid=Math.max(.25,top*.57),low=-s.p.basements*H;
- const items=[
- ['Excavation & retention',s.exc,[-.3,low*.45,D-.15],.79,'left','#dc963f'],
- ['Foundation',s.found,[W*.20,low-.35,D+.10],.91,'left','#a27bdc'],
- ['Structure',s.shown.length>0,[W*.38,mid,D+.06],.54,'left','#54a9e3'],
- ['Facade',t.facade,[W*.06,mid,D-.25],.20,'left','#3987be'],
- ['Mechanical',t.mech,[W*.30,top*.78,D-.62],.10,'left','#249ecf'],
- ['Electrical',t.elec,[W*.39,top*.76,D-.50],.10,'right','#d2a523'],
- ['Finishing',t.paint,[W*.79,top*.78,D-1.4],.24,'right','#9d77c7'],
- ['Final fit-out',t.decor,[W*.91,top*.54,D-1.2],.42,'right','#38a4a5'],
- ['Common areas',t.yard||t.roof,[W*.84,.55,D+.5],.72,'right','#539c66']];
- for(const [name,on,pos,fy,side,col] of items){if(!on)continue;const [px,py]=point(...pos);if(px<0||px>w||py<0||py>h)continue;const bw=Math.min(153,name.length*6+19),bh=25,bx=side==='left'?9:w-bw-9,by=clamp(h*fy,75,h-bh-8),sx=side==='left'?bx+bw:bx,sy=by+bh/2;
- labelElement('path',{d:'M'+sx+' '+sy+' L'+px+' '+py,stroke:col,'stroke-width':1.45,fill:'none',opacity:.9});labelElement('circle',{cx:px,cy:py,r:3.3,fill:'#fff',stroke:col,'stroke-width':2});labelElement('rect',{x:bx,y:by,width:bw,height:bh,rx:8,fill:'#192632',stroke:col,'stroke-width':1});labelElement('text',{x:bx+bw/2,y:by+16,fill:'#f7fafb','font-size':10.5,'font-weight':600,'text-anchor':'middle'},name)}
+ overlay.replaceChildren();overlay.setAttribute('viewBox','0 0 '+w+' '+h);
+ const project=pos=>{const p=V(...pos).project(camera);return [(p.x+1)*w/2,(1-p.y)*h/2]};
+ for(const l of window.VERTEX3D.projectedLabels(s,profile,project,w,h)){
+  labelElement('rect',{x:l.x,y:l.y,width:l.w,height:l.h,rx:5,fill:'#101a28','fill-opacity':.88,stroke:l.color,'stroke-opacity':.45,'stroke-width':.7});
+  labelElement('text',{x:l.x+l.w/2,y:l.y+l.h/2+3.4,fill:l.color,'font-size':l.kind==='level'?9:10,'font-weight':600,'text-anchor':'middle'},l.text);
+ }
 }
 function render(s){
  const w=s.host.clientWidth,h=s.host.clientHeight;if(!w||!h)return;
  const next=JSON.stringify([s.p.basements,s.p.modelProfile,s.p.pilotis,s.levels.map(l=>l.id),s.shown.map(l=>l.id),s.trade,s.exc,s.ret,s.found,s.xray,s.ghost]);if(next!==signature){rebuild(s);signature=next}
  const {width:W,depth:D,height:H}=profile,all=s.full||s.ghost?s.levels:s.shown,high=Math.max(0,...all.map(l=>(l.n+1)*H))+(s.full||s.trade.roof?3.5:1),low=-s.p.basements*H-1.70,center=V(W/2,(high+low)/2,D/2),eye=V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),right=V(0,1,0).cross(eye).normalize(),up=eye.clone().cross(right);
  let mx=0,my=0;for(let x of [-2,W+2])for(let y of [low,high])for(let z of [-2,D+2]){const v=V(x,y,z).sub(center);mx=Math.max(mx,Math.abs(v.dot(right)));my=Math.max(my,Math.abs(v.dot(up)))}
- const aspect=w/h,scale=s.callouts&&w>=700?1.27:1.12,sy=Math.max(my,mx/aspect)*scale/s.zoom,sx=sy*aspect;
+ const aspect=w/h,scale=1.12,sy=Math.max(my,mx/aspect)*scale/s.zoom,sx=sy*aspect;
  const pan=right.clone().multiplyScalar(-s.panX*2*sx/w).addScaledVector(up,s.panY*2*sy/h+.08*sy);center.add(pan);
  camera.left=-sx;camera.right=sx;camera.top=sy;camera.bottom=-sy;camera.near=.1;camera.far=500;camera.position.copy(center).addScaledVector(eye,200);camera.lookAt(center);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  renderer.setSize(w,h,false);renderer.render(scene,camera);labels(s,w,h);
