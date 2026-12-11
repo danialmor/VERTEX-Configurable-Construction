@@ -2,6 +2,12 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.5.2 — 2026-12-11 — Model 03 original asset preview
+
+- Added Model 03 — Reference Cutaway to Settings as a preview-only asset with its original preview image.
+- Added a dedicated interactive GLB viewer with rotation, zoom and a geometric vertical reveal control.
+- Preserved existing simulation models and all project progress. Model 03 remains a combined mesh, not an independently layered construction model.
+
 ## 0.5.1 — 2026-12-11 — Integrated model background, moving tags and model previews
 
 - Matched the Studio canvas background to the dark dashboard using transparent rendering.
