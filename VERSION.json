@@ -1,7 +1,15 @@
 {
-  "version": "0.6.13",
+  "version": "0.6.11",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.11",
+      "date": "2026-12-13",
+      "title": "Soil and street X-ray controls",
+      "changes": [
+        "Added per-project soil and street transparency controls that reveal underground geometry. Browser validation pending."
+      ]
+    },
     {
       "version": "0.6.13",
       "date": "2026-12-13",
