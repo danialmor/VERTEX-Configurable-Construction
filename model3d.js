@@ -346,12 +346,14 @@ function buildLayered(s){
 }
 
 function surroundings(p,xray){
- if(!xray){const depth=p.basements*H+1.65;box(-16,-depth,-16,W+32,depth-.08,D+32,palette.soil,1);box(-16,-.08,-16,W+32,.075,D+32,[.32,.34,.35],.65);}
+ const depth=p.basements*H+1.65;
+ if(!xray){box(-16,-depth,-16,W+32,depth-.08,D+32,[.48,.31,.20],1);box(-16,-.08,-16,W+32,.075,D+32,[.32,.34,.35],.65);}
+ else {box(-16,-depth,-16,W+32,1,D+32,[.48,.31,.20],1);box(-16,-depth+1,-16,W+32,depth-1.08,14,[.48,.31,.20],1);for(const xx of [-16,W+2])box(xx,-depth+1,-2,14,depth-1.08,D+18,[.48,.31,.20],1);}
  const road=[.19,.22,.25],paving=[.57,.58,.59],land=[.32,.34,.35],mark=[.88,.85,.67];
  for(const side of ['front','rear','left','right']){const horizontal=side==='front'||side==='rear',positive=side==='front'||side==='right',edge=horizontal?D:W,len=horizontal?W:D;
  const put=(u,y,v,l,h,d,c)=>horizontal?box(u,y,positive?edge+v:-v-d,l,h,d,c,.55):box(positive?edge+v:-v-d,y,u,d,h,l,c,.55);
  const street=p.siteContext?.roads?.[side]??side==='front',neighbor=p.siteContext?.neighbors?.[side]&&!street;
- put(0,-.26,0,len,.20,16,land);
+ if(xray)put(0,-.08,0,len,.075,16,land);
  if(street){put(0,-.08,0,len,.10,1.8,paving);put(0,-.025,1.8,len,.04,6,road);put(0,-.08,7.8,len,.10,1.8,paving);for(let u=0;u<len-1;u+=3)put(u,.018,4.76,1.4,.015,.08,mark);}
  if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;const height=Math.max(1,Math.min(100,Number(p.siteContext?.neighborHeights?.[side])||9));if(p.siteContext?.neighborMode==='xray')xrayBox(x,0,z,horizontal?l:depth,height,horizontal?depth:l);else box(x,0,z,horizontal?l:depth,height,horizontal?depth:l,[.58,.61,.65],.55);}
  }
