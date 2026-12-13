@@ -119,6 +119,14 @@ function referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top){
 
 /* MODEL 02 — Twin-Wing Terraces. Separate superstructure; shares site,
  * foundation, basement, stage IDs and render pipeline with other models. */
+// Additional rear and side envelope bays, with separate glazing and cladding stages.
+function envelopeBay(y,x,z,w,d,side,clad,glass,col=P.trim){
+ const n=side==='rear'?Math.max(2,Math.round(w/3.5)):Math.max(2,Math.round(d/3.5)),span=(side==='rear'?w:d)/n;
+ for(let i=0;i<n;i++){const u=i*span;
+ const put=(a,h,b,len,ht,depth,color)=>side==='rear'?box(x+u+a,y+h,z+b,len,ht,depth,color,.45):box(x+b,y+h,z+u+a,depth,ht,len,color,.45);
+ if(clad){put(0,.04,0,span,.62,.18,col);put(0,H-.48,0,span,.44,.18,col);put(0,.66,0,.24,H-1.14,.18,col);put(span-.24,.66,0,.24,H-1.14,.18,col);}
+ if(glass){if(side==='rear')glazing(x+u+.25,y+.67,z+.04,span-.50,H-1.16,.025,P.glass);else glazing(x+.04,y+.67,z+u+.25,.025,H-1.16,span-.50,P.glass);put(span*.5-.025,.67,.02,.05,H-1.16,.12,charcoal);}
+ }}
 function terraceFloor(l,p,t,xray,ghost=false){
  const y=l.n*H,top=y+H-.22,ground=l.n===0&&p.pilotis,con=ghost?palette.cyan:[.69,.70,.70],ivory=[.86,.83,.76],bronze=[.42,.30,.20],dark=[.14,.20,.23],wall=t.paint?[.88,.84,.76]:t.gypsum?palette.white:t.rough?palette.plaster:palette.brick;
  // Two wings separated by a recessed circulation spine. Fixed structural grid.
@@ -146,6 +154,7 @@ function terraceFloor(l,p,t,xray,ghost=false){
    if(!ground&&t.yard){planter(a+.3,y+.22,front+.10,Math.min(1.7,w*.3),.40,11+l.n);planter(b-1.6,y+.22,front+.12,1.3,.40,29+l.n);}
    if(ground){box(a,y+H-.5,front-.08,w,.22,1.15,ivory,.4);if(t.elec)glow(a+.2,y+H-.51,front+.85,w-.4,.025,.065,warm)}
   }
+  if(t.facade||t.doors){envelopeBay(y,a,back-.18,w,front-back,'rear',t.facade,t.doors,ivory);for(const xx of [a-.18,b])envelopeBay(y,xx,back,w,front-back,'side',t.facade,t.doors,ivory);}
   if(t.stone)box(a+.16,y+.14,front-1.2,w-.32,.035,.95,stone,.45);
   if(t.tiles&&!ground){for(let i=0;i<5;i++)for(let j=0;j<6;j++)box(a+.28+i*.25,y+.16+j*.25,back+.39,.24,.24,.022,[.70,.79,.78],.15)}
   if(t.decor){for(let i=0;i<2;i++)furniture(a+.22+i*w*.48,y+.13,front-3.5,w*.43);}
@@ -212,6 +221,7 @@ function floor(l,p,t,xray,ghost=false){if(p.modelProfile==='terrace'&&l.n>=0){te
  if(!ground){for(let j=0;j<4;j++){let zz=z+.3+j*(d-.6)/4,dd=(d-.6)/4;box(x-.24,y+.02,zz,.18,H-.04,.32,P.trim,.55);box(x-.24,y+.02,zz+.33,.18,.49,dd-.33,P.trim,.5);box(x-.24,y+H-.48,zz+.33,.18,.45,dd-.33,P.trim,.5);if(t.doors)glazing(x-.23,y+.52,zz+.34,.025,H-.99,dd-.35,P.glass)}}
  if(t.doors&&xray&&!ground&&p.modelProfile!=='residential'){for(let i=Math.ceil(P.bays*.48);i<P.bays;i++){let xx=cols[i]+.25,ww=cols[i+1]-cols[i]-.50;if(xx>x+w*.59&&xx<x+w*.80)continue;box(xx,y+.03,front+.01,ww,.12,.47,stone,.3);rail(xx,y+.15,front+.46,ww)}}
  }
+ if(t.facade||t.doors){envelopeBay(y,x,z-.18,w,d,'rear',t.facade,t.doors);envelopeBay(y,x+w,z,w,d,'side',t.facade,t.doors);}
  if(ground&&t.decor){sofa(x+w*.80,y+.13,front-2.1,1.75);sofa(x+w*.86,y+.13,front-3.8,1.5);box(x+w*.82,y+.15,front-2.9,.8,.42,.55,palette.wood,.2)}
  referenceFront(l,p,t,xray,cols,x,y,z,w,d,front,top);
 }
@@ -298,7 +308,7 @@ function m4FloorPart(t,p,xray){
  if(t.kind==='stairs'){const xx=stair,ww=w*.085,zz=f+.05,rise=(H-.15)/14,run=(ww-.10)/14;for(let i=0;i<14;i++){const k=t.n%2===0?i:13-i,sx=xx+k*run,yy=y+.1+i*rise;if(t.part==='stair-flights')box(sx,yy,zz,run+.04,rise+.07,1.10,con,.5);else{box(sx,yy+rise+.07,zz,run+.04,.035,1.11,m4stone,.4);if(i%2===0){box(sx,yy+.15,zz+1.12,.036,.75,.036,m4dark);if(i<12){let nx=xx+(t.n%2===0?k+2:k-2)*run;beam([sx,yy+.9,zz+1.12],[nx,yy+2*rise+.9,zz+1.12],m4dark,.024)}}}}return}
  if(t.kind==='lift'){const xx=core,ww=w*.058,zz=f+.13;if(t.part==='shaft-framing'){for(let dx of [0,ww])for(let dz of [0,1.13])box(xx+dx,y,zz+dz,.09,H,.09,m4dark);for(let yy of [y+.10,y+H-.14])box(xx,yy,zz,ww+.09,.12,1.22,palette.steel,.2)}else if(t.part==='glass-and-doors'){glazing(xx+.09,y+.20,zz+1.22,ww-.09,H-.39,.025,[.18,.49,.69]);glazing(xx+.02,y+.20,zz+.12,.025,H-.39,1.10,[.18,.49,.69]);for(let dx of [.33,.66])box(xx+ww*dx,y+.20,zz+1.25,.035,H-.39,.035,m4dark)}else{box(xx+.17,y+.12,zz+.15,ww-.30,.10,.92,chrome,.15);glow(xx+.15,y+H-.19,zz+1.26,ww-.25,.038,.045,[.22,.81,1]);glow(xx+.15,y+.15,zz+1.26,ww-.25,.038,.045,[.22,.81,1])}return}
  if(t.kind==='parking'){if(t.part==='parking-floor')box(.1,y+.17,.1,W-.2,.035,D-.2,[.29,.31,.32],.55);if(t.part==='parking-markings'){for(let xx=1;xx<W-1;xx+=2.6){box(xx,y+.206,.6,.045,.008,4,palette.gold);box(xx,y+.206,D-4.65,.045,.008,4,palette.gold)}}if(t.part==='column-guards')for(let xx of cols)for(let zz of zs){box(xx-.225,y+.05,zz-.225,.45,.32,.45,palette.gold);for(let j=0;j<3;j++)box(xx-.20+j*.14,y+.05,zz+.23,.04,.32,.025,m4dark)}if(t.part==='vehicles')for(let i=0;i<5;i++)car(2.4+i*5.6,y+.21,D-2.0,[[.72,.75,.78],[.16,.19,.22],[.55,.58,.61],[.36,.40,.45],[.8,.78,.72]][i]);if(t.part==='service-equipment'){for(let i=0;i<3;i++)box(W-2.4+i*.48,y+.17,D-3.0,.42,1.58,.44,palette.steel,.3)}return}
- if(t.kind==='facade'){if(t.part==='cladding-panels'){
+ if(t.kind==='facade'){if(t.part==='cladding-panels'){envelopeBay(y,x,z-.18,w,d,'rear',true,false,m4stone);envelopeBay(y,x+w,z,w,d,'side',true,false,m4stone);
   // Fine stone joints and dark recessed facade strips.
   for(const r of rooms.filter(r=>!xray||r.i<2)){let zz=f+.24+(r.i===0?.35:0),xx=r.x-.12,ww=r.w+.24;
   for(let dx=.48;dx<ww-.1;dx+=.48)for(let yy of [y+.04,y+H-.52])box(xx+dx,yy+.015,zz+.232,.012,.43,.009,m4gray,.1);
@@ -309,7 +319,7 @@ function m4FloorPart(t,p,xray){
   for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7)){box(r.x,top-.05,f+.02,r.w,.27,.76,m4stone,.55);box(r.x,y+.04,f-.10,.20,H-.32,.23,m4stone,.5)}
   for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;box(x-.23,y+.02,zz,.20,H-.04,.24,m4stone,.5);for(let yy of [y+.02,y+H-.48])box(x-.23,yy,zz+.25,.20,.44,dd-.25,m4stone,.5)}
  }else if(!ground){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7))rail(r.x+.04,y+.22,f+.67,r.w-.08,m4dark)}else{box(x+w*.78,y+H-.57,f-.05,w*.20,.22,1.20,m4dark,.2);glow(x+w*.79,y+H-.61,f+.83,w*.18,.025,.07,warm)}return}
- if(t.kind==='doors'){if(t.part==='window-glazing'){for(const r of visible){const zz=f-.14;if(!xray||r.i<2||ground)glazing(r.x+.16,y+.81,zz,r.w-.32,H-1.12,.022,P.glass)}if(!bas)for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;glazing(x-.24,y+.49,zz+.25,.023,H-1.0,dd-.27,P.glass)}}else for(const r of visible){box(r.x+.42,y+.17,z+.57,.82,2.03,.065,palette.wood,.3);box(r.x+1.13,y+1.11,z+.645,.04,.06,.04,chrome,.1)}return}
+ if(t.kind==='doors'){if(t.part==='window-glazing'){if(!bas){envelopeBay(y,x,z-.18,w,d,'rear',false,true);envelopeBay(y,x+w,z,w,d,'side',false,true);}for(const r of visible){const zz=f-.14;if(!xray||r.i<2||ground)glazing(r.x+.16,y+.81,zz,r.w-.32,H-1.12,.022,P.glass)}if(!bas)for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;glazing(x-.24,y+.49,zz+.25,.023,H-1.0,dd-.27,P.glass)}}else for(const r of visible){box(r.x+.42,y+.17,z+.57,.82,2.03,.065,palette.wood,.3);box(r.x+1.13,y+1.11,z+.645,.04,.06,.04,chrome,.1)}return}
  if(t.kind==='decor'){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7)){if(t.part==='seating-and-tables'){m4DetailedLiving(r.x+.18,y+.19,f-1.55,Math.min(r.w-.36,2.1),t.n,r.i);box(r.x+.60,y+.42,f-.54,.90,.07,.45,palette.wood,.3);for(let dx of [.64,1.42])for(let dz of [f-.50,f-.15])box(r.x+dx,y+.19,dz,.04,.23,.04,m4dark)}if(t.part==='beds-and-cabinets'){box(r.x+.35,y+.30,z+2,1.40,.32,1.90,palette.wood,.3);box(r.x+.38,y+.62,z+2.03,1.34,.14,1.84,fabric,.2);for(let j of [0,1])box(r.x+.42+j*.65,y+.76,z+2.08,.59,.12,.36,palette.white,.2);box(r.x+r.w-.65,y+.19,z+1.0,.50,2.0,.85,palette.wood,.3)}if(t.part==='plants-and-accessories'){box(r.x+r.w-.50,y+.19,f-1.2,.35,.40,.35,m4stone,.45);tree(r.x+r.w-.33,y+.57,f-1.03,.38,r.i+t.n*19);box(r.x+.25,y+1.45,z+.39,.65,.42,.04,[.48,.57,.62],.2)}}return}
 }
 function m4Landscape(t,p,levels){
