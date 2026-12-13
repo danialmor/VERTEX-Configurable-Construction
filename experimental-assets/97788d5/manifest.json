@@ -1,0 +1,3882 @@
+{
+  "status": "prototype",
+  "visual_validation": "pending",
+  "objects": [
+    {
+      "name": "m4:foundation:foundation-piles::pile0",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile1",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile2",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile3",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile4",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile5",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile6",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile7",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile8",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile9",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile10",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-piles::pile11",
+      "layer_id": "m4:foundation:foundation-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile0",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile1",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile2",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile3",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile4",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile5",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile6",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile7",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile8",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile9",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile10",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:retention:retaining-piles::pile11",
+      "layer_id": "m4:retention:retaining-piles"
+    },
+    {
+      "name": "m4:foundation:foundation-slab::raft",
+      "layer_id": "m4:foundation:foundation-slab"
+    },
+    {
+      "name": "m4:excavation:excavated-soil::cutaway base",
+      "layer_id": "m4:excavation:excavated-soil"
+    },
+    {
+      "name": "m4:structure:B3:floor-slab::slab",
+      "layer_id": "m4:structure:B3:floor-slab"
+    },
+    {
+      "name": "m4:structure:B3:columns::column0-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column0-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column0-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column1-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column1-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column1-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column2-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column2-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column2-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column3-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column3-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column3-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column4-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column4-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column4-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column5-0",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column5-1",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:columns::column5-2",
+      "layer_id": "m4:structure:B3:columns"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam0",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam1",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam2",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam3",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam4",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::beam5",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::cross0",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::cross1",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:structure:B3:beams::cross2",
+      "layer_id": "m4:structure:B3:beams"
+    },
+    {
+      "name": "m4:mech:B3:cold-water-pipes::riser",
+      "layer_id": "m4:mech:B3:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B3:cold-water-pipes::branch",
+      "layer_id": "m4:mech:B3:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B3:hot-water-pipes::riser",
+      "layer_id": "m4:mech:B3:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B3:hot-water-pipes::branch",
+      "layer_id": "m4:mech:B3:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B3:drainage-pipes::riser",
+      "layer_id": "m4:mech:B3:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:B3:drainage-pipes::branch",
+      "layer_id": "m4:mech:B3:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:B3:conduits-and-trays::tray",
+      "layer_id": "m4:elec:B3:conduits-and-trays"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line0",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line1",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line2",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line3",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line4",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line5",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line6",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:parking:B3:parking-markings::line7",
+      "layer_id": "m4:parking:B3:parking-markings"
+    },
+    {
+      "name": "m4:mech:B3:equipment::tank0",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::outlet0",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-base",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-motor",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-housing",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-discharge",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-fin0",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-fin1",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-fin2",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-fin3",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump0-fin4",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve0-body",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve0-stem",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve0-handle",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::tank1",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::outlet1",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-base",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-motor",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-housing",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-discharge",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-fin0",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-fin1",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-fin2",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-fin3",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump1-fin4",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve1-body",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve1-stem",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve1-handle",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::tank2",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::outlet2",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-base",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-motor",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-housing",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-discharge",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-fin0",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-fin1",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-fin2",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-fin3",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::pump2-fin4",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve2-body",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve2-stem",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:mech:B3:equipment::valve2-handle",
+      "layer_id": "m4:mech:B3:equipment"
+    },
+    {
+      "name": "m4:structure:B2:floor-slab::slab",
+      "layer_id": "m4:structure:B2:floor-slab"
+    },
+    {
+      "name": "m4:structure:B2:columns::column0-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column0-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column0-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column1-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column1-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column1-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column2-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column2-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column2-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column3-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column3-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column3-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column4-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column4-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column4-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column5-0",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column5-1",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:columns::column5-2",
+      "layer_id": "m4:structure:B2:columns"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam0",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam1",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam2",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam3",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam4",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::beam5",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::cross0",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::cross1",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:structure:B2:beams::cross2",
+      "layer_id": "m4:structure:B2:beams"
+    },
+    {
+      "name": "m4:mech:B2:cold-water-pipes::riser",
+      "layer_id": "m4:mech:B2:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B2:cold-water-pipes::branch",
+      "layer_id": "m4:mech:B2:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B2:hot-water-pipes::riser",
+      "layer_id": "m4:mech:B2:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B2:hot-water-pipes::branch",
+      "layer_id": "m4:mech:B2:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B2:drainage-pipes::riser",
+      "layer_id": "m4:mech:B2:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:B2:drainage-pipes::branch",
+      "layer_id": "m4:mech:B2:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:B2:conduits-and-trays::tray",
+      "layer_id": "m4:elec:B2:conduits-and-trays"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line0",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line1",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line2",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line3",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line4",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line5",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line6",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:parking:B2:parking-markings::line7",
+      "layer_id": "m4:parking:B2:parking-markings"
+    },
+    {
+      "name": "m4:mech:B2:equipment::tank0",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::outlet0",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-base",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-motor",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-housing",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-discharge",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-fin0",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-fin1",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-fin2",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-fin3",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump0-fin4",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve0-body",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve0-stem",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve0-handle",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::tank1",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::outlet1",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-base",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-motor",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-housing",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-discharge",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-fin0",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-fin1",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-fin2",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-fin3",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump1-fin4",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve1-body",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve1-stem",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve1-handle",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::tank2",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::outlet2",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-base",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-motor",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-housing",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-discharge",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-fin0",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-fin1",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-fin2",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-fin3",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::pump2-fin4",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve2-body",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve2-stem",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:mech:B2:equipment::valve2-handle",
+      "layer_id": "m4:mech:B2:equipment"
+    },
+    {
+      "name": "m4:structure:B1:floor-slab::slab",
+      "layer_id": "m4:structure:B1:floor-slab"
+    },
+    {
+      "name": "m4:structure:B1:columns::column0-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column0-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column0-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column1-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column1-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column1-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column2-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column2-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column2-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column3-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column3-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column3-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column4-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column4-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column4-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column5-0",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column5-1",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:columns::column5-2",
+      "layer_id": "m4:structure:B1:columns"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam0",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam1",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam2",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam3",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam4",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::beam5",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::cross0",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::cross1",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:structure:B1:beams::cross2",
+      "layer_id": "m4:structure:B1:beams"
+    },
+    {
+      "name": "m4:mech:B1:cold-water-pipes::riser",
+      "layer_id": "m4:mech:B1:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B1:cold-water-pipes::branch",
+      "layer_id": "m4:mech:B1:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:B1:hot-water-pipes::riser",
+      "layer_id": "m4:mech:B1:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B1:hot-water-pipes::branch",
+      "layer_id": "m4:mech:B1:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:B1:drainage-pipes::riser",
+      "layer_id": "m4:mech:B1:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:B1:drainage-pipes::branch",
+      "layer_id": "m4:mech:B1:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:B1:conduits-and-trays::tray",
+      "layer_id": "m4:elec:B1:conduits-and-trays"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line0",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line1",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line2",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line3",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line4",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line5",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line6",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:parking:B1:parking-markings::line7",
+      "layer_id": "m4:parking:B1:parking-markings"
+    },
+    {
+      "name": "m4:mech:B1:equipment::tank0",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::outlet0",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-base",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-motor",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-housing",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-discharge",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-fin0",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-fin1",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-fin2",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-fin3",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump0-fin4",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve0-body",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve0-stem",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve0-handle",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::tank1",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::outlet1",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-base",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-motor",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-housing",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-discharge",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-fin0",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-fin1",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-fin2",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-fin3",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump1-fin4",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve1-body",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve1-stem",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve1-handle",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::tank2",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::outlet2",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-base",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-motor",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-housing",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-discharge",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-fin0",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-fin1",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-fin2",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-fin3",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::pump2-fin4",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve2-body",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve2-stem",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:mech:B1:equipment::valve2-handle",
+      "layer_id": "m4:mech:B1:equipment"
+    },
+    {
+      "name": "m4:structure:G:floor-slab::slab",
+      "layer_id": "m4:structure:G:floor-slab"
+    },
+    {
+      "name": "m4:structure:G:columns::column0-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column0-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column0-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column1-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column1-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column1-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column2-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column2-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column2-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column3-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column3-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column3-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column4-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column4-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column4-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column5-0",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column5-1",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:columns::column5-2",
+      "layer_id": "m4:structure:G:columns"
+    },
+    {
+      "name": "m4:structure:G:beams::beam0",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::beam1",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::beam2",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::beam3",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::beam4",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::beam5",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::cross0",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::cross1",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:structure:G:beams::cross2",
+      "layer_id": "m4:structure:G:beams"
+    },
+    {
+      "name": "m4:mech:G:cold-water-pipes::riser",
+      "layer_id": "m4:mech:G:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:G:cold-water-pipes::branch",
+      "layer_id": "m4:mech:G:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:G:hot-water-pipes::riser",
+      "layer_id": "m4:mech:G:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:G:hot-water-pipes::branch",
+      "layer_id": "m4:mech:G:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:G:drainage-pipes::riser",
+      "layer_id": "m4:mech:G:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:G:drainage-pipes::branch",
+      "layer_id": "m4:mech:G:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:G:conduits-and-trays::tray",
+      "layer_id": "m4:elec:G:conduits-and-trays"
+    },
+    {
+      "name": "m4:structure:L1:floor-slab::slab",
+      "layer_id": "m4:structure:L1:floor-slab"
+    },
+    {
+      "name": "m4:structure:L1:columns::column0-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column0-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column0-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column1-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column1-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column1-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column2-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column2-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column2-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column3-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column3-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column3-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column4-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column4-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column4-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column5-0",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column5-1",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:columns::column5-2",
+      "layer_id": "m4:structure:L1:columns"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam0",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam1",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam2",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam3",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam4",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::beam5",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::cross0",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::cross1",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:structure:L1:beams::cross2",
+      "layer_id": "m4:structure:L1:beams"
+    },
+    {
+      "name": "m4:mech:L1:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L1:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L1:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L1:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L1:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L1:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L1:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L1:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L1:drainage-pipes::riser",
+      "layer_id": "m4:mech:L1:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L1:drainage-pipes::branch",
+      "layer_id": "m4:mech:L1:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L1:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L1:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L1:partitions::wall0",
+      "layer_id": "m4:masonry:L1:partitions"
+    },
+    {
+      "name": "m4:masonry:L1:partitions::wall1",
+      "layer_id": "m4:masonry:L1:partitions"
+    },
+    {
+      "name": "m4:masonry:L1:partitions::wall2",
+      "layer_id": "m4:masonry:L1:partitions"
+    },
+    {
+      "name": "m4:masonry:L1:partitions::wall3",
+      "layer_id": "m4:masonry:L1:partitions"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::table0",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::table1",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::table2",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:seating-and-tables::table3",
+      "layer_id": "m4:decor:L1:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L1:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L1:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L1:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L1:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L1:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L1:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L1:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L1:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier0",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier1",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier2",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier3",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier4",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier5",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier6",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier7",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L1:cladding-panels::pier8",
+      "layer_id": "m4:facade:L1:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame0",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame1",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame2",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame3",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame4",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame5",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame6",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame7",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:frames:L1:window-frames::frame8",
+      "layer_id": "m4:frames:L1:window-frames"
+    },
+    {
+      "name": "m4:structure:L2:floor-slab::slab",
+      "layer_id": "m4:structure:L2:floor-slab"
+    },
+    {
+      "name": "m4:structure:L2:columns::column0-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column0-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column0-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column1-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column1-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column1-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column2-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column2-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column2-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column3-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column3-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column3-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column4-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column4-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column4-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column5-0",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column5-1",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:columns::column5-2",
+      "layer_id": "m4:structure:L2:columns"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam0",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam1",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam2",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam3",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam4",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::beam5",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::cross0",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::cross1",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:structure:L2:beams::cross2",
+      "layer_id": "m4:structure:L2:beams"
+    },
+    {
+      "name": "m4:mech:L2:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L2:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L2:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L2:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L2:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L2:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L2:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L2:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L2:drainage-pipes::riser",
+      "layer_id": "m4:mech:L2:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L2:drainage-pipes::branch",
+      "layer_id": "m4:mech:L2:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L2:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L2:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L2:partitions::wall0",
+      "layer_id": "m4:masonry:L2:partitions"
+    },
+    {
+      "name": "m4:masonry:L2:partitions::wall1",
+      "layer_id": "m4:masonry:L2:partitions"
+    },
+    {
+      "name": "m4:masonry:L2:partitions::wall2",
+      "layer_id": "m4:masonry:L2:partitions"
+    },
+    {
+      "name": "m4:masonry:L2:partitions::wall3",
+      "layer_id": "m4:masonry:L2:partitions"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::table0",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::table1",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::table2",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:seating-and-tables::table3",
+      "layer_id": "m4:decor:L2:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L2:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L2:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L2:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L2:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L2:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L2:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L2:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L2:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier0",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier1",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier2",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier3",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier4",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier5",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier6",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier7",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L2:cladding-panels::pier8",
+      "layer_id": "m4:facade:L2:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame0",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame1",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame2",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame3",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame4",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame5",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame6",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame7",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:frames:L2:window-frames::frame8",
+      "layer_id": "m4:frames:L2:window-frames"
+    },
+    {
+      "name": "m4:structure:L3:floor-slab::slab",
+      "layer_id": "m4:structure:L3:floor-slab"
+    },
+    {
+      "name": "m4:structure:L3:columns::column0-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column0-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column0-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column1-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column1-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column1-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column2-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column2-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column2-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column3-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column3-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column3-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column4-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column4-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column4-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column5-0",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column5-1",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:columns::column5-2",
+      "layer_id": "m4:structure:L3:columns"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam0",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam1",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam2",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam3",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam4",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::beam5",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::cross0",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::cross1",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:structure:L3:beams::cross2",
+      "layer_id": "m4:structure:L3:beams"
+    },
+    {
+      "name": "m4:mech:L3:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L3:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L3:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L3:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L3:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L3:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L3:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L3:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L3:drainage-pipes::riser",
+      "layer_id": "m4:mech:L3:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L3:drainage-pipes::branch",
+      "layer_id": "m4:mech:L3:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L3:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L3:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L3:partitions::wall0",
+      "layer_id": "m4:masonry:L3:partitions"
+    },
+    {
+      "name": "m4:masonry:L3:partitions::wall1",
+      "layer_id": "m4:masonry:L3:partitions"
+    },
+    {
+      "name": "m4:masonry:L3:partitions::wall2",
+      "layer_id": "m4:masonry:L3:partitions"
+    },
+    {
+      "name": "m4:masonry:L3:partitions::wall3",
+      "layer_id": "m4:masonry:L3:partitions"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::table0",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::table1",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::table2",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:seating-and-tables::table3",
+      "layer_id": "m4:decor:L3:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L3:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L3:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L3:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L3:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L3:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L3:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L3:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L3:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier0",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier1",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier2",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier3",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier4",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier5",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier6",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier7",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L3:cladding-panels::pier8",
+      "layer_id": "m4:facade:L3:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame0",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame1",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame2",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame3",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame4",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame5",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame6",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame7",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:frames:L3:window-frames::frame8",
+      "layer_id": "m4:frames:L3:window-frames"
+    },
+    {
+      "name": "m4:structure:L4:floor-slab::slab",
+      "layer_id": "m4:structure:L4:floor-slab"
+    },
+    {
+      "name": "m4:structure:L4:columns::column0-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column0-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column0-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column1-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column1-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column1-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column2-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column2-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column2-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column3-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column3-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column3-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column4-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column4-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column4-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column5-0",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column5-1",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:columns::column5-2",
+      "layer_id": "m4:structure:L4:columns"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam0",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam1",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam2",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam3",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam4",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::beam5",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::cross0",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::cross1",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:structure:L4:beams::cross2",
+      "layer_id": "m4:structure:L4:beams"
+    },
+    {
+      "name": "m4:mech:L4:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L4:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L4:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L4:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L4:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L4:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L4:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L4:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L4:drainage-pipes::riser",
+      "layer_id": "m4:mech:L4:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L4:drainage-pipes::branch",
+      "layer_id": "m4:mech:L4:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L4:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L4:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L4:partitions::wall0",
+      "layer_id": "m4:masonry:L4:partitions"
+    },
+    {
+      "name": "m4:masonry:L4:partitions::wall1",
+      "layer_id": "m4:masonry:L4:partitions"
+    },
+    {
+      "name": "m4:masonry:L4:partitions::wall2",
+      "layer_id": "m4:masonry:L4:partitions"
+    },
+    {
+      "name": "m4:masonry:L4:partitions::wall3",
+      "layer_id": "m4:masonry:L4:partitions"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::table0",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::table1",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::table2",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:seating-and-tables::table3",
+      "layer_id": "m4:decor:L4:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L4:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L4:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L4:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L4:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L4:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L4:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L4:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L4:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier0",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier1",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier2",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier3",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier4",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier5",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier6",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier7",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L4:cladding-panels::pier8",
+      "layer_id": "m4:facade:L4:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame0",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame1",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame2",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame3",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame4",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame5",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame6",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame7",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:frames:L4:window-frames::frame8",
+      "layer_id": "m4:frames:L4:window-frames"
+    },
+    {
+      "name": "m4:structure:L5:floor-slab::slab",
+      "layer_id": "m4:structure:L5:floor-slab"
+    },
+    {
+      "name": "m4:structure:L5:columns::column0-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column0-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column0-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column1-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column1-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column1-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column2-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column2-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column2-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column3-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column3-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column3-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column4-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column4-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column4-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column5-0",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column5-1",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:columns::column5-2",
+      "layer_id": "m4:structure:L5:columns"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam0",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam1",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam2",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam3",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam4",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::beam5",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::cross0",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::cross1",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:structure:L5:beams::cross2",
+      "layer_id": "m4:structure:L5:beams"
+    },
+    {
+      "name": "m4:mech:L5:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L5:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L5:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L5:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L5:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L5:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L5:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L5:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L5:drainage-pipes::riser",
+      "layer_id": "m4:mech:L5:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L5:drainage-pipes::branch",
+      "layer_id": "m4:mech:L5:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L5:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L5:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L5:partitions::wall0",
+      "layer_id": "m4:masonry:L5:partitions"
+    },
+    {
+      "name": "m4:masonry:L5:partitions::wall1",
+      "layer_id": "m4:masonry:L5:partitions"
+    },
+    {
+      "name": "m4:masonry:L5:partitions::wall2",
+      "layer_id": "m4:masonry:L5:partitions"
+    },
+    {
+      "name": "m4:masonry:L5:partitions::wall3",
+      "layer_id": "m4:masonry:L5:partitions"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::table0",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::table1",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::table2",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:seating-and-tables::table3",
+      "layer_id": "m4:decor:L5:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L5:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L5:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L5:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L5:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L5:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L5:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L5:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L5:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier0",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier1",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier2",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier3",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier4",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier5",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier6",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier7",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L5:cladding-panels::pier8",
+      "layer_id": "m4:facade:L5:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame0",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame1",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame2",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame3",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame4",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame5",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame6",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame7",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:frames:L5:window-frames::frame8",
+      "layer_id": "m4:frames:L5:window-frames"
+    },
+    {
+      "name": "m4:structure:L6:floor-slab::slab",
+      "layer_id": "m4:structure:L6:floor-slab"
+    },
+    {
+      "name": "m4:structure:L6:columns::column0-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column0-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column0-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column1-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column1-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column1-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column2-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column2-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column2-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column3-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column3-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column3-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column4-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column4-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column4-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column5-0",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column5-1",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:columns::column5-2",
+      "layer_id": "m4:structure:L6:columns"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam0",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam1",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam2",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam3",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam4",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::beam5",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::cross0",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::cross1",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:structure:L6:beams::cross2",
+      "layer_id": "m4:structure:L6:beams"
+    },
+    {
+      "name": "m4:mech:L6:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L6:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L6:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L6:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L6:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L6:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L6:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L6:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L6:drainage-pipes::riser",
+      "layer_id": "m4:mech:L6:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L6:drainage-pipes::branch",
+      "layer_id": "m4:mech:L6:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L6:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L6:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L6:partitions::wall0",
+      "layer_id": "m4:masonry:L6:partitions"
+    },
+    {
+      "name": "m4:masonry:L6:partitions::wall1",
+      "layer_id": "m4:masonry:L6:partitions"
+    },
+    {
+      "name": "m4:masonry:L6:partitions::wall2",
+      "layer_id": "m4:masonry:L6:partitions"
+    },
+    {
+      "name": "m4:masonry:L6:partitions::wall3",
+      "layer_id": "m4:masonry:L6:partitions"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::table0",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::table1",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::table2",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:seating-and-tables::table3",
+      "layer_id": "m4:decor:L6:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L6:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L6:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L6:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L6:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L6:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L6:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L6:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L6:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier0",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier1",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier2",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier3",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier4",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier5",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier6",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier7",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L6:cladding-panels::pier8",
+      "layer_id": "m4:facade:L6:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame0",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame1",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame2",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame3",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame4",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame5",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame6",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame7",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:frames:L6:window-frames::frame8",
+      "layer_id": "m4:frames:L6:window-frames"
+    },
+    {
+      "name": "m4:structure:L7:floor-slab::slab",
+      "layer_id": "m4:structure:L7:floor-slab"
+    },
+    {
+      "name": "m4:structure:L7:columns::column0-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column0-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column0-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column1-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column1-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column1-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column2-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column2-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column2-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column3-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column3-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column3-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column4-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column4-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column4-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column5-0",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column5-1",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:columns::column5-2",
+      "layer_id": "m4:structure:L7:columns"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam0",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam1",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam2",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam3",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam4",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::beam5",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::cross0",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::cross1",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:structure:L7:beams::cross2",
+      "layer_id": "m4:structure:L7:beams"
+    },
+    {
+      "name": "m4:mech:L7:cold-water-pipes::riser",
+      "layer_id": "m4:mech:L7:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L7:cold-water-pipes::branch",
+      "layer_id": "m4:mech:L7:cold-water-pipes"
+    },
+    {
+      "name": "m4:mech:L7:hot-water-pipes::riser",
+      "layer_id": "m4:mech:L7:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L7:hot-water-pipes::branch",
+      "layer_id": "m4:mech:L7:hot-water-pipes"
+    },
+    {
+      "name": "m4:mech:L7:drainage-pipes::riser",
+      "layer_id": "m4:mech:L7:drainage-pipes"
+    },
+    {
+      "name": "m4:mech:L7:drainage-pipes::branch",
+      "layer_id": "m4:mech:L7:drainage-pipes"
+    },
+    {
+      "name": "m4:elec:L7:conduits-and-trays::tray",
+      "layer_id": "m4:elec:L7:conduits-and-trays"
+    },
+    {
+      "name": "m4:masonry:L7:partitions::wall0",
+      "layer_id": "m4:masonry:L7:partitions"
+    },
+    {
+      "name": "m4:masonry:L7:partitions::wall1",
+      "layer_id": "m4:masonry:L7:partitions"
+    },
+    {
+      "name": "m4:masonry:L7:partitions::wall2",
+      "layer_id": "m4:masonry:L7:partitions"
+    },
+    {
+      "name": "m4:masonry:L7:partitions::wall3",
+      "layer_id": "m4:masonry:L7:partitions"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa0-base",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa0-back",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa0-cushion0",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa0-cushion1",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa0-cushion2",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::table0",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa1-base",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa1-back",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa1-cushion0",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa1-cushion1",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa1-cushion2",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::table1",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa2-base",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa2-back",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa2-cushion0",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa2-cushion1",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa2-cushion2",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::table2",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa3-base",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa3-back",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa3-cushion0",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa3-cushion1",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::sofa3-cushion2",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:seating-and-tables::table3",
+      "layer_id": "m4:decor:L7:seating-and-tables"
+    },
+    {
+      "name": "m4:decor:L7:beds-and-cabinets::bed0",
+      "layer_id": "m4:decor:L7:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L7:beds-and-cabinets::bed1",
+      "layer_id": "m4:decor:L7:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L7:beds-and-cabinets::bed2",
+      "layer_id": "m4:decor:L7:beds-and-cabinets"
+    },
+    {
+      "name": "m4:decor:L7:beds-and-cabinets::bed3",
+      "layer_id": "m4:decor:L7:beds-and-cabinets"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier0",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier1",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier2",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier3",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier4",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier5",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier6",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier7",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:facade:L7:cladding-panels::pier8",
+      "layer_id": "m4:facade:L7:cladding-panels"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame0",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame1",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame2",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame3",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame4",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame5",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame6",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame7",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:frames:L7:window-frames::frame8",
+      "layer_id": "m4:frames:L7:window-frames"
+    },
+    {
+      "name": "m4:roof:paving::roof deck",
+      "layer_id": "m4:roof:paving"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter0",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter1",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter2",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter3",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter4",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter5",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter6",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:planter-boxes::planter7",
+      "layer_id": "m4:roof:planter-boxes"
+    },
+    {
+      "name": "m4:roof:vegetation::plant0-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant0-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant0-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant1-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant1-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant1-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant2-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant2-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant2-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant3-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant3-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant3-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant4-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant4-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant4-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant5-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant5-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant5-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant6-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant6-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant6-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant7-0",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant7-1",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:vegetation::plant7-2",
+      "layer_id": "m4:roof:vegetation"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post0-0",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post0-1",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post1-0",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post1-1",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post2-0",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post2-1",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post3-0",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::post3-1",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat0",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat1",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat2",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat3",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat4",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat5",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat6",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat7",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat8",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat9",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat10",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat11",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat12",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat13",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat14",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:pergolas-and-timber::slat15",
+      "layer_id": "m4:roof:pergolas-and-timber"
+    },
+    {
+      "name": "m4:roof:stair-equipment-room::room",
+      "layer_id": "m4:roof:stair-equipment-room"
+    }
+  ]
+}
