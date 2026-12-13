@@ -1,3 +1,7 @@
+## 0.6.19 — Ceramic material tone variation
+
+- Model 04 ceramic wall tiles now have deterministic subtle tone variation (±3.6%); same geometry and layer IDs. Arithmetic sample checked; full syntax and visual validation pending.
+
 ## 0.6.18 — Mechanical junction collars
 
 - Added three steel junction collars per Model 04 mechanical pipe layer; full JavaScript parse and isolated junction geometry test passed. Visual validation pending.
