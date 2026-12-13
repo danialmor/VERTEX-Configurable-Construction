@@ -1,3 +1,7 @@
+## 0.6.10 — Continuous site perimeter
+
+- Extended streets, covered surrounding soil surfaces and filled perimeter terrain gaps. Browser validation pending.
+
 ## 0.6.9 — Volumetric terrain cutaway
 
 - Added full-depth soil base and surrounding terrain walls in cutaway mode. Browser validation pending.
