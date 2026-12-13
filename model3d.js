@@ -285,7 +285,7 @@ function m4FloorPart(t,p,xray){
  const rooms=Array.from({length:9},(_,i)=>({x:cols[i]+.23,w:cols[i+1]-cols[i]-.46,i})),visible=rooms.filter(r=>!xray||r.i<2||r.i>=4),finished=rooms.filter(r=>!xray||r.i>=4),con=palette.concrete;
  const layer=t.kind+':'+t.part;
  if(t.kind==='structure'){
-  if(t.part==='columns')for(let xx of cols)for(let zz of zs){if(xray&&xx>left&&xx<right&&zz>z+d*.35)xrayBox(xx-.22,y,zz-.22,.44,H-.22,.44);else box(xx-.22,y,zz-.22,.44,H-.22,.44,con,.45)}
+  if(t.part==='columns')for(let xx of cols)for(let zz of zs){if(xray&&xx>left&&xx<right&&zz>z+d*.35)xrayBox(xx-.22,y,zz-.22,.44,H-.22,.44);else box(xx-.22,y,zz-.22,.44,H-.22,.44,tint(con,1+(((cols.indexOf(xx)*3+zs.indexOf(zz)*2+((t.n%5)+5)%5)%5)-2)*.012),.45)}
   if(t.part==='beams'){for(let zz of zs){if(xray){box(x,top-.24,zz-.14,left-x,.24,.28,con,.45);xrayBox(left,top-.24,zz-.14,right-left,.24,.28);box(right,top-.24,zz-.14,x+w-right,.24,.28,con,.45)}else box(x,top-.24,zz-.14,w,.24,.28,con,.45)}for(let xx of cols){if(xray&&xx>left&&xx<right)xrayBox(xx-.14,top-.24,z,.28,.24,d);else box(xx-.14,top-.24,z,.28,.24,d,con,.45)}}
   if(t.part==='floor-slab'){if(xray){box(x-.08,top,z-.08,left-x+.08,.22,d+.16,con,.6);xrayBox(left,top,z-.08,right-left,.22,d+.16);box(right,top,z-.08,x+w-right+.08,.22,d+.16,con,.6)}else box(x-.08,top,z-.08,w+.16,.22,d+.16,con,.6);if(!bas&&!ground)for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7))box(r.x,top,f,r.w,.22,.74,con,.5)}
   return
