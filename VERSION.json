@@ -1,7 +1,15 @@
 {
-  "version": "0.6.4",
+  "version": "0.6.5",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.5",
+      "date": "2026-12-13",
+      "title": "Attached neighbors and sidewalks",
+      "changes": [
+        "Replaced surrounding green setbacks with sidewalks on street sides and attached X-ray buildings on neighbor sides. Street and neighbor selections are mutually exclusive per side. Browser validation pending."
+      ]
+    },
     {
       "version": "0.6.4",
       "date": "2026-12-13",
