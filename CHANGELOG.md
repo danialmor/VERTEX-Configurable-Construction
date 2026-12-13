@@ -1,3 +1,7 @@
+## 0.6.11 — Model 04 rooftop mechanical detail
+
+- Added condenser fan grilles, hubs and mounting bases within the existing roof-equipment layer. Visual and runtime validation pending.
+
 ## 0.6.10 — Continuous site perimeter
 
 - Extended streets, covered surrounding soil surfaces and filled perimeter terrain gaps. Browser validation pending.
