@@ -227,7 +227,14 @@ const m4stone=[.76,.75,.71],m4ivory=[.87,.82,.73],m4gray=[.57,.60,.62],m4dark=[.
 function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){box(x,y,z,w,.08,d,col,.6);for(let xx=x+.01;xx<x+w-.01;xx+=spacing)box(xx,y+.081,z,.014,.006,d,[.42,.43,.42]);for(let zz=z+.01;zz<z+d-.01;zz+=spacing)box(x,y+.081,zz,w,.006,.014,[.42,.43,.42])}
 function m4Planter(x,y,z,w,d){for(let zz of [z,z+d-.10])box(x,y,zz,w,.32,.10,m4stone,.5);for(let xx of [x,x+w-.10])box(xx,y,z,.10,.32,d,m4stone,.5);box(x+.10,y+.05,z+.10,w-.20,.15,d-.20,palette.soil,.8)}
 function m4Planting(x,y,z,w,d,seed){let R=rand(seed);box(x+.10,y,z+.10,w-.20,.04,d-.20,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
-function m4Pergola(x,y,z,w,d){box(x,y,z,w,.10,d,palette.wood,.45);for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20])box(xx,y+.10,zz,.12,2.4,.12,palette.wood,.35);for(let xx=x;xx<x+w;xx+=.25)box(xx,y+2.50,z,.12,.13,d,palette.wood,.35);for(let zz of [z,z+d-.13])box(x,y+2.37,zz,w,.13,.13,palette.wood,.35)}
+function m4Pergola(x,y,z,w,d){
+ // Detailed timber joinery and perimeter warm lighting.
+ for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20]){
+ box(xx-.035,y+.10,zz-.035,.19,.075,.19,m4dark,.2);
+ for(let dx of [0,.14])for(let dz of [0,.14])tube([xx-.01+dx,y+.175,zz-.01+dz],[xx-.01+dx,y+.20,zz-.01+dz],.012,chrome,8);
+ }
+ for(let zz of [z+.18,z+d-.18])glow(x+.20,y+2.32,zz,w-.40,.025,.035,warm);
+box(x,y,z,w,.10,d,palette.wood,.45);for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20])box(xx,y+.10,zz,.12,2.4,.12,palette.wood,.35);for(let xx=x;xx<x+w;xx+=.25)box(xx,y+2.50,z,.12,.13,d,palette.wood,.35);for(let zz of [z,z+d-.13])box(x,y+2.37,zz,w,.13,.13,palette.wood,.35)}
 function m4Site(p,exc){
  const low=-p.basements*H-.60,depth=-low;
  box(-2,low-1.10,-2,W+4,1.10,D+3.1,palette.soil,1);
@@ -306,8 +313,8 @@ function m4Landscape(t,p,levels){
  if(part==='waterproofing')box(x,y,z,w,.025,d,[.20,.26,.29],.65);
  if(part==='paving'||part==='stone-paving')m4Paving(x,y+(roof?.026:0),z,w,d,m4stone,.70);
  if(part==='planter-boxes')for(const b of boxes)m4Planter(b.x,y+.11,b.z,b.w,b.d);
- if(part==='vegetation')for(const b of boxes){m4Planting(b.x,y+.32,b.z,b.w,b.d,b.i+17);if(b.i%2===0)tree(b.x+b.w*.5,y+.35,b.z+b.d*.5,roof?.72:.90,b.i+23)}
- if(part==='lighting')for(const b of boxes){lamp(b.x+b.w+.12,y+.10,b.z+.21);glow(b.x+.15,y+.12,b.z+b.d+.05,b.w-.3,.025,.035,warm)}
+ if(part==='vegetation')for(const b of boxes){for(let j=0;j<7;j++){let xx=b.x+.18+j*(b.w-.36)/6;for(let k=0;k<3;k++){let zz=b.z+.18+k*(b.d-.36)/2;oval(xx,y+.37+(j%3)*.035,zz,.12,.15,.11,tint(leaf,.75+((j+k)%5)*.13),10,6,.45);if((j+k+b.i)%5===0)oval(xx,y+.52,zz,.045,.045,.045,[.91,.73,.36],8,5,.2)}}m4Planting(b.x,y+.32,b.z,b.w,b.d,b.i+17);if(b.i%2===0)tree(b.x+b.w*.5,y+.35,b.z+b.d*.5,roof?.72:.90,b.i+23)}
+ if(part==='lighting')for(const b of boxes){for(let dx of [.18,b.w-.18]){box(b.x+dx-.055,y+.09,b.z+b.d+.12,.11,.045,.11,m4dark,.2);glow(b.x+dx-.035,y+.136,b.z+b.d+.14,.07,.012,.07,warm)}lamp(b.x+b.w+.12,y+.10,b.z+.21);glow(b.x+.15,y+.12,b.z+b.d+.05,b.w-.3,.025,.035,warm)}
  if(part==='furniture'){for(let i=0;i<3;i++)bench(x+w*(.23+i*.23),y+.11,z+(roof?d*.57:.90));if(roof){for(let i=0;i<2;i++){let xx=x+w*(.28+i*.43),zz=z+d*.42;sofa(xx+.3,y+.21,zz+.3,1.9);box(xx+.5,y+.43,zz+1.2,.9,.07,.50,palette.wood,.3)}}}
  if(part==='pergolas-and-timber')for(let i=0;i<2;i++)m4Pergola(x+w*(.24+i*.44),y+.11,z+d*.35,3.8,2.7);
  if(part==='stair-equipment-room'){box(x+w*.57,y+.11,z+d*.18,3.0,2.65,2.45,m4stone,.48);box(x+w*.57+.12,y+.22,z+d*.18-.035,.86,2.10,.04,m4dark);for(let j=0;j<8;j++)box(x+w*.57+1.1,y+.34+j*.24,z+d*.18-.025,1.55,.07,.05,m4dark,.2)}
