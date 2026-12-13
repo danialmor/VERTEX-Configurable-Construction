@@ -1,3 +1,7 @@
+## 0.6.25 — Paving joint surface seating
+
+- Model 04 paving joints now embed 1 mm into the slab with 3 mm visible relief, removing the previous floating gap. Full model JavaScript parse and isolated bounds/seating tests passed (75 configurations, 1135 joints); browser validation pending.
+
 ## 0.6.24 — Paving patch material variation
 
 - Model 04 paving patches now use deterministic ±3% colour variation without additional meshes or layer changes. Arithmetic bounds checked across 9471 coordinate combinations plus five fractional positions; full model JavaScript syntax passed; browser validation pending.
