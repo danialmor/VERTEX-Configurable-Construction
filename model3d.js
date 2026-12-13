@@ -239,9 +239,10 @@ function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
  // Stable patch tones without adding meshes or changing layer ownership.
  const tone=((Math.round(x*10)+3*Math.round(z*10)+7*Math.round(y*10))%5+5)%5;
  box(x,y,z,w,.08,d,tint(col,.97+tone*.015),.6);
+ // Embed joints 1 mm into the slab; leave a 3 mm visible relief.
  const grout=[.42,.43,.42],joint=.014;
- for(let dx=spacing;dx<w;dx+=spacing){const left=dx-joint/2;if(left>0&&left+joint<=w)box(x+left,y+.081,z,joint,.006,d,grout)}
- for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.081,z+front,w,.006,joint,grout)}
+ for(let dx=spacing;dx<w;dx+=spacing){const left=dx-joint/2;if(left>0&&left+joint<=w)box(x+left,y+.079,z,joint,.004,d,grout)}
+ for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.079,z+front,w,.004,joint,grout)}
 }
 function m4Planter(x,y,z,w,d){for(let zz of [z,z+d-.10])box(x,y,zz,w,.32,.10,m4stone,.5);for(let xx of [x,x+w-.10])box(xx,y,z,.10,.32,d,m4stone,.5);box(x+.10,y+.05,z+.10,w-.20,.15,d-.20,palette.soil,.8)}
 function m4Planting(x,y,z,w,d,seed){let R=rand(seed);box(x+.10,y,z+.10,w-.20,.04,d-.20,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
