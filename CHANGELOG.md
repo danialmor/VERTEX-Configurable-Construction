@@ -1,3 +1,7 @@
+## 0.6.11 — Soil and street X-ray controls
+
+- Added independent site transparency controls and underground reveal. Browser validation pending.
+
 ## 0.6.13 — Basement mechanical valve details
 
 - Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending.
