@@ -1,3 +1,7 @@
+## 0.6.18 — Mechanical junction collars
+
+- Added three steel junction collars per Model 04 mechanical pipe layer; full JavaScript parse and isolated junction geometry test passed. Visual validation pending.
+
 ## 0.6.17 — Mechanical riser supports
 
 - Added two steel support clamps with mounting tabs per Model 04 mechanical riser; syntax passed; visual validation pending.
