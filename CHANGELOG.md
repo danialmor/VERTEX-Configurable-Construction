@@ -1,3 +1,7 @@
+## 0.6.15 — Restore construction site works
+
+- Restore excavation and retention independently of surrounding terrain visibility.
+
 ## 0.6.14 — Hide terrain completely
 
 - Added complete soil and street visibility toggle.
