@@ -1,3 +1,7 @@
+## 0.6.8 — Adjustable neighbor heights
+
+- Added independent neighbor height controls for each side. Browser validation pending.
+
 ## 0.6.7 — Neighbor box appearance
 
 - Added selectable solid and X-ray neighbor boxes. Browser validation pending.
