@@ -1,3 +1,7 @@
+## 0.6.14 — Hide terrain completely
+
+- Added complete soil and street visibility toggle.
+
 ## 0.6.12 — Default site X-ray visibility
 
 - Default both site X-ray options to enabled while retaining explicit user choices.
