@@ -1,7 +1,15 @@
 {
-  "version": "0.6.14",
+  "version": "0.6.15",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.15",
+      "date": "2026-12-13",
+      "title": "Restore construction site works",
+      "changes": [
+        "Restored local excavation geometry and retaining structures independently of surrounding terrain visibility. Foundation geometry remains enabled according to construction progress."
+      ]
+    },
     {
       "version": "0.6.14",
       "date": "2026-12-13",
