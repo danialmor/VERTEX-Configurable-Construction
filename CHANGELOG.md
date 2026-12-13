@@ -1,3 +1,7 @@
+## 0.6.12 — Default site X-ray visibility
+
+- Default both site X-ray options to enabled while retaining explicit user choices.
+
 ## 0.6.11 — Soil and street X-ray controls
 
 - Added independent site transparency controls and underground reveal. Browser validation pending.
