@@ -1,3 +1,7 @@
+## 0.6.24 — Paving patch material variation
+
+- Model 04 paving patches now use deterministic ±3% colour variation without additional meshes or layer changes. Arithmetic bounds checked across 9471 coordinate combinations plus five fractional positions; full model JavaScript syntax passed; browser validation pending.
+
 ## 0.6.23 — Paving grout edge detailing
 
 - Model 04 paving grout now starts at interior grid lines and stays within the slab footprint, avoiding overhanging edge joints. Isolated bounds test passed for 84 dimension/spacing combinations; full source syntax and browser validation pending.
