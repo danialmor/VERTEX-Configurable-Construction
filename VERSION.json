@@ -1,7 +1,15 @@
 {
-  "version": "0.6.12",
+  "version": "0.6.13",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.13",
+      "date": "2026-12-13",
+      "title": "Basement mechanical valve details",
+      "changes": [
+        "Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending."
+      ]
+    },
     {
       "version": "0.6.12",
       "date": "2026-12-13",
