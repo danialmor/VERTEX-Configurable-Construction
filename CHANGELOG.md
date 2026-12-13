@@ -1,3 +1,7 @@
+## 0.6.16 — Model 04 pipe coupling detail
+
+- Added steel riser coupling collars. Visual validation pending.
+
 ## 0.6.15 — Restore construction site works
 
 - Restore excavation and retention independently of surrounding terrain visibility.
