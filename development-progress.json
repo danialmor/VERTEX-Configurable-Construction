@@ -1,0 +1,62 @@
+{
+  "packages": [
+    {
+      "name": "Furniture geometry and colours",
+      "addressed": true
+    },
+    {
+      "name": "Roof garden",
+      "addressed": true
+    },
+    {
+      "name": "Vegetation and landscaping",
+      "addressed": true
+    },
+    {
+      "name": "Architectural lighting",
+      "addressed": true
+    },
+    {
+      "name": "Facade details",
+      "addressed": true
+    },
+    {
+      "name": "Electrical details",
+      "addressed": true
+    },
+    {
+      "name": "Mechanical equipment",
+      "addressed": false
+    },
+    {
+      "name": "Realistic material textures",
+      "addressed": false
+    },
+    {
+      "name": "Independent object separation",
+      "addressed": false
+    },
+    {
+      "name": "Visual comparison and testing",
+      "addressed": false
+    }
+  ],
+  "history": [
+    {
+      "revision": "Start",
+      "percent": 0
+    },
+    {
+      "revision": "6b3c3a6",
+      "percent": 10
+    },
+    {
+      "revision": "a1678f9",
+      "percent": 40
+    },
+    {
+      "revision": "4fa4830",
+      "percent": 60
+    }
+  ]
+}
