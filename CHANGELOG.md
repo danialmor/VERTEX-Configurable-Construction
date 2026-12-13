@@ -1,3 +1,7 @@
+## 0.6.5 — Attached neighbors and sidewalks
+
+- Replaced green setbacks with sidewalks and attached neighbors; mutually exclusive side controls. Browser validation pending.
+
 ## 0.6.4 — Configurable site surroundings
 
 - Expanded site ground and added per-project street and X-ray neighbor controls. Browser validation pending.
