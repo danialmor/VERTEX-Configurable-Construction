@@ -34,7 +34,7 @@
       "name": "Realistic material textures",
       "addressed": false,
       "status": "in progress",
-      "notes": "Model 04 ceramic wall tiles now have deterministic subtle tone variation (±3.6%); same geometry and layer IDs. Arithmetic sample checked; full syntax and visual validation pending. Model 04 concrete columns now use deterministic per-column tone variation (±2.4%), retaining geometry and layer IDs. Arithmetic range checked across 12 floor indices and 40 column positions; full syntax and visual validation pending. Model 04 timber door leaves now use five deterministic tones within ±5%, including basement floors; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full JavaScript syntax passed; visual validation pending. Model 04 stone finish panels now use five deterministic tones within ±4%; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full syntax and visual validation pending."
+      "notes": "Model 04 ceramic wall tiles now have deterministic subtle tone variation (±3.6%); same geometry and layer IDs. Arithmetic sample checked; full syntax and visual validation pending. Model 04 concrete columns now use deterministic per-column tone variation (±2.4%), retaining geometry and layer IDs. Arithmetic range checked across 12 floor indices and 40 column positions; full syntax and visual validation pending. Model 04 timber door leaves now use five deterministic tones within ±5%, including basement floors; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full JavaScript syntax passed; visual validation pending. Model 04 stone finish panels now use five deterministic tones within ±4%; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full syntax and visual validation pending. Model 04 paving grout now starts at interior grid lines and stays within the slab footprint, avoiding overhanging edge joints. Isolated bounds test passed for 84 dimension/spacing combinations; full source syntax and browser validation pending."
     },
     {
       "name": "Independent object separation",
@@ -111,6 +111,11 @@
       "revision": "19c7431e71dd79c2418c0e3e3063aa9be85a0674",
       "percent": 60,
       "note": "Model 04 stone finish panels now use five deterministic tones within ±4%; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full syntax and visual validation pending."
+    },
+    {
+      "revision": "06a713c46bf4378b1361beda4d8b1a111fed1c52",
+      "percent": 60,
+      "note": "Model 04 paving grout now starts at interior grid lines and stays within the slab footprint, avoiding overhanging edge joints. Isolated bounds test passed for 84 dimension/spacing combinations; full source syntax and browser validation pending."
     }
   ]
 }
