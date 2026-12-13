@@ -353,7 +353,7 @@ function surroundings(p,xray){
  const street=p.siteContext?.roads?.[side]??side==='front',neighbor=p.siteContext?.neighbors?.[side]&&!street;
  put(0,-.26,0,len,.20,16,land);
  if(street){put(0,-.08,0,len,.10,1.8,paving);put(0,-.025,1.8,len,.04,6,road);put(0,-.08,7.8,len,.10,1.8,paving);for(let u=0;u<len-1;u+=3)put(u,.018,4.76,1.4,.015,.08,mark);}
- if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;for(let f=0;f<3;f++)xrayBox(x,f*3,z,horizontal?l:depth,2.95,horizontal?depth:l);}
+ if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;if(p.siteContext?.neighborMode==='xray')xrayBox(x,0,z,horizontal?l:depth,9,horizontal?depth:l);else box(x,0,z,horizontal?l:depth,9,horizontal?depth:l,[.58,.61,.65],.55);}
  }
 }
 function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p,s.xray));return buildLayered(s)}surroundings(s.p,s.xray);if(s.xray){site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);}for(const l of s.shown)if(s.xray||l.n>=0)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))if(s.xray||l.n>=0)floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
