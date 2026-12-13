@@ -26,7 +26,9 @@
     },
     {
       "name": "Mechanical equipment",
-      "addressed": false
+      "addressed": false,
+      "status": "in progress",
+      "notes": "Rooftop condenser mounting bases, fan grilles and hubs implemented; remaining mechanical detail and visual validation pending."
     },
     {
       "name": "Realistic material textures",
@@ -57,6 +59,11 @@
     {
       "revision": "4fa4830",
       "percent": 60
+    },
+    {
+      "revision": "aab570f1a0b3b05519a5c51383da038f91ef2974",
+      "percent": 60,
+      "note": "Incremental roof equipment geometry; no package completion claimed."
     }
   ]
 }
