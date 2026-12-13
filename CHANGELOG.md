@@ -1,3 +1,7 @@
+## 0.6.13 — Basement mechanical valve details
+
+- Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending.
+
 ## 0.6.12 — Model 04 condenser details
 
 - Added side ventilation slats and support rails. Syntax and isolated geometry-call test passed; visual validation pending.
