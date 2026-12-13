@@ -1,3 +1,7 @@
+## 0.6.9 — Volumetric terrain cutaway
+
+- Added full-depth soil base and surrounding terrain walls in cutaway mode. Browser validation pending.
+
 ## 0.6.8 — Adjustable neighbor heights
 
 - Added independent neighbor height controls for each side. Browser validation pending.
