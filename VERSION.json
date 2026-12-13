@@ -1,7 +1,15 @@
 {
-  "version": "0.6.9",
+  "version": "0.6.10",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.10",
+      "date": "2026-12-13",
+      "title": "Continuous site perimeter",
+      "changes": [
+        "Extended roads and sidewalks to terrain edges, paved surrounding soil surfaces, and filled perimeter soil volumes. Browser validation pending."
+      ]
+    },
     {
       "version": "0.6.9",
       "date": "2026-12-13",
