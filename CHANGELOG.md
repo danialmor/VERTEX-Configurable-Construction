@@ -1,3 +1,7 @@
+## 0.6.20 — Concrete column material variation
+
+- Model 04 concrete columns now use deterministic per-column tone variation (±2.4%), retaining geometry and layer IDs. Arithmetic range checked across 12 floor indices and 40 column positions; full syntax and visual validation pending.
+
 ## 0.6.19 — Ceramic material tone variation
 
 - Model 04 ceramic wall tiles now have deterministic subtle tone variation (±3.6%); same geometry and layer IDs. Arithmetic sample checked; full syntax and visual validation pending.
