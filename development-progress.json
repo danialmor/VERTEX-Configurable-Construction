@@ -68,10 +68,28 @@
       "visualValidation": "pending"
     },
     "latest": {
-      "revision": "0ac13c8",
+      "revision": "60744fbbe7fee44539f51b9f6a71434d2b0185ec",
       "status": "source-committed-ci-pending",
-      "changes": "Basement pump assemblies and valves with individual object IDs",
+      "changes": "Independent foam concrete screed on eleven levels; parking markings raised above screed; coverage assertion added",
       "visualValidation": "pending"
-    }
+    },
+    "history": [
+      {
+        "revision": "0ac13c8",
+        "status": "build-passed",
+        "runId": 49074898246
+      },
+      {
+        "revision": "97788d5",
+        "status": "publication-passed",
+        "runId": 49076239301
+      },
+      {
+        "revision": "60744fbbe7fee44539f51b9f6a71434d2b0185ec",
+        "status": "source-committed-ci-pending",
+        "changes": "Independent foam concrete screed on eleven levels; parking markings raised above screed; coverage assertion added",
+        "visualValidation": "pending"
+      }
+    ]
   }
 }
