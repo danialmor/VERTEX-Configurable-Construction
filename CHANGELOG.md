@@ -1,3 +1,7 @@
+## 0.6.21 — Timber door material variation
+
+- Model 04 timber door leaves now use five deterministic tones within ±5%, including basement floors; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full JavaScript syntax passed; visual validation pending.
+
 ## 0.6.20 — Concrete column material variation
 
 - Model 04 concrete columns now use deterministic per-column tone variation (±2.4%), retaining geometry and layer IDs. Arithmetic range checked across 12 floor indices and 40 column positions; full syntax and visual validation pending.
