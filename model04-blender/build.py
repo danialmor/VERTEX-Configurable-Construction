@@ -87,4 +87,4 @@ bpy.ops.export_scene.gltf(filepath=str((out/"Model04.glb").resolve()),export_for
 bpy.ops.object.camera_add(location=(63,-52,45)); cam=bpy.context.object; cam.rotation_euler=(Vector((18,8,8))-cam.location).to_track_quat("-Z","Y").to_euler(); cam.data.type="ORTHO"; cam.data.ortho_scale=61; scene.camera=cam
 scene.world=bpy.data.worlds.new("Studio"); scene.world.use_nodes=True; scene.world.node_tree.nodes["Background"].inputs[0].default_value=(.32,.36,.45,1)
 bpy.ops.object.light_add(type="AREA",location=(12,-10,40)); bpy.context.object.data.energy=3500; bpy.context.object.data.shape="DISK"; bpy.context.object.data.size=25
-scene.render.engine="CYCLES"; scene.cycles.samples=12; scene.render.resolution_x=1000; scene.render.resolution_y=1000; scene.render.resolution_percentage=100; scene.render.filepath=str((out/"preview.png").resolve()); bpy.ops.render.render(write_still=True)
+scene.render.engine="CYCLES"; scene.cycles.samples=32; scene.cycles.use_denoising=False; scene.render.resolution_x=1000; scene.render.resolution_y=1000; scene.render.resolution_percentage=100; scene.render.filepath=str((out/"preview.png").resolve()); bpy.ops.render.render(write_still=True)
