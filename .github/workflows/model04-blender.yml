@@ -13,7 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update && sudo apt-get install -y blender
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
+      - name: Verify Blender Python dependencies
+        run: blender -b --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Build and render
         run: |
           python3 -m py_compile model04-blender/build.py
