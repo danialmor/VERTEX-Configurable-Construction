@@ -346,13 +346,15 @@ function buildLayered(s){
 }
 
 function surroundings(p){
- const road=[.19,.22,.25],land=[.37,.43,.37],mark=[.88,.85,.67],sides=['front','rear','left','right'];
- for(const side of sides){const horizontal=side==='front'||side==='rear',positive=side==='front'||side==='right',edge=horizontal?D:W,len=horizontal?W:D;
+ const road=[.19,.22,.25],paving=[.57,.58,.59],land=[.32,.34,.35],mark=[.88,.85,.67];
+ for(const side of ['front','rear','left','right']){const horizontal=side==='front'||side==='rear',positive=side==='front'||side==='right',edge=horizontal?D:W,len=horizontal?W:D;
  const put=(u,y,v,l,h,d,c)=>horizontal?box(u,y,positive?edge+v:-v-d,l,h,d,c,.55):box(positive?edge+v:-v-d,y,u,d,h,l,c,.55);
- put(-2,-.25,2,len+4,.22,14,land);
- if(p.siteContext?.roads?.[side]??side==='front'){put(-2,-.025,3,len+4,.04,6,road);for(let u=0;u<len-1;u+=3)put(u,.018,5.96,1.4,.015,.08,mark);}
- if(p.siteContext?.neighbors?.[side]){const v=10,depth=5;for(let u=1;u<len-3;u+=8){const l=Math.min(6,len-u-1);if(l<2)continue;const x=horizontal?u:(positive?W+v:-v-depth),z=horizontal?(positive?D+v:-v-depth):u;for(let f=0;f<3;f++)xrayBox(x,f*3,z,horizontal?l:depth,2.95,horizontal?depth:l);}}
- }}
+ const street=p.siteContext?.roads?.[side]??side==='front',neighbor=p.siteContext?.neighbors?.[side]&&!street;
+ put(0,-.26,0,len,.20,16,land);
+ if(street){put(0,-.08,0,len,.10,1.8,paving);put(0,-.025,1.8,len,.04,6,road);put(0,-.08,7.8,len,.10,1.8,paving);for(let u=0;u<len-1;u+=3)put(u,.018,4.76,1.4,.015,.08,mark);}
+ if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;for(let f=0;f<3;f++)xrayBox(x,f*3,z,horizontal?l:depth,2.95,horizontal?depth:l);}
+ }
+}
 function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p));return buildLayered(s)}surroundings(s.p);site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);for(const l of s.shown)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
 /* Labels are anchored in world coordinates, projected each frame. No edge pins. */
 function labelAnchors(s,p){
