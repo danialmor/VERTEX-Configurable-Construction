@@ -251,6 +251,17 @@ function m4SitePart(t,p){
   if(t.part==='starter-reinforcement')for(let x of grid(.7,W-.7,10))for(let z of grid(.7,D-.7,4)){box(x-.40,y,z-.40,.80,.08,.80,palette.concrete,.55);for(let dx of [-.13,.13])for(let dz of [-.13,.13])beam([x+dx,y+.08,z+dz],[x+dx,y+.45,z+dz],palette.steel,.020)}
  }
 }
+/* Model 04 reference-inspired upholstery, cushions, rugs and balcony furniture. */
+function m4DetailedLiving(x,y,z,w,n,i){
+ const colors=[[.76,.68,.57],[.88,.83,.74],[.60,.63,.61],[.72,.59,.47],[.83,.77,.68],[.57,.60,.66],[.78,.71,.64]];
+ const c=colors[((n+i)%colors.length+colors.length)%colors.length],accent=tint(c,.83);
+ box(x-.06,y-.008,z-.12,w+.12,.012,1.42,[.61,.53,.44],.35);
+ for(let dx of [.09,w-.16])for(let dz of [.07,.57])box(x+dx,y,z+dz,.065,.12,.065,m4dark);
+ box(x,y+.12,z,w,.30,.70,c,.28);
+ for(let j=0;j<3;j++){let a=(w-.32)/3;box(x+.16+j*a,y+.42,z+.055,a-.025,.12,.48,tint(c,1.06),.25);oval(x+.16+(j+.5)*a,y+.70,z+.57,a*.46,.22,.11,c,16,10,.22);}
+ for(let dx of [.075,w-.075])oval(x+dx,y+.49,z+.35,.095,.15,.32,accent,16,10,.25);
+ for(let j=0;j<2;j++)oval(x+.30+j*(w-.60),y+.69,z+.42,.15,.16,.075,j?accent:[.88,.83,.73],16,10,.22);
+}
 function m4FloorPart(t,p,xray){
  const y=t.n*H,bas=t.n<0,ground=t.level==='G',x=bas?0:.45,z=bas?0:.42,w=bas?W:W-.9,d=bas?D:D-.84,f=z+d,top=y+H-.22;
  const cols=grid(x+.37,x+w-.37,10),zs=grid(z+.46,f-.46,4),left=x+w*.23,right=x+w*.44,core=x+w*.66,stair=x+w*.74;
@@ -286,7 +297,7 @@ function m4FloorPart(t,p,xray){
   for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;box(x-.23,y+.02,zz,.20,H-.04,.24,m4stone,.5);for(let yy of [y+.02,y+H-.48])box(x-.23,yy,zz+.25,.20,.44,dd-.25,m4stone,.5)}
  }else if(!ground){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7))rail(r.x+.04,y+.22,f+.67,r.w-.08,m4dark)}else{box(x+w*.78,y+H-.57,f-.05,w*.20,.22,1.20,m4dark,.2);glow(x+w*.79,y+H-.61,f+.83,w*.18,.025,.07,warm)}return}
  if(t.kind==='doors'){if(t.part==='window-glazing'){for(const r of visible){const zz=f-.14;if(!xray||r.i<2||ground)glazing(r.x+.16,y+.81,zz,r.w-.32,H-1.12,.022,P.glass)}if(!bas)for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;glazing(x-.24,y+.49,zz+.25,.023,H-1.0,dd-.27,P.glass)}}else for(const r of visible){box(r.x+.42,y+.17,z+.57,.82,2.03,.065,palette.wood,.3);box(r.x+1.13,y+1.11,z+.645,.04,.06,.04,chrome,.1)}return}
- if(t.kind==='decor'){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7)){if(t.part==='seating-and-tables'){sofa(r.x+.18,y+.19,f-1.55,Math.min(r.w-.36,2.1));box(r.x+.60,y+.42,f-.54,.90,.07,.45,palette.wood,.3);for(let dx of [.64,1.42])for(let dz of [f-.50,f-.15])box(r.x+dx,y+.19,dz,.04,.23,.04,m4dark)}if(t.part==='beds-and-cabinets'){box(r.x+.35,y+.30,z+2,1.40,.32,1.90,palette.wood,.3);box(r.x+.38,y+.62,z+2.03,1.34,.14,1.84,fabric,.2);for(let j of [0,1])box(r.x+.42+j*.65,y+.76,z+2.08,.59,.12,.36,palette.white,.2);box(r.x+r.w-.65,y+.19,z+1.0,.50,2.0,.85,palette.wood,.3)}if(t.part==='plants-and-accessories'){box(r.x+r.w-.50,y+.19,f-1.2,.35,.40,.35,m4stone,.45);tree(r.x+r.w-.33,y+.57,f-1.03,.38,r.i+t.n*19);box(r.x+.25,y+1.45,z+.39,.65,.42,.04,[.48,.57,.62],.2)}}return}
+ if(t.kind==='decor'){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7)){if(t.part==='seating-and-tables'){m4DetailedLiving(r.x+.18,y+.19,f-1.55,Math.min(r.w-.36,2.1),t.n,r.i);box(r.x+.60,y+.42,f-.54,.90,.07,.45,palette.wood,.3);for(let dx of [.64,1.42])for(let dz of [f-.50,f-.15])box(r.x+dx,y+.19,dz,.04,.23,.04,m4dark)}if(t.part==='beds-and-cabinets'){box(r.x+.35,y+.30,z+2,1.40,.32,1.90,palette.wood,.3);box(r.x+.38,y+.62,z+2.03,1.34,.14,1.84,fabric,.2);for(let j of [0,1])box(r.x+.42+j*.65,y+.76,z+2.08,.59,.12,.36,palette.white,.2);box(r.x+r.w-.65,y+.19,z+1.0,.50,2.0,.85,palette.wood,.3)}if(t.part==='plants-and-accessories'){box(r.x+r.w-.50,y+.19,f-1.2,.35,.40,.35,m4stone,.45);tree(r.x+r.w-.33,y+.57,f-1.03,.38,r.i+t.n*19);box(r.x+.25,y+1.45,z+.39,.65,.42,.04,[.48,.57,.62],.2)}}return}
 }
 function m4Landscape(t,p,levels){
  const roof=t.kind==='roof',y=roof?(levels.at(-1).n+1)*H:.025,x=roof?.65:-1.55,z=roof?.65:D+.12,w=roof?W-1.3:W+3.1,d=roof?D-1.3:1.55,part=t.part,boxes=[];
