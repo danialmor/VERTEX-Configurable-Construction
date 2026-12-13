@@ -5,7 +5,7 @@ on:
     paths: ['model04-blender/**', '.github/workflows/model04-blender.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -44,3 +44,28 @@ jobs:
           path: model04-output/
           retention-days: 7
           if-no-files-found: error
+
+      - name: Publish validated experimental model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git worktree add --detach /tmp/model-library origin/main
+          export SHORT_SHA="${GITHUB_SHA:0:7}"
+          mkdir -p "/tmp/model-library/experimental-assets/$SHORT_SHA"
+          cp model04-output/{Model04.glb,preview.png,manifest.json} "/tmp/model-library/experimental-assets/$SHORT_SHA/"
+          cd /tmp/model-library
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path('experimental-assets/catalog.json')
+          entries=json.loads(p.read_text()) if p.exists() else []
+          sha=os.environ['SHORT_SHA']
+          if not any(e['sha']==sha for e in entries):
+              entries.append({'name':'Experimental model '+sha,'sha':sha,'run':int(os.environ['GITHUB_RUN_ID'])})
+          p.write_text(json.dumps(entries,indent=2))
+          PY
+          git add experimental-assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive validated experimental model $SHORT_SHA"
+            git push origin HEAD:main
+          fi
