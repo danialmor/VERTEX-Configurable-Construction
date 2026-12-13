@@ -1,7 +1,16 @@
 {
-  "version": "0.6.0",
-  "date": "2026-12-11",
+  "version": "0.6.1",
+  "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.1",
+      "date": "2026-12-13",
+      "title": "Experimental model access and reverse zoom",
+      "changes": [
+        "Added experimental model library access on the main page.",
+        "Added a reverse mouse-wheel zoom control for simulator renderers. Browser verification pending."
+      ]
+    },
     {
       "version": "0.6.0",
       "date": "2026-12-11",
