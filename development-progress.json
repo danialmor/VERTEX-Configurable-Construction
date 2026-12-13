@@ -58,5 +58,20 @@
       "revision": "4fa4830",
       "percent": 60
     }
-  ]
+  ],
+  "blenderPipeline": {
+    "baseline": {
+      "revision": "c03183a",
+      "runId": 49073906016,
+      "status": "build-and-artifact-validation-passed",
+      "artifactId": 16658918645,
+      "visualValidation": "pending"
+    },
+    "latest": {
+      "revision": "0ac13c8",
+      "status": "source-committed-ci-pending",
+      "changes": "Basement pump assemblies and valves with individual object IDs",
+      "visualValidation": "pending"
+    }
+  }
 }
