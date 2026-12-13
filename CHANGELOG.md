@@ -1,3 +1,7 @@
+## 0.6.4 — Configurable site surroundings
+
+- Expanded site ground and added per-project street and X-ray neighbor controls. Browser validation pending.
+
 # Changelog
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
