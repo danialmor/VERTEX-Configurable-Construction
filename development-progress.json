@@ -28,7 +28,7 @@
       "name": "Mechanical equipment",
       "addressed": false,
       "status": "in progress",
-      "notes": "Rooftop condenser mounting bases, fan grilles and hubs implemented; remaining mechanical detail and visual validation pending. Added condenser side ventilation slats and support rails; JavaScript parse and isolated geometry-call test passed. Browser validation pending. Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending."
+      "notes": "Rooftop condenser mounting bases, fan grilles and hubs implemented; remaining mechanical detail and visual validation pending. Added condenser side ventilation slats and support rails; JavaScript parse and isolated geometry-call test passed. Browser validation pending. Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending. Added two steel coupling collars per riser; syntax: passed. Visual validation pending."
     },
     {
       "name": "Realistic material textures",
@@ -74,6 +74,11 @@
       "revision": "fe29e5f2e26976058fcea67a048e41e583c62241",
       "percent": 60,
       "note": "Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending."
+    },
+    {
+      "revision": "a8246fa3c9f5e8a18cc5e78140ccf9c5133f302f",
+      "percent": 60,
+      "note": "Mechanical riser coupling collars; syntax: passed; visual validation pending."
     }
   ]
 }
