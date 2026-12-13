@@ -1,7 +1,15 @@
 {
-  "version": "0.6.18",
+  "version": "0.6.19",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.19",
+      "date": "2026-12-13",
+      "title": "Ceramic material tone variation",
+      "changes": [
+        "Model 04 ceramic wall tiles now have deterministic subtle tone variation (±3.6%); same geometry and layer IDs. Arithmetic sample checked; full syntax and visual validation pending."
+      ]
+    },
     {
       "version": "0.6.18",
       "date": "2026-12-13",
