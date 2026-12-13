@@ -1,7 +1,15 @@
 {
-  "version": "0.6.12",
+  "version": "0.6.14",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.14",
+      "date": "2026-12-13",
+      "title": "Hide terrain completely",
+      "changes": [
+        "Added per-project toggle to omit soil, roads and sidewalks from rendering while revealing basement geometry."
+      ]
+    },
     {
       "version": "0.6.12",
       "date": "2026-12-13",
