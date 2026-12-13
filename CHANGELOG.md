@@ -1,3 +1,7 @@
+## 0.6.12 — Model 04 condenser details
+
+- Added side ventilation slats and support rails. Syntax and isolated geometry-call test passed; visual validation pending.
+
 ## 0.6.11 — Model 04 rooftop mechanical detail
 
 - Added condenser fan grilles, hubs and mounting bases within the existing roof-equipment layer. Visual and runtime validation pending.
