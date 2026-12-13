@@ -1,3 +1,7 @@
+## 0.6.7 — Neighbor box appearance
+
+- Added selectable solid and X-ray neighbor boxes. Browser validation pending.
+
 ## 0.6.6 — Solid terrain and underground X-ray
 
 - Added continuous terrain block in normal mode and gated underground geometry and labels by X-ray. Browser validation pending.
