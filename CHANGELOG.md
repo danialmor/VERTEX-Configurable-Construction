@@ -1,3 +1,7 @@
+## 0.6.22 — Stone finish material variation
+
+- Model 04 stone finish panels now use five deterministic tones within ±4%; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full syntax and visual validation pending.
+
 ## 0.6.21 — Timber door material variation
 
 - Model 04 timber door leaves now use five deterministic tones within ±5%, including basement floors; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full JavaScript syntax passed; visual validation pending.
