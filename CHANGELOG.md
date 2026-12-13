@@ -2,6 +2,11 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.6.3 — 2026-12-13 — Four-sided envelope geometry
+
+- Added rear and side envelope bays and refreshed renderer cache keys.
+- Elevation controls display completed non-X-ray geometry without changing saved progress. Visual verification pending.
+
 ## 0.6.2 — 2026-12-13 — Four elevation views
 
 - Added four orthographic elevation camera controls to both simulator renderers. Browser testing pending.
