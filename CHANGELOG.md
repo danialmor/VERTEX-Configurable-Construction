@@ -2,6 +2,10 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.6.1 — 2026-12-13 — Experimental model access and reverse zoom
+
+- Added experimental model library access and reverse wheel zoom controls. Browser verification pending.
+
 ## 0.6.0 — 2026-12-11 — Model 04 — Layered Construction
 
 - Added Model 04 as a separate configurable architectural cutaway with named construction geometry for every component and applicable floor.
