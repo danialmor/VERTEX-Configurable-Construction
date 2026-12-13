@@ -1,3 +1,7 @@
+## 0.6.23 — Paving grout edge detailing
+
+- Model 04 paving grout now starts at interior grid lines and stays within the slab footprint, avoiding overhanging edge joints. Isolated bounds test passed for 84 dimension/spacing combinations; full source syntax and browser validation pending.
+
 ## 0.6.22 — Stone finish material variation
 
 - Model 04 stone finish panels now use five deterministic tones within ±4%; geometry and layer IDs unchanged. Arithmetic range checked across 333 floor/room combinations; full syntax and visual validation pending.
