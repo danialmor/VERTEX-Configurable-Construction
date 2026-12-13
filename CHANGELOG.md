@@ -2,6 +2,10 @@
 
 All notable changes to VERTEX Configurable Construction are recorded here. Dates are release record dates; the initial version date was not verified.
 
+## 0.6.2 — 2026-12-13 — Four elevation views
+
+- Added four orthographic elevation camera controls to both simulator renderers. Browser testing pending.
+
 ## 0.6.1 — 2026-12-13 — Experimental model access and reverse zoom
 
 - Added experimental model library access and reverse wheel zoom controls. Browser verification pending.
