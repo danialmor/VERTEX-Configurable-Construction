@@ -66,6 +66,15 @@ for n in range(-3,8):
             key=k("mech",level,"equipment"); x=30+i*1.5
             pipe(key,f"tank{i}",(x,12,z+.2),(x,12,z+1.9),.45,red)
             pipe(key,f"outlet{i}",(x,12,z+1.2),(x,10.8,z+1.2),.1,steel)
+            box(key,f"pump{i}-base",(x,10.4,z+.22),(.85,.65,.16),con)
+            pipe(key,f"pump{i}-motor",(x-.32,10.4,z+.48),(x+.32,10.4,z+.48),.19,steel)
+            pipe(key,f"pump{i}-housing",(x+.28,10.4,z+.48),(x+.46,10.4,z+.48),.24,blue)
+            pipe(key,f"pump{i}-discharge",(x+.38,10.4,z+.48),(x+.38,10.4,z+1.2),.08,blue)
+            for j in range(5):
+                pipe(key,f"pump{i}-fin{j}",(x-.27+j*.09,10.4,z+.48),(x-.24+j*.09,10.4,z+.48),.205,steel)
+            pipe(key,f"valve{i}-body",(x,11.25,z+1.2),(x,11.55,z+1.2),.16,steel)
+            pipe(key,f"valve{i}-stem",(x,11.4,z+1.2),(x,11.4,z+1.48),.035,steel)
+            pipe(key,f"valve{i}-handle",(x-.16,11.4,z+1.48),(x+.16,11.4,z+1.48),.035,red)
 z=8*H
 box(k("roof",None,"paving"),"roof deck",(18,8,z),(36,16,.25),stone)
 for i in range(8):
