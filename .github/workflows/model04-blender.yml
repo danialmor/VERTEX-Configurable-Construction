@@ -1,0 +1,44 @@
+name: Model 04 Blender prototype
+on:
+  push:
+    branches: [model04-blender-pipeline]
+    paths: ['model04-blender/**', '.github/workflows/model04-blender.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Build and render
+        run: |
+          python3 -m py_compile model04-blender/build.py
+          blender -b --python-exit-code 1 --python model04-blender/build.py
+      - name: Validate artifacts
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, struct
+          p=pathlib.Path('model04-output')
+          for name in ['Model04.blend','Model04.glb','preview.png','manifest.json']:
+              assert (p/name).stat().st_size>100, name
+          b=(p/'Model04.glb').read_bytes()
+          assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
+          size,kind=struct.unpack_from('<II',b,12)
+          assert kind==0x4e4f534a
+          doc=json.loads(b[20:20+size])
+          ids=[n.get('extras',{}).get('object_id') for n in doc['nodes'] if 'mesh' in n]
+          expected=json.loads((p/'manifest.json').read_text())['objects']
+          assert len(ids)==len(expected) and set(ids)=={o['name'] for o in expected}
+          assert (p/'preview.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+          print('Artifact and object ID checks passed:',len(ids))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Model04-prototype
+          path: model04-output/
+          retention-days: 7
+          if-no-files-found: error
