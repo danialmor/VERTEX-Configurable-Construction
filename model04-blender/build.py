@@ -11,6 +11,7 @@ def mat(name,c,metal=0,rough=.5):
     p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*c,1); p.inputs["Metallic"].default_value=metal; p.inputs["Roughness"].default_value=rough
     return m
 con=mat("Concrete",(.48,.49,.51)); stone=mat("Stone",(.65,.62,.57)); steel=mat("Steel",(.12,.16,.19),.65); wood=mat("Timber",(.38,.21,.11)); green=mat("Foliage",(.12,.32,.08)); blue=mat("Cold water",(.04,.32,.8)); red=mat("Hot water",(.7,.05,.04)); gold=mat("Electrical",(.8,.55,.04)); soil=mat("Soil",(.27,.14,.08)); fabrics=[mat("Fabric "+str(i),c) for i,c in enumerate([(.6,.48,.35),(.28,.38,.43),(.45,.48,.31),(.55,.36,.31),(.42,.42,.48),(.68,.62,.49),(.34,.45,.44)])]
+screed=mat("Foam concrete screed",(.57,.56,.53),rough=.88)
 groups={}
 def attach(o,key,name,m):
     if key not in groups:
@@ -47,6 +48,8 @@ for n in range(-3,8):
         pipe(key,"branch",(x,1,z+2.5-i*.2),(x,13,z+2.5-i*.2),.07,m)
     key=k("elec",level,"conduits-and-trays")
     box(key,"tray",(18,2,z+2.65),(30,.24,.07),gold)
+    # Separate non-structural screed on every applicable level.
+    box(k("foam",level,"floor-screed"),"screed",(18,8,z+.155),(35.8,15.8,.07),screed)
     if n>0:
         for i,x in enumerate([4,12,24,32]):
             box(k("masonry",level,"partitions"),f"wall{i}",(x,11,z+1.4),(.15,9,2.6),stone)
@@ -61,7 +64,7 @@ for n in range(-3,8):
             box(k("facade",level,"cladding-panels"),f"pier{i}",(x,15.8,z+1.5),(.65,.3,2.8),stone)
             box(k("frames",level,"window-frames"),f"frame{i}",(x+.5,15.8,z+1.5),(.08,.15,2.6),steel)
     if n<0:
-        for i in range(8): box(k("parking",level,"parking-markings"),f"line{i}",(2+i*4,4,z+.13),(.06,4,.015),gold)
+        for i in range(8): box(k("parking",level,"parking-markings"),f"line{i}",(2+i*4,4,z+.20),(.06,4,.015),gold)
         for i in range(3):
             key=k("mech",level,"equipment"); x=30+i*1.5
             pipe(key,f"tank{i}",(x,12,z+.2),(x,12,z+1.9),.45,red)
@@ -89,6 +92,7 @@ box(k("roof",None,"stair-equipment-room"),"room",(18,12,z+1.4),(4,4,2.6),con)
 meshes=[o for o in scene.objects if o.type=="MESH"]
 assert len(meshes)>300 and len({o["object_id"] for o in meshes})==len(meshes)
 assert all(o["layer_id"] in groups for o in meshes)
+assert all(k("foam",level,"floor-screed") in groups for level in ["B3","B2","B1","G"]+["L"+str(i) for i in range(1,8)])
 manifest={"status":"prototype","visual_validation":"pending","objects":[{"name":o.name,"layer_id":o["layer_id"]} for o in meshes]}
 (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str((out/"Model04.blend").resolve()))
