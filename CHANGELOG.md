@@ -1,3 +1,7 @@
+## 0.6.6 — Solid terrain and underground X-ray
+
+- Added continuous terrain block in normal mode and gated underground geometry and labels by X-ray. Browser validation pending.
+
 ## 0.6.5 — Attached neighbors and sidewalks
 
 - Replaced green setbacks with sidewalks and attached neighbors; mutually exclusive side controls. Browser validation pending.
