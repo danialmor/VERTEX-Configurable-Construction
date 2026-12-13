@@ -236,7 +236,9 @@ function captureLayer(id,fn){
 const m4stone=[.76,.75,.71],m4ivory=[.87,.82,.73],m4gray=[.57,.60,.62],m4dark=[.15,.20,.24];
 function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
  // Keep grout inside the paving footprint, including narrow edge cuts.
- box(x,y,z,w,.08,d,col,.6);
+ // Stable patch tones without adding meshes or changing layer ownership.
+ const tone=((Math.round(x*10)+3*Math.round(z*10)+7*Math.round(y*10))%5+5)%5;
+ box(x,y,z,w,.08,d,tint(col,.97+tone*.015),.6);
  const grout=[.42,.43,.42],joint=.014;
  for(let dx=spacing;dx<w;dx+=spacing){const left=dx-joint/2;if(left>0&&left+joint<=w)box(x+left,y+.081,z,joint,.006,d,grout)}
  for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.081,z+front,w,.006,joint,grout)}
