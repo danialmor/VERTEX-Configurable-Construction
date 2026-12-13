@@ -107,7 +107,7 @@ function render(s){
  renderer.setSize(w,h,false);renderer.render(scene,camera);labels(s,w,h);
 }
 function hide(){if(canvas)canvas.style.display='none';if(overlay)overlay.style.display='none';host?.classList.remove('studio-active')}
-window.VERTEXStudio={
+window.VERTEXStudio={elevation(angle){az=angle;el=0;},
  draw(s){if(failed)return false;try{if(!renderer)init(s);last=s;render(s);canvas.style.display='block';overlay.style.display='block';host.classList.add('studio-active');s.old.style.display='none';return true}catch(e){console.error('Architectural Studio unavailable',e);failed=true;failureReason=String(e?.message||e);hide();return false}},
  hide,reset(){az=-.38;el=.28},png(){return canvas?.style.display==='block'?canvas.toDataURL('image/png'):null},
  stats(){return {renderer:'Three.js r160',active:!!canvas&&canvas.style.display==='block'&&!failed,error:failureReason,meshCount:group?.children.length||0,layerCount:group?.children.filter(o=>o.userData.layerId).length||0,layerIds:group?.children.filter(o=>o.userData.layerId).map(o=>o.userData.layerId)||[],triangles:renderer?.info.render.triangles||0}},
