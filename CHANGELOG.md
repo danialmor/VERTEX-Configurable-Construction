@@ -1,3 +1,7 @@
+## 0.6.17 — Mechanical riser supports
+
+- Added two steel support clamps with mounting tabs per Model 04 mechanical riser; syntax passed; visual validation pending.
+
 ## 0.6.16 — Model 04 pipe coupling detail
 
 - Added steel riser coupling collars. Visual validation pending.
