@@ -1,7 +1,15 @@
 {
-  "version": "0.6.11",
+  "version": "0.6.12",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.12",
+      "date": "2026-12-13",
+      "title": "Default site X-ray visibility",
+      "changes": [
+        "Enabled soil and street X-ray by default for projects without explicit preferences. Existing explicit off settings remain respected. Browser validation pending."
+      ]
+    },
     {
       "version": "0.6.11",
       "date": "2026-12-13",
