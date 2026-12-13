@@ -339,13 +339,14 @@ function m4Landscape(t,p,levels){
 }
 function buildLayered(s){
  const p=s.p,ls=s.levels||window.VERTEXLayered.levels(p),seq=window.VERTEXLayered.sequence(p),active=new Set(s.layerIds||[]),exc=active.has('m4:excavation:excavated-soil');
- if(!exc&&!s.previewMode)captureLayer('m4:site:existing-ground',()=>m4Site(p,false));
- for(const t of seq){if(!active.has(t.id))continue;captureLayer(t.id,()=>{if(t.n!==null)m4FloorPart(t,p,s.xray);else if(t.kind==='roof'||t.kind==='yard')m4Landscape(t,p,ls);else m4SitePart(t,p)})}
+ if(s.xray&&!exc&&!s.previewMode)captureLayer('m4:site:existing-ground',()=>m4Site(p,false));
+ for(const t of seq){if(!active.has(t.id))continue;if(!s.xray&&(t.n!==null?t.n<0:!['roof','yard'].includes(t.kind)))continue;captureLayer(t.id,()=>{if(t.n!==null)m4FloorPart(t,p,s.xray);else if(t.kind==='roof'||t.kind==='yard')m4Landscape(t,p,ls);else m4SitePart(t,p)})}
  // Ghost geometry is intentionally omitted: every visible part represents its own layer.
  return [geometry,ghostGeometry,glassGeometry];
 }
 
-function surroundings(p){
+function surroundings(p,xray){
+ if(!xray){const depth=p.basements*H+1.65;box(-16,-depth,-16,W+32,depth-.08,D+32,palette.soil,1);box(-16,-.08,-16,W+32,.075,D+32,[.32,.34,.35],.65);}
  const road=[.19,.22,.25],paving=[.57,.58,.59],land=[.32,.34,.35],mark=[.88,.85,.67];
  for(const side of ['front','rear','left','right']){const horizontal=side==='front'||side==='rear',positive=side==='front'||side==='right',edge=horizontal?D:W,len=horizontal?W:D;
  const put=(u,y,v,l,h,d,c)=>horizontal?box(u,y,positive?edge+v:-v-d,l,h,d,c,.55):box(positive?edge+v:-v-d,y,u,d,h,l,c,.55);
@@ -355,16 +356,16 @@ function surroundings(p){
  if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;for(let f=0;f<3;f++)xrayBox(x,f*3,z,horizontal?l:depth,2.95,horizontal?depth:l);}
  }
 }
-function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p));return buildLayered(s)}surroundings(s.p);site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);for(const l of s.shown)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
+function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p,s.xray));return buildLayered(s)}surroundings(s.p,s.xray);if(s.xray){site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);}for(const l of s.shown)if(s.xray||l.n>=0)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))if(s.xray||l.n>=0)floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
 /* Labels are anchored in world coordinates, projected each frame. No edge pins. */
 function labelAnchors(s,p){
  const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=s.shown||[],above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
- if(s.labels)for(const l of levels)items.push({text:l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:'#a9c8dd',kind:'level'});
+ if(s.labels)for(const l of levels.filter(l=>s.xray||l.n>=0))items.push({text:l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:'#a9c8dd',kind:'level'});
  if(!s.callouts)return items;
  const push=(text,on,pos,color)=>{if(on)items.push({text,pos,color,kind:'system'})};
- push('Excavation',s.exc,[-.65,low*.45-.15,D+.35],'#dba36a');
- push('Retention',s.ret,[-.2,low*.67-.05,D-.25],'#dba36a');
- push('Foundation',s.found,[W*.25,low-.35,D+.12],'#b4a1ea');
+ push('Excavation',s.xray&&s.exc,[-.65,low*.45-.15,D+.35],'#dba36a');
+ push('Retention',s.xray&&s.ret,[-.2,low*.67-.05,D-.25],'#dba36a');
+ push('Foundation',s.xray&&s.found,[W*.25,low-.35,D+.12],'#b4a1ea');
  push('Structure',levels.length>0,[W*.40,y,D+.13],'#69d5ff');
  push('Facade',t.facade&&above.length,[W*.10,y+H*.5,D+.50],'#b9d4e7');
  push('Mechanical',t.mech&&above.length,[W*.30,top-H*.52,D-.38],'#64c8f2');
