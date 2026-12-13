@@ -339,27 +339,27 @@ function m4Landscape(t,p,levels){
 }
 function buildLayered(s){
  const p=s.p,ls=s.levels||window.VERTEXLayered.levels(p),seq=window.VERTEXLayered.sequence(p),active=new Set(s.layerIds||[]),exc=active.has('m4:excavation:excavated-soil');
- if(s.xray&&!exc&&!s.previewMode)captureLayer('m4:site:existing-ground',()=>m4Site(p,false));
- for(const t of seq){if(!active.has(t.id))continue;if(!s.xray&&(t.n!==null?t.n<0:!['roof','yard'].includes(t.kind)))continue;captureLayer(t.id,()=>{if(t.n!==null)m4FloorPart(t,p,s.xray);else if(t.kind==='roof'||t.kind==='yard')m4Landscape(t,p,ls);else m4SitePart(t,p)})}
+ if(s.xray&&!p.siteContext?.soilXray&&!p.siteContext?.roadXray&&!exc&&!s.previewMode)captureLayer('m4:site:existing-ground',()=>m4Site(p,false));
+ for(const t of seq){if(!active.has(t.id))continue;if((p.siteContext?.soilXray||p.siteContext?.roadXray)&&t.kind==='excavation')continue;if(!s.xray&&(t.n!==null?t.n<0:!['roof','yard'].includes(t.kind)))continue;captureLayer(t.id,()=>{if(t.n!==null)m4FloorPart(t,p,s.xray);else if(t.kind==='roof'||t.kind==='yard')m4Landscape(t,p,ls);else m4SitePart(t,p)})}
  // Ghost geometry is intentionally omitted: every visible part represents its own layer.
  return [geometry,ghostGeometry,glassGeometry];
 }
 
 function surroundings(p,xray){
- const depth=p.basements*H+1.65;
- if(!xray){box(-16,-depth,-16,W+32,depth-.08,D+32,[.48,.31,.20],1);box(-16,-.08,-16,W+32,.075,D+32,[.32,.34,.35],.65);}
- else {box(-16,-depth,-16,W+32,1,D+32,[.48,.31,.20],1);box(-16,-depth+1,-16,W+32,depth-1.08,16,[.48,.31,.20],1);for(const xx of [-16,W])box(xx,-depth+1,0,16,depth-1.08,D+16,[.48,.31,.20],1);box(0,-depth+1,D,W,depth-1.08,16,[.48,.31,.20],1);}
- const surface=[.32,.34,.35];for(const xx of [-16,W])box(xx,-.08,-16,16,.075,D+32,surface,.65);for(const zz of [-16,D])box(0,-.08,zz,W,.075,16,surface,.65);
- const road=[.19,.22,.25],paving=[.57,.58,.59],land=[.32,.34,.35],mark=[.88,.85,.67];
+ const depth=p.basements*H+1.65,soilX=!!p.siteContext?.soilXray,roadX=!!p.siteContext?.roadXray;const soilBox=(...args)=>{if(soilX){const [x,y,z,w,h,d]=args;xrayBox(x,y,z,w,h,d)}else box(...args)};
+ if(!xray){soilBox(-16,-depth,-16,W+32,depth-.08,D+32,[.48,.31,.20],1);if(!soilX&&!roadX)box(-16,-.08,-16,W+32,.075,D+32,[.32,.34,.35],.65);}
+ else {soilBox(-16,-depth,-16,W+32,1,D+32,[.48,.31,.20],1);soilBox(-16,-depth+1,-16,W+32,depth-1.08,16,[.48,.31,.20],1);for(const xx of [-16,W])soilBox(xx,-depth+1,0,16,depth-1.08,D+16,[.48,.31,.20],1);soilBox(0,-depth+1,D,W,depth-1.08,16,[.48,.31,.20],1);}
+ const surface=[.32,.34,.35];if(!soilX&&!roadX){for(const xx of [-16,W])box(xx,-.08,-16,16,.075,D+32,surface,.65);for(const zz of [-16,D])box(0,-.08,zz,W,.075,16,surface,.65);
+ } const road=[.19,.22,.25],paving=[.57,.58,.59],land=[.32,.34,.35],mark=[.88,.85,.67];
  for(const side of ['front','rear','left','right']){const horizontal=side==='front'||side==='rear',positive=side==='front'||side==='right',edge=horizontal?D:W,len=horizontal?W:D;
- const put=(u,y,v,l,h,d,c)=>horizontal?box(u,y,positive?edge+v:-v-d,l,h,d,c,.55):box(positive?edge+v:-v-d,y,u,d,h,l,c,.55);
+ const roadBox=(x,y,z,w,h,d,c)=>roadX?glazing(x,y,z,w,h,d,[.16,.65,.94]):box(x,y,z,w,h,d,c,.55);const put=(u,y,v,l,h,d,c)=>horizontal?roadBox(u,y,positive?edge+v:-v-d,l,h,d,c):roadBox(positive?edge+v:-v-d,y,u,d,h,l,c);
  const street=p.siteContext?.roads?.[side]??side==='front',neighbor=p.siteContext?.neighbors?.[side]&&!street;
  
  if(street){put(-16,-.08,0,len+32,.10,1.8,paving);put(-16,-.025,1.8,len+32,.04,6,road);put(-16,-.08,7.8,len+32,.10,1.8,paving);for(let u=-15;u<len+15;u+=3)put(u,.018,4.76,1.4,.015,.08,mark);}
  if(neighbor){const depth=9,l=len,x=horizontal?0:(positive?W:-depth),z=horizontal?(positive?D:-depth):0;const height=Math.max(1,Math.min(100,Number(p.siteContext?.neighborHeights?.[side])||9));if(p.siteContext?.neighborMode==='xray')xrayBox(x,0,z,horizontal?l:depth,height,horizontal?depth:l);else box(x,0,z,horizontal?l:depth,height,horizontal?depth:l,[.58,.61,.65],.55);}
  }
 }
-function build(s){configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p,s.xray));return buildLayered(s)}surroundings(s.p,s.xray);if(s.xray){site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);}for(const l of s.shown)if(s.xray||l.n>=0)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))if(s.xray||l.n>=0)floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
+function build(s){if(s.p.siteContext?.soilXray||s.p.siteContext?.roadXray)s={...s,xray:true};configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p,s.xray));return buildLayered(s)}surroundings(s.p,s.xray);if(s.xray){if(!s.p.siteContext?.soilXray&&!s.p.siteContext?.roadXray)site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);}for(const l of s.shown)if(s.xray||l.n>=0)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))if(s.xray||l.n>=0)floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
 /* Labels are anchored in world coordinates, projected each frame. No edge pins. */
 function labelAnchors(s,p){
  const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=s.shown||[],above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
