@@ -234,7 +234,13 @@ function captureLayer(id,fn){
  const ranges=arrays.map((a,i)=>[starts[i],a.length]);if(ranges.some(r=>r[1]>r[0]))layerRanges.push({id,ranges});
 }
 const m4stone=[.76,.75,.71],m4ivory=[.87,.82,.73],m4gray=[.57,.60,.62],m4dark=[.15,.20,.24];
-function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){box(x,y,z,w,.08,d,col,.6);for(let xx=x+.01;xx<x+w-.01;xx+=spacing)box(xx,y+.081,z,.014,.006,d,[.42,.43,.42]);for(let zz=z+.01;zz<z+d-.01;zz+=spacing)box(x,y+.081,zz,w,.006,.014,[.42,.43,.42])}
+function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
+ // Keep grout inside the paving footprint, including narrow edge cuts.
+ box(x,y,z,w,.08,d,col,.6);
+ const grout=[.42,.43,.42],joint=.014;
+ for(let dx=spacing;dx<w;dx+=spacing){const left=dx-joint/2;if(left>0&&left+joint<=w)box(x+left,y+.081,z,joint,.006,d,grout)}
+ for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.081,z+front,w,.006,joint,grout)}
+}
 function m4Planter(x,y,z,w,d){for(let zz of [z,z+d-.10])box(x,y,zz,w,.32,.10,m4stone,.5);for(let xx of [x,x+w-.10])box(xx,y,z,.10,.32,d,m4stone,.5);box(x+.10,y+.05,z+.10,w-.20,.15,d-.20,palette.soil,.8)}
 function m4Planting(x,y,z,w,d,seed){let R=rand(seed);box(x+.10,y,z+.10,w-.20,.04,d-.20,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
 function m4Pergola(x,y,z,w,d){
