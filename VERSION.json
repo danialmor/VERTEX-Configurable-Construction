@@ -1,7 +1,16 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.3",
+      "date": "2026-12-13",
+      "title": "Four-sided envelope geometry",
+      "changes": [
+        "Added rear and side envelope bays to procedural models and refreshed renderer cache keys.",
+        "Elevation buttons disable X-ray and display completed building preview without changing saved progress. Visual verification pending."
+      ]
+    },
     {
       "version": "0.6.2",
       "date": "2026-12-13",
