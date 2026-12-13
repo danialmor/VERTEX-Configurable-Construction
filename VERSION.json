@@ -1,7 +1,15 @@
 {
-  "version": "0.6.10",
+  "version": "0.6.11",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.11",
+      "date": "2026-12-13",
+      "title": "Model 04 rooftop mechanical detail",
+      "changes": [
+        "Added condenser fan grilles, hubs and mounting bases within existing roof-equipment layer. Visual and runtime validation pending."
+      ]
+    },
     {
       "version": "0.6.10",
       "date": "2026-12-13",
