@@ -1,7 +1,15 @@
 {
-  "version": "0.6.16",
+  "version": "0.6.17",
   "date": "2026-12-13",
   "history": [
+    {
+      "version": "0.6.17",
+      "date": "2026-12-13",
+      "title": "Mechanical riser supports",
+      "changes": [
+        "Added two steel support clamps with mounting tabs per Model 04 mechanical riser; syntax passed; visual validation pending."
+      ]
+    },
     {
       "version": "0.6.16",
       "date": "2026-12-13",
