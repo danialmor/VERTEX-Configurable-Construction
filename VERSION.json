@@ -1,7 +1,15 @@
 {
-  "version": "0.6.31",
+  "version": "0.6.32",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.32",
+      "date": "2026-12-14",
+      "title": "Adaptive planting mat footprint",
+      "changes": [
+        "Model 04 planting mat now shares the adaptive planter wall inset, preserving positive dimensions and matching the soil footprint even for narrow planters. Full model JavaScript syntax and 49 isolated footprint checks passed; browser validation pending."
+      ]
+    },
     {
       "version": "0.6.31",
       "date": "2026-12-14",
