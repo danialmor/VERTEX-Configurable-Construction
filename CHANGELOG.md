@@ -1,3 +1,7 @@
+## 0.6.29 — Planter corner geometry
+
+- Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending.
+
 ## 0.6.28 — Paving joint tonal consistency
 
 - Model 04 paving grout now follows the deterministic patch tone, maintaining consistent relative contrast across adjacent paving finishes. 505 channel arithmetic checks passed; full syntax and browser validation pending.
