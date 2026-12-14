@@ -6,7 +6,8 @@
     },
     {
       "name": "Roof garden",
-      "addressed": true
+      "addressed": true,
+      "notes": "Model 04 parapet side walls butt into end walls with bounded thickness; 36 isolated footprint and area checks passed. Full syntax and browser validation pending."
     },
     {
       "name": "Vegetation and landscaping",
@@ -172,6 +173,11 @@
       "revision": "752a7644dbd30442caad731df19c22d0b8ae4d61",
       "percent": 60,
       "note": "Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending."
+    },
+    {
+      "revision": "a01d9dcb811c92fcfbd6af19526746ea5f6d993d",
+      "percent": 60,
+      "note": "Model 04 parapet side walls butt into end walls with bounded thickness; 36 isolated footprint and area checks passed. Full syntax and browser validation pending."
     }
   ]
 }
