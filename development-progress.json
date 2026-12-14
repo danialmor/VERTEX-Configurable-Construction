@@ -11,7 +11,7 @@
     {
       "name": "Vegetation and landscaping",
       "addressed": true,
-      "notes": " Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending."
+      "notes": " Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending. Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending."
     },
     {
       "name": "Architectural lighting",
@@ -147,6 +147,11 @@
       "revision": "c2bfb06b2526dc500593febfcdca3a0afabe7b1c",
       "percent": 60,
       "note": "Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending."
+    },
+    {
+      "revision": "0dba51ae3c62a69731958afd255586675bc9c3af",
+      "percent": 60,
+      "note": "Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending."
     }
   ]
 }
