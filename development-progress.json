@@ -10,7 +10,8 @@
     },
     {
       "name": "Vegetation and landscaping",
-      "addressed": true
+      "addressed": true,
+      "notes": " Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending."
     },
     {
       "name": "Architectural lighting",
@@ -141,6 +142,11 @@
       "revision": "1a2ebbf93ba23f79275e9b668f2ab121022ebea3",
       "percent": 60,
       "note": "Model 04 paving grout now follows the deterministic patch tone, maintaining consistent relative contrast across adjacent paving finishes. 505 channel arithmetic checks passed; full syntax and browser validation pending."
+    },
+    {
+      "revision": "c2bfb06b2526dc500593febfcdca3a0afabe7b1c",
+      "percent": 60,
+      "note": "Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending."
     }
   ]
 }
