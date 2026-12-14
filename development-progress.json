@@ -11,7 +11,7 @@
     {
       "name": "Vegetation and landscaping",
       "addressed": true,
-      "notes": " Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending. Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending. Model 04 planter soil surface raised 10 mm to meet the independent planting layer, retaining rim clearance and existing layer IDs. Full model JavaScript syntax and 49 isolated geometry-call configurations passed; browser validation pending. Model 04 planting mat now shares the adaptive planter wall inset, preserving positive dimensions and matching the soil footprint even for narrow planters. Full model JavaScript syntax and 49 isolated footprint checks passed; browser validation pending. Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending."
+      "notes": " Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending. Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending. Model 04 planter soil surface raised 10 mm to meet the independent planting layer, retaining rim clearance and existing layer IDs. Full model JavaScript syntax and 49 isolated geometry-call configurations passed; browser validation pending. Model 04 planting mat now shares the adaptive planter wall inset, preserving positive dimensions and matching the soil footprint even for narrow planters. Full model JavaScript syntax and 49 isolated footprint checks passed; browser validation pending. Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending. Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending."
     },
     {
       "name": "Architectural lighting",
@@ -167,6 +167,11 @@
       "revision": "ad4d7eff40b4d4aaef5cc1eac2bcac0bf2cba930",
       "percent": 60,
       "note": "Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending."
+    },
+    {
+      "revision": "752a7644dbd30442caad731df19c22d0b8ae4d61",
+      "percent": 60,
+      "note": "Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending."
     }
   ]
 }
