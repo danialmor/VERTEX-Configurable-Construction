@@ -247,7 +247,7 @@ function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
 }
 function m4Planter(x,y,z,w,d){
  // Butt the side walls into the full-width end walls to avoid overlapping corner faces.
- const t=Math.min(.10,w/2,d/2);
+ const t=Math.min(.10,w/3,d/3);
  for(let zz of [z,z+d-t])box(x,y,zz,w,.32,t,m4stone,.5);
  if(d>2*t)for(let xx of [x,x+w-t])box(xx,y,z+t,t,.32,d-2*t,m4stone,.5);
  box(x+t,y+.05,z+t,w-2*t,.15,d-2*t,palette.soil,.8);
