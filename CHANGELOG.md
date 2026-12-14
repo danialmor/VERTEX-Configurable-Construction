@@ -1,3 +1,7 @@
+## 0.6.35 — Level records and concrete quality
+
+- Added per-level dates, elevation and concrete test approval, calendar conversion and exclusive panels.
+
 ## 0.6.34 — Camera view lock
 
 - Added camera lock toolbar control.
