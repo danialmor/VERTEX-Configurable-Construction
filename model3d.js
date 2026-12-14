@@ -240,7 +240,7 @@ function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
  const tone=((Math.round(x*10)+3*Math.round(z*10)+7*Math.round(y*10))%5+5)%5;
  box(x,y,z,w,.08,d,tint(col,.97+tone*.015),.6);
  // Embed joints 1 mm into the slab; leave a 3 mm visible relief.
- const grout=[.42,.43,.42],joint=.014;
+ const grout=col.map(v=>Math.max(0,Math.min(1,v*.72))),joint=.014;
  for(let dx=spacing;dx<w;dx+=spacing){const left=dx-joint/2;if(left>0&&left+joint<=w)box(x+left,y+.079,z,joint,.004,d,grout)}
  // Offset transverse joint tops by 1 mm to avoid coplanar overlap at crossings.
  for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.078,z+front,w,.004,joint,grout)}
