@@ -1,7 +1,15 @@
 {
-  "version": "0.6.32",
+  "version": "0.6.33",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.33",
+      "date": "2026-12-14",
+      "title": "Adaptive planting row containment",
+      "changes": [
+        "Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending."
+      ]
+    },
     {
       "version": "0.6.32",
       "date": "2026-12-14",
