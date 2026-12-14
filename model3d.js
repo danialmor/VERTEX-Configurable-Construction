@@ -245,7 +245,13 @@ function m4Paving(x,y,z,w,d,col=m4stone,spacing=.75){
  // Offset transverse joint tops by 1 mm to avoid coplanar overlap at crossings.
  for(let dz=spacing;dz<d;dz+=spacing){const front=dz-joint/2;if(front>0&&front+joint<=d)box(x,y+.078,z+front,w,.004,joint,grout)}
 }
-function m4Planter(x,y,z,w,d){for(let zz of [z,z+d-.10])box(x,y,zz,w,.32,.10,m4stone,.5);for(let xx of [x,x+w-.10])box(xx,y,z,.10,.32,d,m4stone,.5);box(x+.10,y+.05,z+.10,w-.20,.15,d-.20,palette.soil,.8)}
+function m4Planter(x,y,z,w,d){
+ // Butt the side walls into the full-width end walls to avoid overlapping corner faces.
+ const t=Math.min(.10,w/2,d/2);
+ for(let zz of [z,z+d-t])box(x,y,zz,w,.32,t,m4stone,.5);
+ if(d>2*t)for(let xx of [x,x+w-t])box(xx,y,z+t,t,.32,d-2*t,m4stone,.5);
+ box(x+t,y+.05,z+t,w-2*t,.15,d-2*t,palette.soil,.8);
+}
 function m4Planting(x,y,z,w,d,seed){let R=rand(seed);box(x+.10,y,z+.10,w-.20,.04,d-.20,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
 function m4Pergola(x,y,z,w,d){
  // Detailed timber joinery and perimeter warm lighting.
