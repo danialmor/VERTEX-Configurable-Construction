@@ -1,3 +1,7 @@
+## 0.6.28 — Paving joint tonal consistency
+
+- Model 04 paving grout now follows the deterministic patch tone, maintaining consistent relative contrast across adjacent paving finishes. 505 channel arithmetic checks passed; full syntax and browser validation pending.
+
 ## 0.6.27 — Paving grout material coordination
 
 - Model 04 paving grout now derives its colour from the finish palette at 72% intensity, preserving geometry and layer IDs. Nine channel range checks passed; full syntax and browser validation pending.
