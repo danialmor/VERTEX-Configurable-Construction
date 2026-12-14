@@ -1,7 +1,15 @@
 {
-  "version": "0.6.38",
+  "version": "0.6.39",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.39",
+      "date": "2026-12-14",
+      "title": "Adaptive landscape foliage grid",
+      "changes": [
+        "Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending."
+      ]
+    },
     {
       "version": "0.6.38",
       "date": "2026-12-14",
