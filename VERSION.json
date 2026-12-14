@@ -1,7 +1,15 @@
 {
-  "version": "0.6.36",
+  "version": "0.6.37",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.37",
+      "date": "2026-12-14",
+      "title": "Basement level annotations",
+      "changes": [
+        "Show basement labels when underground geometry is exposed, prioritize level annotations and position record text beside the model."
+      ]
+    },
     {
       "version": "0.6.36",
       "date": "2026-12-14",
