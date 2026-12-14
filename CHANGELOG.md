@@ -1,3 +1,7 @@
+## 0.6.38 — Basement elevation labels
+
+- Correct basement label elevations and viewport clipping.
+
 ## 0.6.37 — Basement level annotations
 
 - Restore underground level labels and prioritize record annotations.
