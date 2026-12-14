@@ -1,3 +1,7 @@
+## 0.6.34 — Camera view lock
+
+- Added camera lock toolbar control.
+
 ## 0.6.33 — Adaptive planting row containment
 
 - Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending.
