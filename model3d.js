@@ -389,7 +389,7 @@ function surroundings(p,xray){
 function build(s){if(s.p.siteContext?.hideTerrain||s.p.siteContext?.soilXray!==false||s.p.siteContext?.roadXray!==false)s={...s,xray:true};configure(s.p);geometry=[];ghostGeometry=[];glassGeometry=[];layerRanges=[];target=geometry;if(s.p.modelProfile==='layered'){captureLayer('context:surroundings',()=>surroundings(s.p,s.xray));return buildLayered(s)}surroundings(s.p,s.xray);if(s.xray){site(s.p,s.exc,s.ret);if(s.found)foundation(s.p);}for(const l of s.shown)if(s.xray||l.n>=0)floor(l,s.p,s.trade,s.xray);if(s.trade.yard)yard(.02);if(s.trade.roof&&s.shown.length){const y=(s.shown.at(-1).n+1)*H;if(s.p.modelProfile==='terrace'&&s.shown.at(-1).n>=0)terraceRoof(y);else yard(y,true)}if(s.ghost&&s.exc){target=ghostGeometry;for(const l of s.levels.slice(s.shown.length))if(s.xray||l.n>=0)floor(l,s.p,{},true,true);target=geometry}return [geometry,ghostGeometry,glassGeometry]}
 /* Labels are anchored in world coordinates, projected each frame. No edge pins. */
 function labelAnchors(s,p){
- const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=s.shown||[],above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
+ const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=(s.shown||[]).map(l=>({...l,n:l.id.startsWith('B')?-Number(l.id.slice(1)):l.n})),above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
  if(s.labels)for(const l of levels.filter(l=>s.xray||s.p.siteContext?.hideTerrain||s.p.siteContext?.soilXray!==false||s.p.siteContext?.roadXray!==false||l.n>=0))items.push({text:s.recordLabels?.[l.id]?.text||l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:s.recordLabels?.[l.id]?.approved?'#65d5a5':'#a9c8dd',kind:'level'});
  if(!s.callouts)return items;
  const push=(text,on,pos,color)=>{if(on)items.push({text,pos,color,kind:'system'})};
@@ -411,7 +411,8 @@ function projectedLabels(s,p,project,w,h){
  const result=[],occupied=[];
  for(const a of labelAnchors(s,p)){
   const [px,py]=project(a.pos);if(!Number.isFinite(px)||!Number.isFinite(py))continue;
-  const bw=a.kind==='level'?Math.max(26,a.text.length*5.6+12):Math.max(46,a.text.length*5.9+13),bh=a.kind==='level'?16:20,x=a.kind==='level'?Math.max(3,Math.min(w-bw-3,px+5)):px-bw/2,y=py-bh/2;
+  // Keep visible floor labels inside the viewport, including basement levels in locked elevation views.
+  const bw=a.kind==='level'?Math.max(26,a.text.length*5.6+12):Math.max(46,a.text.length*5.9+13),bh=a.kind==='level'?16:20,x=a.kind==='level'?Math.max(3,Math.min(w-bw-3,px+5)):px-bw/2,y=a.kind==='level'?Math.max(60,Math.min(h-bh-4,py-bh/2)):py-bh/2;
   if(x<3||x+bw>w-3||y<60||y+bh>h-3)continue;
   if(a.kind!=='level'&&occupied.some(b=>x<b.x+b.w+3&&x+bw+3>b.x&&y<b.y+b.h+3&&y+bh+3>b.y))continue;
   const b={...a,x,y,w:bw,h:bh};occupied.push(b);result.push(b);
