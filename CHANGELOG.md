@@ -1,3 +1,7 @@
+## 0.6.32 — Adaptive planting mat footprint
+
+- Model 04 planting mat now shares the adaptive planter wall inset, preserving positive dimensions and matching the soil footprint even for narrow planters. Full model JavaScript syntax and 49 isolated footprint checks passed; browser validation pending.
+
 ## 0.6.31 — Planter soil surface seating
 
 - Model 04 planter soil surface raised 10 mm to meet the independent planting layer, retaining rim clearance and existing layer IDs. Full model JavaScript syntax and 49 isolated geometry-call configurations passed; browser validation pending.
