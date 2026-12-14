@@ -390,7 +390,7 @@ function build(s){if(s.p.siteContext?.hideTerrain||s.p.siteContext?.soilXray!==f
 /* Labels are anchored in world coordinates, projected each frame. No edge pins. */
 function labelAnchors(s,p){
  const W=p.width,D=p.depth,H=p.height,t=s.trade||{},levels=s.shown||[],above=levels.filter(l=>l.n>=0),mid=above[Math.floor(above.length*.55)]||levels.at(-1),upper=above.at(-1),y=mid?(mid.n+.55)*H:0,top=upper?(upper.n+1)*H:0,low=-s.p.basements*H,items=[];
- if(s.labels)for(const l of levels.filter(l=>s.xray||l.n>=0))items.push({text:l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:'#a9c8dd',kind:'level'});
+ if(s.labels)for(const l of levels.filter(l=>s.xray||l.n>=0))items.push({text:s.recordLabels?.[l.id]?.text||l.id,pos:[W+.22,(l.n+.46)*H,D+.10],color:s.recordLabels?.[l.id]?.approved?'#65d5a5':'#a9c8dd',kind:'level'});
  if(!s.callouts)return items;
  const push=(text,on,pos,color)=>{if(on)items.push({text,pos,color,kind:'system'})};
  push('Excavation',s.xray&&s.exc,[-.65,low*.45-.15,D+.35],'#dba36a');
@@ -411,7 +411,7 @@ function projectedLabels(s,p,project,w,h){
  const result=[],occupied=[];
  for(const a of labelAnchors(s,p)){
   const [px,py]=project(a.pos);if(!Number.isFinite(px)||!Number.isFinite(py))continue;
-  const bw=a.kind==='level'?26:Math.max(46,a.text.length*5.9+13),bh=a.kind==='level'?16:20,x=px-bw/2,y=py-bh/2;
+  const bw=a.kind==='level'?Math.max(26,a.text.length*5.6+12):Math.max(46,a.text.length*5.9+13),bh=a.kind==='level'?16:20,x=px-bw/2,y=py-bh/2;
   if(x<3||x+bw>w-3||y<60||y+bh>h-3)continue;
   if(occupied.some(b=>x<b.x+b.w+3&&x+bw+3>b.x&&y<b.y+b.h+3&&y+bh+3>b.y))continue;
   const b={...a,x,y,w:bw,h:bh};occupied.push(b);result.push(b);
