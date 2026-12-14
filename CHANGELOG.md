@@ -1,3 +1,7 @@
+## 0.6.37 — Basement level annotations
+
+- Restore underground level labels and prioritize record annotations.
+
 ## 0.6.36 — Correct sidebar positioning
 
 - Fix explicit sidebar grid placement and compact overlays.
