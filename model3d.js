@@ -253,7 +253,7 @@ function m4Planter(x,y,z,w,d){
  // Seat the soil surface against the independently rendered planting layer.
  box(x+t,y+.05,z+t,w-2*t,.16,d-2*t,palette.soil,.8);
 }
-function m4Planting(x,y,z,w,d,seed){let R=rand(seed);box(x+.10,y,z+.10,w-.20,.04,d-.20,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
+function m4Planting(x,y,z,w,d,seed){let R=rand(seed);const t=Math.min(.10,w/3,d/3);box(x+t,y,z+t,w-2*t,.04,d-2*t,palette.green,.65);for(let xx=x+.20;xx<x+w-.1;xx+=.27){oval(xx,y+.11,z+d*.52,.17,.13,.20,tint(leaf,.8+R()*.65),7,4,.65);if(R()>.70)oval(xx,y+.23,z+d*.50,.06,.05,.06,[.75,.39,.39],5,3)}}
 function m4Pergola(x,y,z,w,d){
  // Detailed timber joinery and perimeter warm lighting.
  for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20]){
