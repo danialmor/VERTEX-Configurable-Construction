@@ -1,3 +1,7 @@
+## 0.6.27 — Paving grout material coordination
+
+- Model 04 paving grout now derives its colour from the finish palette at 72% intensity, preserving geometry and layer IDs. Nine channel range checks passed; full syntax and browser validation pending.
+
 ## 0.6.26 — Paving joint crossing refinement
 
 - Model 04 transverse paving joints are lowered 1 mm to avoid coplanar top surfaces at crossings; mesh counts and layer IDs unchanged. Full model JavaScript parse and 375 seating arithmetic checks passed; browser validation pending.
