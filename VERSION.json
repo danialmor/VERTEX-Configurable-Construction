@@ -1,7 +1,15 @@
 {
-  "version": "0.6.37",
+  "version": "0.6.38",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.38",
+      "date": "2026-12-14",
+      "title": "Basement elevation labels",
+      "changes": [
+        "Normalize basement label elevations and keep level labels within the viewport in locked front views."
+      ]
+    },
     {
       "version": "0.6.37",
       "date": "2026-12-14",
