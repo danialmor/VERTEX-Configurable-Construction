@@ -1,3 +1,7 @@
+## 0.6.33 — Adaptive planting row containment
+
+- Model 04 planting-row foliage and flowers now use bounded radii and centered spacing within adaptive planter interiors. 117 isolated arithmetic bounds checks across 49 footprint configurations passed; full syntax, separate landscape foliage grid, tree canopy and browser validation remain pending.
+
 ## 0.6.32 — Adaptive planting mat footprint
 
 - Model 04 planting mat now shares the adaptive planter wall inset, preserving positive dimensions and matching the soil footprint even for narrow planters. Full model JavaScript syntax and 49 isolated footprint checks passed; browser validation pending.
