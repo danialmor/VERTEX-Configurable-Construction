@@ -1,3 +1,7 @@
+## 0.6.39 — Adaptive landscape foliage grid
+
+- Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending.
+
 ## 0.6.38 — Basement elevation labels
 
 - Correct basement label elevations and viewport clipping.
