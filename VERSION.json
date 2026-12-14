@@ -1,7 +1,15 @@
 {
-  "version": "0.6.35",
+  "version": "0.6.36",
   "date": "2026-12-14",
   "history": [
+    {
+      "version": "0.6.36",
+      "date": "2026-12-14",
+      "title": "Correct sidebar positioning",
+      "changes": [
+        "Assigned explicit grid columns to all three panels and corrected compact overlay positioning."
+      ]
+    },
     {
       "version": "0.6.35",
       "date": "2026-12-14",
