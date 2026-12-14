@@ -1,3 +1,7 @@
+## 0.6.31 — Planter soil surface seating
+
+- Model 04 planter soil surface raised 10 mm to meet the independent planting layer, retaining rim clearance and existing layer IDs. Full model JavaScript syntax and 49 isolated geometry-call configurations passed; browser validation pending.
+
 ## 0.6.30 — Narrow planter interior clearance
 
 - Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending.
