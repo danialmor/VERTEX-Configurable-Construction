@@ -1,3 +1,7 @@
+## 0.6.30 — Narrow planter interior clearance
+
+- Model 04 narrow planters retain positive soil and side-wall dimensions by limiting wall thickness to one third of the smaller footprint dimension. 49 isolated dimension checks passed; full syntax and browser validation pending.
+
 ## 0.6.29 — Planter corner geometry
 
 - Model 04 planter side walls now butt into end walls instead of overlapping at corners; wall thickness is bounded for narrow planters. Full model JavaScript syntax and 36 isolated dimension configurations passed non-overlap checks; browser validation pending.
