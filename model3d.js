@@ -338,7 +338,7 @@ function m4FloorPart(t,p,xray){
  if(t.kind==='facade'){if(t.part==='cladding-panels'){envelopeBay(y,x,z-.18,w,d,'rear',true,false,m4stone);envelopeBay(y,x+w,z,w,d,'side',true,false,m4stone);
   // Fine stone joints and dark recessed facade strips.
   for(const r of rooms.filter(r=>!xray||r.i<2)){let zz=f+.24+(r.i===0?.35:0),xx=r.x-.12,ww=r.w+.24;
-  for(let dx=.48;dx<ww-.1;dx+=.48)for(let yy of [y+.04,y+H-.52])box(xx+dx,yy+.015,zz+.232,.012,.43,.009,m4gray,.1);
+  for(let dx=.48;dx<ww-.1;dx+=.48)for(let yy of [y+.04,y+H-.52])box(xx+dx,yy+.015,zz+.228,.012,.43,.013,m4gray,.1);
   for(let dx of [.31,ww-.35])box(xx+dx,y+.52,zz-.025,.035,H-1.08,.22,m4dark,.15);
   }
 
