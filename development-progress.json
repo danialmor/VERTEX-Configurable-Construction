@@ -41,7 +41,8 @@
     },
     {
       "name": "Independent object separation",
-      "addressed": false
+      "addressed": false,
+      "notes": "Model 04 parking column guard stripes now embed 5 mm into the guard instead of floating 5 mm away; 12 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
     },
     {
       "name": "Visual comparison and testing",
@@ -214,6 +215,11 @@
       "revision": "cdb6d438d34766da4fd3c7f694208f2873fcb0a1",
       "percent": 60,
       "note": "Model 04 rooftop condenser fan grille base now embeds 5 mm into casing instead of floating 5 mm above it; grille top and radius unchanged. 42 isolated arithmetic seating and footprint checks passed. Full JavaScript syntax and browser validation pending; no layer or mesh count changes."
+    },
+    {
+      "revision": "315924197a5d808d315a8896ed041ce1d74ebdc4",
+      "percent": 60,
+      "note": "Model 04 parking column guard stripes now embed 5 mm into the guard instead of floating 5 mm away; 12 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
     }
   ]
 }
