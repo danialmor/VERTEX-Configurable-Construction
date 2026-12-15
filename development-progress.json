@@ -24,7 +24,8 @@
     },
     {
       "name": "Electrical details",
-      "addressed": true
+      "addressed": true,
+      "notes": "Model 04 distribution-panel indicator lights now embed 5 mm into casing rather than floating 14 mm away; 20 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
     },
     {
       "name": "Mechanical equipment",
@@ -198,6 +199,11 @@
       "revision": "7886766c1ff2b8502b3c8aaeca659037370fcd1f",
       "percent": 60,
       "note": "Model 04 rooftop condenser support rails now align vertically with mounting base (80–130 mm above roof datum), eliminating 10 mm penetration into casing. Eight isolated arithmetic checks passed; full JavaScript syntax and browser validation pending."
+    },
+    {
+      "revision": "81998321b8fb77090d3e8d36bc0a413020cbfc55",
+      "percent": 60,
+      "note": "Model 04 distribution-panel indicator lights now embed 5 mm into casing rather than floating 14 mm away; 20 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
     }
   ]
 }
