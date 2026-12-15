@@ -7,7 +7,7 @@
     {
       "name": "Roof garden",
       "addressed": true,
-      "notes": "Model 04 parapet side walls butt into end walls with bounded thickness; 36 isolated footprint and area checks passed. Full syntax and browser validation pending."
+      "notes": "Model 04 parapet side walls butt into end walls with bounded thickness; 36 isolated footprint and area checks passed. Full syntax and browser validation pending. Model 04 pergola roof slats now clip the final slat to the footprint and use integer-index spacing to avoid accumulated coordinate drift. 86 isolated arithmetic bounds checks passed; full JavaScript syntax and browser validation pending. Existing layer IDs and user data unchanged; no package completion claimed."
     },
     {
       "name": "Vegetation and landscaping",
@@ -225,6 +225,11 @@
       "revision": "41dddd071abcf3c3931f8873902a07cc8f457f01",
       "percent": 60,
       "note": "Model 04 rooftop stair-equipment room louvers now embed 5 mm instead of 25 mm into the front wall, preserving dimensions and mesh count. 32 isolated seating and vertical bounds checks passed; full JavaScript syntax passed; browser validation pending. No package completion claimed."
+    },
+    {
+      "revision": "7f3d3e90b9cadf4616b4585f9161e63aa2531cc5",
+      "percent": 60,
+      "note": "Model 04 pergola roof slats now clip the final slat to the footprint and use integer-index spacing to avoid accumulated coordinate drift. 86 isolated arithmetic bounds checks passed; full JavaScript syntax and browser validation pending. Existing layer IDs and user data unchanged; no package completion claimed."
     }
   ]
 }
