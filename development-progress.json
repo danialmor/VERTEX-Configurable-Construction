@@ -25,7 +25,7 @@
     {
       "name": "Electrical details",
       "addressed": true,
-      "notes": "Model 04 distribution-panel indicator lights now embed 5 mm into casing rather than floating 14 mm away; 20 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
+      "notes": "Model 04 distribution-panel indicator lights now embed 5 mm into casing rather than floating 14 mm away; 20 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged. Model 04 electrical panel display now embeds 5 mm into casing instead of floating 10 mm away; 6 isolated seating checks passed. Full JavaScript syntax: passed; browser validation pending. Existing layer IDs and mesh counts unchanged."
     },
     {
       "name": "Mechanical equipment",
@@ -204,6 +204,11 @@
       "revision": "81998321b8fb77090d3e8d36bc0a413020cbfc55",
       "percent": 60,
       "note": "Model 04 distribution-panel indicator lights now embed 5 mm into casing rather than floating 14 mm away; 20 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
+    },
+    {
+      "revision": "c3d74c60f729b2073fa09d639d85a8c6857bba6e",
+      "percent": 60,
+      "note": "Model 04 electrical panel display now embeds 5 mm into casing instead of floating 10 mm away; 6 isolated seating checks passed. Full JavaScript syntax: passed; browser validation pending. Existing layer IDs and mesh counts unchanged."
     }
   ]
 }
