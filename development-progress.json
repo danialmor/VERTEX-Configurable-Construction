@@ -16,7 +16,8 @@
     },
     {
       "name": "Architectural lighting",
-      "addressed": true
+      "addressed": true,
+      "notes": "Model 04 landscape light lenses now embed 1 mm into their housings instead of floating 1 mm above; lens top elevation and footprint preserved. 90 isolated arithmetic seating and containment checks passed; full JavaScript syntax and browser validation pending. Existing layer IDs unchanged; no package completion claimed."
     },
     {
       "name": "Facade details",
@@ -230,6 +231,11 @@
       "revision": "7f3d3e90b9cadf4616b4585f9161e63aa2531cc5",
       "percent": 60,
       "note": "Model 04 pergola roof slats now clip the final slat to the footprint and use integer-index spacing to avoid accumulated coordinate drift. 86 isolated arithmetic bounds checks passed; full JavaScript syntax and browser validation pending. Existing layer IDs and user data unchanged; no package completion claimed."
+    },
+    {
+      "revision": "9dfa6db9c8487bcb0ad5c1053a47e413ce2c5da4",
+      "percent": 60,
+      "note": "Model 04 landscape light lenses now embed 1 mm into their housings instead of floating 1 mm above; lens top elevation and footprint preserved. 90 isolated arithmetic seating and containment checks passed; full JavaScript syntax and browser validation pending. Existing layer IDs unchanged; no package completion claimed."
     }
   ]
 }
