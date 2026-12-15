@@ -43,7 +43,7 @@
     {
       "name": "Independent object separation",
       "addressed": false,
-      "notes": "Model 04 parking column guard stripes now embed 5 mm into the guard instead of floating 5 mm away; 12 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged."
+      "notes": "Model 04 parking column guard stripes now embed 5 mm into the guard instead of floating 5 mm away; 12 isolated arithmetic bounds checks passed. Full JavaScript syntax and browser validation pending. Existing layer IDs and mesh counts unchanged. Model 04 timber door handles now embed 5 mm into the door leaf instead of floating 10 mm away; outer projection preserved. Full JavaScript syntax passed; 12 isolated seating and bounds checks passed. Browser validation pending; layer IDs and mesh counts unchanged. No package completion claimed."
     },
     {
       "name": "Visual comparison and testing",
@@ -241,6 +241,11 @@
       "revision": "92d567e812bd1e5a8e2ad5fdaf9f85690fa60f4f",
       "percent": 60,
       "note": "Model 04 landscape tree canopy scale now uses the adaptive planter interior rather than the outer footprint; 1274 isolated canopy bounds and positive-scale checks passed across 98 configurations. Full source syntax and browser validation pending. Existing layer IDs and other models unchanged; no package completion claimed."
+    },
+    {
+      "revision": "af7640cc93ae526b8116dabf3c167f8fcede2dc1",
+      "percent": 60,
+      "note": "Model 04 timber door handles now embed 5 mm into the door leaf instead of floating 10 mm away; outer projection preserved. Full JavaScript syntax passed; 12 isolated seating and bounds checks passed. Browser validation pending; layer IDs and mesh counts unchanged. No package completion claimed."
     }
   ]
 }
