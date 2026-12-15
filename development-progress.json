@@ -30,7 +30,7 @@
       "name": "Mechanical equipment",
       "addressed": false,
       "status": "in progress",
-      "notes": "Rooftop condenser mounting bases, fan grilles and hubs implemented; remaining mechanical detail and visual validation pending. Added condenser side ventilation slats and support rails; JavaScript parse and isolated geometry-call test passed. Browser validation pending. Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending. Added two steel coupling collars per riser; syntax: passed. Visual validation pending. Added two steel support clamps with mounting tabs per Model 04 mechanical riser; syntax passed; visual validation pending. Added three steel junction collars per Model 04 mechanical pipe layer; full JavaScript parse and isolated junction geometry test passed. Visual validation pending. Model 04 condenser side ventilation slats now embed 5 mm into the casing instead of floating 5 mm away; 24 seating checks and full JavaScript syntax passed. Browser validation pending."
+      "notes": "Rooftop condenser mounting bases, fan grilles and hubs implemented; remaining mechanical detail and visual validation pending. Added condenser side ventilation slats and support rails; JavaScript parse and isolated geometry-call test passed. Browser validation pending. Added steel valve collars and dark caps to three basement mechanical service pipes per basement; full JavaScript parse and isolated equipment geometry test passed. Visual validation pending. Added two steel coupling collars per riser; syntax: passed. Visual validation pending. Added two steel support clamps with mounting tabs per Model 04 mechanical riser; syntax passed; visual validation pending. Added three steel junction collars per Model 04 mechanical pipe layer; full JavaScript parse and isolated junction geometry test passed. Visual validation pending. Model 04 condenser side ventilation slats now embed 5 mm into the casing instead of floating 5 mm away; 24 seating checks and full JavaScript syntax passed. Browser validation pending. Model 04 front condenser grille slats now embed 5 mm into casing rather than 12 mm, matching side slat seating; 21 isolated arithmetic checks passed; full JavaScript syntax passed; browser validation pending."
     },
     {
       "name": "Realistic material textures",
@@ -183,6 +183,11 @@
       "revision": "de515c18fbcdc8b2112edf5bc5768f23d5cdaf54",
       "percent": 60,
       "note": "Model 04 condenser side ventilation slats now embed 5 mm into the casing instead of floating 5 mm away; 24 seating checks and full JavaScript syntax passed. Browser validation pending."
+    },
+    {
+      "revision": "91f07a8f082542ca888114633b45f087c1f14c95",
+      "percent": 60,
+      "note": "Model 04 front condenser grille slats now embed 5 mm into casing rather than 12 mm, matching side slat seating; 21 isolated arithmetic checks passed; full JavaScript syntax passed; browser validation pending."
     }
   ]
 }
