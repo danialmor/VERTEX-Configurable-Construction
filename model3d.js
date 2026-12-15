@@ -271,7 +271,7 @@ function m4Pergola(x,y,z,w,d){
  for(let dx of [0,.14])for(let dz of [0,.14])tube([xx-.01+dx,y+.175,zz-.01+dz],[xx-.01+dx,y+.20,zz-.01+dz],.012,chrome,8);
  }
  for(let zz of [z+.18,z+d-.18])glow(x+.20,y+2.32,zz,w-.40,.025,.035,warm);
-box(x,y,z,w,.10,d,palette.wood,.45);for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20])box(xx,y+.10,zz,.12,2.4,.12,palette.wood,.35);for(let xx=x;xx<x+w;xx+=.25)box(xx,y+2.50,z,.12,.13,d,palette.wood,.35);for(let zz of [z,z+d-.13])box(x,y+2.37,zz,w,.13,.13,palette.wood,.35)}
+box(x,y,z,w,.10,d,palette.wood,.45);for(let xx of [x+.10,x+w-.20])for(let zz of [z+.10,z+d-.20])box(xx,y+.10,zz,.12,2.4,.12,palette.wood,.35);for(let i=0;i<Math.ceil(w/.25);i++){const offset=i*.25,slatWidth=Math.min(.12,w-offset);if(slatWidth>0)box(x+offset,y+2.50,z,slatWidth,.13,d,palette.wood,.35);}for(let zz of [z,z+d-.13])box(x,y+2.37,zz,w,.13,.13,palette.wood,.35)}
 function m4Site(p,exc){
  const low=-p.basements*H-.60,depth=-low;
  box(-2,low-1.10,-2,W+4,1.10,D+3.1,palette.soil,1);
