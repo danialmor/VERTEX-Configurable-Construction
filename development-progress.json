@@ -21,7 +21,8 @@
     },
     {
       "name": "Facade details",
-      "addressed": true
+      "addressed": true,
+      "notes": "Model 04 facade vertical stone joint strips now embed 2 mm into cladding instead of floating 2 mm away; outer projection unchanged. Full JavaScript syntax and four isolated seating checks passed. Browser validation pending; no package completion claimed."
     },
     {
       "name": "Electrical details",
@@ -251,6 +252,11 @@
       "revision": "fc9cfd4060e888a4ee71a7df4003dd22fba00548",
       "percent": 60,
       "note": "Model 04 rooftop condenser fan spokes lowered 15 mm to increase seating into grille while retaining visible relief, radius, material and mesh count. 96 isolated arithmetic checks passed; full JavaScript syntax and browser validation pending. No package completion claimed."
+    },
+    {
+      "revision": "9de747ef4efd50d8d362f7a1af9a7fc727d5bbe7",
+      "percent": 60,
+      "note": "Model 04 facade vertical stone joint strips now embed 2 mm into cladding instead of floating 2 mm away; outer projection unchanged. Full JavaScript syntax and four isolated seating checks passed. Browser validation pending; no package completion claimed."
     }
   ]
 }
