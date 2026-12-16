@@ -342,7 +342,7 @@ function m4FloorPart(t,p,xray){
   for(let dx of [.31,ww-.35])box(xx+dx,y+.52,zz-.025,.035,H-1.08,.22,m4dark,.15);
   }
 
-  for(const r of rooms.filter(r=>!xray||r.i<2)){const zz=f+.24+(r.i===0?.35:0),xx=r.x-.12,ww=r.w+.24;for(let yy of [y+.04,y+H-.52])box(xx,yy,zz,ww,.47,.23,m4stone,.55);for(let dx of [0,ww-.29])box(xx+dx,y+.50,zz,.29,H-1.03,.23,m4stone,.55);for(let j=1;j<4;j++)box(xx,y+j*H/4,zz+.234,.29,.012,.014,m4gray)}
+  for(const r of rooms.filter(r=>!xray||r.i<2)){const zz=f+.24+(r.i===0?.35:0),xx=r.x-.12,ww=r.w+.24;for(let yy of [y+.04,y+H-.52])box(xx,yy,zz,ww,.47,.23,m4stone,.55);for(let dx of [0,ww-.29])box(xx+dx,y+.50,zz,.29,H-1.03,.23,m4stone,.55);for(let j=1;j<4;j++)box(xx,y+j*H/4,zz+.228,.29,.012,.020,m4gray)}
   for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7)){box(r.x,top-.05,f+.02,r.w,.27,.76,m4stone,.55);box(r.x,y+.04,f-.10,.20,H-.32,.23,m4stone,.5)}
   for(let j=0;j<5;j++){let zz=z+.3+j*(d-.6)/5,dd=(d-.6)/5;box(x-.23,y+.02,zz,.20,H-.04,.24,m4stone,.5);for(let yy of [y+.02,y+H-.48])box(x-.23,yy,zz+.25,.20,.44,dd-.25,m4stone,.5)}
  }else if(!ground){for(const r of finished.filter(r=>r.i>=4&&r.i!==6&&r.i!==7))rail(r.x+.04,y+.22,f+.67,r.w-.08,m4dark)}else{box(x+w*.78,y+H-.57,f-.05,w*.20,.22,1.20,m4dark,.2);glow(x+w*.79,y+H-.61,f+.83,w*.18,.025,.07,warm)}return}
