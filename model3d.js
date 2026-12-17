@@ -300,7 +300,8 @@ function m4DetailedLiving(x,y,z,w,n,i){
  const colors=[[.76,.68,.57],[.88,.83,.74],[.60,.63,.61],[.72,.59,.47],[.83,.77,.68],[.57,.60,.66],[.78,.71,.64]];
  const c=colors[((n+i)%colors.length+colors.length)%colors.length],accent=tint(c,.83);
  box(x-.06,y-.008,z-.12,w+.12,.012,1.42,[.61,.53,.44],.35);
- for(let dx of [.09,w-.16])for(let dz of [.07,.57])box(x+dx,y,z+dz,.065,.125,.065,m4dark);
+ // Recess the sofa feet into the rug while preserving their upper seating.
+ for(let dx of [.09,w-.16])for(let dz of [.07,.57])box(x+dx,y-.002,z+dz,.065,.127,.065,m4dark);
  box(x,y+.12,z,w,.30,.70,c,.28);
  for(let j=0;j<3;j++){let a=(w-.32)/3;box(x+.16+j*a,y+.415,z+.055,a-.025,.125,.48,tint(c,1.06),.25);oval(x+.16+(j+.5)*a,y+.70,z+.57,a*.46,.22,.11,c,16,10,.22);}
  for(let dx of [.075,w-.075])oval(x+dx,y+.49,z+.35,.095,.15,.32,accent,16,10,.25);
