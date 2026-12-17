@@ -299,7 +299,7 @@ function m4SitePart(t,p){
 function m4DetailedLiving(x,y,z,w,n,i){
  const colors=[[.76,.68,.57],[.88,.83,.74],[.60,.63,.61],[.72,.59,.47],[.83,.77,.68],[.57,.60,.66],[.78,.71,.64]];
  const c=colors[((n+i)%colors.length+colors.length)%colors.length],accent=tint(c,.83);
- box(x-.06,y-.008,z-.12,w+.12,.012,1.42,[.61,.53,.44],.35);
+ box(x-.06,y-.008,z-.12,w+.12,.012,1.42,tint([.61,.53,.44],1+(((n+i)%5+5)%5-2)*.025),.35);
  // Recess the sofa feet into the rug while preserving their upper seating.
  for(let dx of [.09,w-.16])for(let dz of [.07,.57])box(x+dx,y-.002,z+dz,.065,.127,.065,m4dark);
  box(x,y+.12,z,w,.30,.70,c,.28);
