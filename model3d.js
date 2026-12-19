@@ -251,7 +251,7 @@ function m4Planter(x,y,z,w,d){
  for(let zz of [z,z+d-t])box(x,y,zz,w,.32,t,m4stone,.5);
  if(d>2*t)for(let xx of [x,x+w-t])box(xx,y,z+t,t,.32,d-2*t,m4stone,.5);
  // Close the planter underside with a recessed stone base, seated into the soil by 5 mm.
- box(x+t,y,z+t,w-2*t,.055,d-2*t,m4stone,.5);
+ box(x+t-.005*Math.min(1,t/.01),y+.002,z+t-.005*Math.min(1,t/.01),w-2*t+.01*Math.min(1,t/.01),.053,d-2*t+.01*Math.min(1,t/.01),m4stone,.5);
  // Seat the soil surface against the independently rendered planting layer.
  box(x+t,y+.05,z+t,w-2*t,.165,d-2*t,palette.soil,.8);
 }
