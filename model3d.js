@@ -251,7 +251,7 @@ function m4Planter(x,y,z,w,d){
  for(let zz of [z,z+d-t])box(x,y,zz,w,.32,t,m4stone,.5);
  if(d>2*t)for(let xx of [x,x+w-t])box(xx,y,z+t,t,.32,d-2*t,m4stone,.5);
  // Seat the soil surface against the independently rendered planting layer.
- box(x+t,y+.05,z+t,w-2*t,.16,d-2*t,palette.soil,.8);
+ box(x+t,y+.05,z+t,w-2*t,.165,d-2*t,palette.soil,.8);
 }
 function m4Planting(x,y,z,w,d,seed){
  let R=rand(seed);const t=Math.min(.10,w/3,d/3),iw=w-2*t,id=d-2*t;
