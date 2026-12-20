@@ -262,7 +262,7 @@ function m4Planting(x,y,z,w,d,seed){
  const count=Math.max(1,Math.floor((iw-2*rx)/.27)+1);
  for(let j=0;j<count;j++){
   const xx=x+w/2+(j-(count-1)/2)*.27,zz=z+d/2;
-  oval(xx,y+.11,zz,rx,.13,rz,tint(leaf,.8+R()*.65),7,4,.65);
+  oval(xx,y+.11,zz,rx,.13,rz,tint(leaf,.8+R()*.65),8,4,.65);
   if(R()>.70)oval(xx,y+.225,zz,Math.min(.06,rx),.055,Math.min(.06,rz),[.75,.39,.39],5,3);
  }
 }
