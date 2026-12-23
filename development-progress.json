@@ -871,6 +871,11 @@
       "revision": "6bd74f4cab4369946e249202ac541502ca2dc396",
       "percent": 60,
       "note": "Model 04 parking cabinet identification plate fastener axial length reduced from 11 to 6 mm, retaining 3 mm exposed projection and 3 mm plate embedment while eliminating nominal 3 mm door penetration and leaving 2 mm axial clearance to the door face. Six fasteners retain radius, segment count, material, component count and layer IDs. Full JavaScript function-body syntax parse and 120 nominal geometry assertions across four depth datums and six fasteners passed. Actual mesh/browser validation, reference comparison and release metadata synchronization pending; no package completion claimed."
+    },
+    {
+      "revision": "af9c248e4892751c5ad98dbce87ebb3255695562",
+      "percent": 60,
+      "note": "Model 04 parking cabinet grille backing depth reduced from 20 to 10 mm, reducing nominal cabinet embedment from 13 to 3 mm while retaining front plane and 3 mm axial overlap with raised lips. Nine backing meshes retain materials, counts and layer IDs. Full JavaScript function-body syntax parse and 48 nominal dimensional assertions passed. Actual mesh/browser validation, reference comparison and release metadata synchronization pending; no package completion claimed."
     }
   ]
 }
