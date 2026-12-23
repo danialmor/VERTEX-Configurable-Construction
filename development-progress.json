@@ -876,6 +876,11 @@
       "revision": "af9c248e4892751c5ad98dbce87ebb3255695562",
       "percent": 60,
       "note": "Model 04 parking cabinet grille backing depth reduced from 20 to 10 mm, reducing nominal cabinet embedment from 13 to 3 mm while retaining front plane and 3 mm axial overlap with raised lips. Nine backing meshes retain materials, counts and layer IDs. Full JavaScript function-body syntax parse and 48 nominal dimensional assertions passed. Actual mesh/browser validation, reference comparison and release metadata synchronization pending; no package completion claimed."
+    },
+    {
+      "revision": "38bbe5c06ea439d6440d3ee7c199194ad67ea544",
+      "percent": 60,
+      "note": "Model 04 parking cabinet identification plate depth reduced from 23 to 8 mm, door embedment from 18 to 3 mm; front plane, fastener seating (3 mm), 2 mm fastener-to-door clearance, materials and layer IDs retained. Full JavaScript function-body syntax parse and 20 nominal dimensional assertions passed. Actual mesh/browser validation, reference comparison and release metadata synchronization pending; no package completion claimed."
     }
   ]
 }
