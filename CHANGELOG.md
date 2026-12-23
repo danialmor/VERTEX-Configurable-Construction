@@ -1,3 +1,7 @@
+## 0.6.40 — iPad touch navigation
+
+- Added canvas-only one-finger orbit, two-finger pinch zoom and midpoint pan across Studio, standard WebGL and 2D fallback; preserve camera lock, mouse controls and project state. Gesture simulation and JavaScript syntax checked; actual iPad Safari rendering remains to be verified.
+
 ## 0.6.39 — Adaptive landscape foliage grid
 
 - Model 04 landscape foliage grid now uses adaptive planter-interior cell spacing and bounded foliage and flower radii. 1029 isolated containment checks passed; full JavaScript syntax, tree canopy and browser validation pending.

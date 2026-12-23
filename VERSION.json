@@ -1,7 +1,15 @@
 {
-  "version": "0.6.39",
-  "date": "2026-12-14",
+  "version": "0.6.40",
+  "date": "2026-12-23",
   "history": [
+    {
+      "version": "0.6.40",
+      "date": "2026-12-23",
+      "title": "iPad touch navigation",
+      "changes": [
+        "Added canvas-only one-finger orbit, two-finger pinch zoom and midpoint pan across Studio, standard WebGL and 2D fallback; preserve camera lock, mouse controls and project state. Gesture simulation and JavaScript syntax checked; actual iPad Safari rendering remains to be verified."
+      ]
+    },
     {
       "version": "0.6.39",
       "date": "2026-12-14",
