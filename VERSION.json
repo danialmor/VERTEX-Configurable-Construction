@@ -1,7 +1,16 @@
 {
-  "version": "0.6.40",
+  "version": "0.6.41",
   "date": "2026-12-23",
   "history": [
+    {
+      "version": "0.6.41",
+      "date": "2026-12-23",
+      "title": "Desktop layout and independent Model 04 completion",
+      "changes": [
+        "Removed desktop workspace maximum width, aligned side panels with viewport edges, and reserved fixed-height title/detail rows for the Next Activity button.",
+        "Added independent Model 04 activity checkboxes and timeline toggles; sequential completion, Undo, preview isolation and stable layer IDs are retained. JavaScript and isolated progress/geometry tests passed; visual desktop and iPad acceptance remain pending."
+      ]
+    },
     {
       "version": "0.6.40",
       "date": "2026-12-23",

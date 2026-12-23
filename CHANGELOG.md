@@ -1,3 +1,8 @@
+## 0.6.41 — Desktop layout and independent Model 04 completion
+
+- Removed desktop workspace maximum width, aligned side panels with viewport edges, and reserved fixed-height title/detail rows for the Next Activity button.
+- Added independent Model 04 activity checkboxes and timeline toggles; sequential completion, Undo, preview isolation and stable layer IDs are retained. JavaScript and isolated progress/geometry tests passed; visual desktop and iPad acceptance remain pending.
+
 ## 0.6.40 — iPad touch navigation
 
 - Added canvas-only one-finger orbit, two-finger pinch zoom and midpoint pan across Studio, standard WebGL and 2D fallback; preserve camera lock, mouse controls and project state. Gesture simulation and JavaScript syntax checked; actual iPad Safari rendering remains to be verified.
