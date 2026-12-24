@@ -1,7 +1,16 @@
 {
-  "version": "0.6.41",
-  "date": "2026-12-23",
+  "version": "0.6.42",
+  "date": "2026-12-24",
   "history": [
+    {
+      "version": "0.6.42",
+      "date": "2026-12-24",
+      "title": "Construction 09 adaptive identity",
+      "changes": [
+        "Apply the approved turquoise 09 VERTEX Construction mark to the dark workspace header, browser tabs and device shortcut. Keep the light variant available for future light surfaces; existing construction views, camera, activities and project data are unchanged.",
+        "Source diff, inline script syntax, SVG color, and release manifest consistency checked. Actual iPad Safari installed shortcut and model visual acceptance remain separate."
+      ]
+    },
     {
       "version": "0.6.41",
       "date": "2026-12-23",

@@ -1,3 +1,8 @@
+## 0.6.42 — Construction 09 adaptive identity
+
+- Apply the approved turquoise 09 VERTEX Construction mark to the dark workspace header, browser tabs and device shortcut. Keep the light variant available for future light surfaces; existing construction views, camera, activities and project data are unchanged.
+- Source diff, inline script syntax, SVG color, and release manifest consistency checked. Actual iPad Safari installed shortcut and model visual acceptance remain separate.
+
 ## 0.6.41 — Desktop layout and independent Model 04 completion
 
 - Removed desktop workspace maximum width, aligned side panels with viewport edges, and reserved fixed-height title/detail rows for the Next Activity button.
