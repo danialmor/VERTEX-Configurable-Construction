@@ -1,7 +1,7 @@
 name: 3D browser visual QA
 on:
   push:
-    branches: [main]
+    branches: [main, qa/model04-browser-acceptance-20261228]
     paths: ['index.html', 'model3d.js', 'studio3d.js', 'model-previews.js', 'vendor/**', '.github/workflows/visual-qa.yml']
   workflow_dispatch:
 permissions:
@@ -43,6 +43,8 @@ jobs:
               assert.ok(metrics.model>0,'Model viewport must remain visible');
             };
             await noPageScroll();
+            if(await page.locator('#rightToggle').getAttribute('aria-expanded')!=='true') await page.locator('#rightToggle').click();
+            await page.locator('#rightContent').waitFor({state:'visible'});
             await page.locator('#expandGroups').click();
             assert.ok(await page.locator('#tasks details').count()>1);
             assert.equal(await page.locator('#tasks details:not([open])').count(),0);
@@ -97,6 +99,9 @@ jobs:
             await page.screenshot({path:'visual-qa/finished-tablet.png',fullPage:true});
             assert.deepEqual(errors,[]);
             fs.writeFileSync('visual-qa/result.json',JSON.stringify({studio:info.studio,version:info.version,errors},null,2));
+          } catch(e) {
+            try{await page.screenshot({path:'visual-qa/failure.png',fullPage:true,timeout:30000})}catch{}
+            throw e;
           } finally {
             await browser.close();
           }
