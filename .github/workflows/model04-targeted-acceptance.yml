@@ -1,7 +1,8 @@
 name: Model 04 targeted browser acceptance
 on:
   push:
-    branches: [qa/model04-browser-acceptance-20261228]
+    branches: [main, qa/model04-browser-acceptance-20261228]
+    paths: ['index.html', 'model04-layers.js', 'model3d.js', 'studio3d.js', 'model-previews.js', 'vendor/**', '.github/workflows/model04-targeted-acceptance.yml']
   workflow_dispatch:
 permissions:
   contents: read
