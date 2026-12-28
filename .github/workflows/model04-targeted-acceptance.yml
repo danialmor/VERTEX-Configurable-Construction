@@ -1,0 +1,136 @@
+name: Model 04 targeted browser acceptance
+on:
+  push:
+    branches: [qa/model04-browser-acceptance-20261228]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.49.1
+      - run: npx playwright install --with-deps chromium
+      - name: Check real pane, stage geometry and X-ray restoration
+        run: |
+          mkdir -p model04-acceptance
+          python3 -m http.server 8765 > /tmp/vertex-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const out='model04-acceptance';
+          const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+          const page=await browser.newPage({viewport:{width:1366,height:900},deviceScaleFactor:1});
+          const errors=[], observations={};
+          page.on('pageerror', e=>errors.push(e.message));
+          const state=()=>page.evaluate(()=>window.VERTEXConstruction.getState());
+          const stats=()=>page.evaluate(()=>window.VERTEXStudio.stats());
+          const screenshot=async name=>page.screenshot({path:out+'/'+name+'.png',fullPage:true,timeout:30000});
+          const openPanel=async side=>{
+            const toggle=page.locator('#'+side+'Toggle');
+            if(await toggle.getAttribute('aria-expanded')!=='true') await toggle.click();
+            await page.locator('#'+side+'Content').waitFor({state:'visible'});
+            assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+          };
+          const m4=s=>s.layerIds.filter(id=>id.startsWith('m4:'));
+          const context=s=>s.layerIds.filter(id=>id.startsWith('context:'));
+          const waitActive=()=>page.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:45000});
+          try {
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+            await waitActive();
+            observations.initial={studio:await stats(),xray:await page.locator('#xray').isChecked()};
+            await openPanel('right');
+            await page.locator('#expandGroups').click();
+            assert.ok(await page.locator('#tasks details').count()>1);
+            assert.equal(await page.locator('#tasks details:not([open])').count(),0);
+            await page.locator('#collapseGroups').click();
+            assert.equal(await page.locator('#tasks details[open]').count(),0);
+            await screenshot('01-panel');
+            await page.evaluate(()=>window.VERTEXConstruction.setCompleted('p1',['excavation']));
+            await page.locator('#settingsOpen').click();
+            await page.locator('#modelLibrary input[value="layered"]').check();
+            await page.locator('#settingsApply').click();
+            const selected=await state();
+            assert.equal(selected.projects.find(p=>p.id===selected.active).modelProfile,'layered');
+            assert.ok(selected.projects[0].done.includes('excavation'),'Switching model retains prior completion');
+            const layers=await page.evaluate(()=>window.VERTEXConstruction.getLayers());
+            assert.equal(layers.length,416);
+            assert.deepEqual(await page.evaluate(()=>window.VERTEXConstruction.getVisibleLayers()),[]);
+            await openPanel('left');
+            // Existing ground is only visible with solid terrain/street settings,
+            // X-ray construction view, and no completed Model 04 excavation.
+            for(const flag of ['hideTerrain','soilXray','roadXray']){
+              await page.locator('[data-site-xray="'+flag+'"]').uncheck();
+            }
+            await page.locator('#xray').check();
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().layerIds.includes('m4:site:existing-ground'));
+            observations.existingGround=await stats();
+            assert.deepEqual(m4(observations.existingGround),['m4:site:existing-ground']);
+            assert.ok(context(observations.existingGround).includes('context:surroundings'));
+            await screenshot('02-existing-ground');
+            await page.locator('#next').click();
+            assert.deepEqual(await page.evaluate(()=>window.VERTEXConstruction.getVisibleLayers()),[layers[0].id]);
+            await page.waitForFunction(id=>window.VERTEXStudio.stats().layerIds.includes(id),layers[0].id);
+            observations.excavated=await stats();
+            assert.ok(!m4(observations.excavated).includes('m4:site:existing-ground'));
+            await screenshot('03-excavation');
+            await page.locator('#prev').click();
+            assert.deepEqual(await page.evaluate(()=>window.VERTEXConstruction.getVisibleLayers()),[]);
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().layerIds.includes('m4:site:existing-ground'));
+            const selectedIds=layers.filter(t=>['excavation','retention','foundation','structure'].includes(t.kind)).map(t=>t.id).concat('m4:masonry:L1:external-walls');
+            await page.evaluate(ids=>window.VERTEXConstruction.setCompleted('p1',ids),selectedIds);
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().layerIds.includes('m4:masonry:L1:external-walls'));
+            observations.partial=await stats();
+            assert.ok(!observations.partial.layerIds.includes('m4:masonry:L2:external-walls'));
+            await screenshot('04-partial');
+            const before=await state();
+            await page.locator('#xray').uncheck();
+            await page.locator('#finishedPreview').click();
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().layerIds.includes('m4:roof:vegetation'));
+            observations.ordinary=await stats();
+            assert.ok(observations.ordinary.layerIds.includes('m4:masonry:L1:external-walls'));
+            assert.ok(!observations.ordinary.layerIds.some(id=>id.includes(':B1:')));
+            assert.deepEqual(await state(),before);
+            await screenshot('05-ordinary');
+            await page.locator('#xray').check();
+            await page.waitForFunction(()=>window.VERTEXStudio.stats().layerIds.some(id=>id.includes(':B1:')));
+            observations.xray=await stats();
+            assert.ok(observations.xray.layerIds.includes('m4:masonry:L1:external-walls'));
+            assert.deepEqual(await state(),before);
+            await screenshot('06-xray');
+            await page.locator('#xray').uncheck();
+            await page.waitForFunction(()=>!window.VERTEXStudio.stats().layerIds.some(id=>id.includes(':B1:')));
+            observations.restored=await stats();
+            assert.deepEqual(observations.restored.layerIds,observations.ordinary.layerIds);
+            assert.deepEqual(await state(),before);
+            await screenshot('07-ordinary-restored');
+            await page.locator('#finishedPreview').click();
+            assert.deepEqual(await state(),before);
+            await page.setViewportSize({width:1180,height:820});
+            await openPanel('right');
+            await page.locator('#expandGroups').click();
+            assert.equal(await page.locator('#tasks details:not([open])').count(),0);
+            await screenshot('08-tablet-layout');
+            assert.deepEqual(errors,[]);
+          } catch(e) {
+            observations.failure={message:String(e),stack:e.stack};
+            try{await screenshot('failure')}catch(screenshotError){observations.screenshotFailure=String(screenshotError)}
+            throw e;
+          } finally {
+            try{observations.last=await stats()}catch{}
+            fs.writeFileSync(out+'/result.json',JSON.stringify({observations,errors},null,2));
+            await browser.close();
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model04-acceptance
+          path: model04-acceptance/
+          if-no-files-found: warn
