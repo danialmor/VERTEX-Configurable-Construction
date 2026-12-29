@@ -1,7 +1,16 @@
 {
-  "version": "0.6.43",
-  "date": "2026-12-29",
+  "version": "0.6.44",
+  "date": "2026-12-30",
   "history": [
+    {
+      "version": "0.6.44",
+      "date": "2026-12-30",
+      "title": "V-Theme for Construction 09",
+      "changes": [
+        "Choose a light or dark palette from Themes in the header. VERTEX original restores the native simulator style for that mode.",
+        "The workspace shares browser palette preferences with VERTEX. Model materials and project storage are unchanged."
+      ]
+    },
     {
       "version": "0.6.43",
       "date": "2026-12-29",

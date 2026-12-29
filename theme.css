@@ -1,0 +1,18 @@
+/* Only the UI follows V-Theme. Preserve the renderer and material key. */
+html[data-vxt] body{
+ --bg:var(--t-bg);--panel:var(--t-surface);--line:var(--t-line-strong);
+ --muted:var(--t-soft);--text:var(--t-ink);--gold:var(--t-accent-ink);--cyan:var(--t-accent-ink);
+ font-family:var(--f-text);background:var(--bg);color:var(--text)
+}
+html[data-vxt] :is(#aboutDialog,#settingsDialog){--panel:var(--t-surface);--text:var(--t-ink);--line:var(--t-line-strong);--muted:var(--t-soft)}
+html[data-vxt] body :is(button:not(.task),input,select,.model-option,.nextbox,.release-notice,.activity-group>summary,.bar){background:var(--t-surface2);border-color:var(--t-line-strong)}
+html[data-vxt] body button.primary{background:var(--t-accent);color:var(--t-on-accent);border-color:transparent}
+html[data-vxt] :is(.task.next,.model-option:has(input:checked),.activity-group.current>summary,.version-indicator,.header-model03,.model03-open,#modelToolsToggle,#themeOpen){background:var(--t-accent-soft);color:var(--t-accent-ink);border-color:var(--t-accent-mid)}
+html[data-vxt] .task{border-color:var(--t-line)}
+html[data-vxt] :is(.activity-group.finished>summary,.task.done .status,.task.manual-check.done,.timeline .done){color:var(--t-ok)}
+html[data-vxt] :is(.toast,.preview-only){color:var(--t-accent-ink)}
+html[data-vxt] .view{--panel:#111a28;--text:#e9f1fb;--muted:#91a4ba;color:var(--text)}
+html[data-vxt] .view button{background:#182537;color:#e9f1fb}
+#themeOpen{min-height:38px;display:inline-flex;align-items:center;gap:7px}
+#themeOpen:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--t-accent,var(--gold));box-shadow:inset 0 0 0 1px #80808044}
+@media(max-width:540px){#themeOpen{min-height:44px;padding:5px 8px}#themeOpen:before{display:none}}

@@ -1,3 +1,8 @@
+## 0.6.44 — V-Theme for Construction 09
+
+- Choose a light or dark palette from Themes in the header. VERTEX original restores the native simulator style for that mode.
+- The workspace shares browser palette preferences with VERTEX. Model materials and project storage are unchanged.
+
 ## 0.6.43 — Model tools panel
 
 - Open Model tools to access the three model links, settings, about, and local project import and export. The dashboard tools view starts expanded.
