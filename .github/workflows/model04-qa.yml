@@ -1,7 +1,7 @@
 name: Model 04 layered construction QA
 on:
   push:
-    branches: [main, qa/model04-browser-acceptance-20261228]
+    branches: [main, 'qa/model04-*']
     paths: ['model04-layers.js','model3d.js','studio3d.js','model-previews.js','index.html','.github/workflows/model04-qa.yml']
   workflow_dispatch:
 permissions:
@@ -35,7 +35,11 @@ jobs:
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
             await page.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:45000});
             await page.evaluate(()=>window.VERTEXConstruction.setCompleted('p1',['excavation']));
+            if(await page.locator('#modelToolsToggle').getAttribute('aria-expanded')==='false') await page.locator('#modelToolsToggle').click();
+            await page.locator('#modelTools').waitFor({state:'visible'});
+            assert.equal(await page.locator('#modelToolsToggle').getAttribute('aria-expanded'),'true');
             await page.locator('#settingsOpen').click();
+            await page.locator('#settingsDialog').waitFor({state:'visible'});
             await page.locator('#modelLibrary input[value="layered"]').check();
             await page.locator('#settingsApply').click();
             if(await page.locator('#leftToggle').getAttribute('aria-expanded')!=='true') await page.locator('#leftToggle').click();
