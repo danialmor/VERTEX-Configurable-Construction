@@ -1,3 +1,8 @@
+## 0.6.43 — Model tools panel
+
+- Open Model tools to access the three model links, settings, about, and local project import and export. The dashboard tools view starts expanded.
+- Existing local project storage and simulator controls are unchanged. Device and renderer checks remain separate.
+
 ## 0.6.42 — Construction 09 adaptive identity
 
 - Apply the approved turquoise 09 VERTEX Construction mark to the dark workspace header, browser tabs and device shortcut. Keep the light variant available for future light surfaces; existing construction views, camera, activities and project data are unchanged.

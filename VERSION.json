@@ -1,7 +1,16 @@
 {
-  "version": "0.6.42",
-  "date": "2026-12-24",
+  "version": "0.6.43",
+  "date": "2026-12-29",
   "history": [
+    {
+      "version": "0.6.43",
+      "date": "2026-12-29",
+      "title": "Model tools panel",
+      "changes": [
+        "Open Model tools to access the three model links, settings, about, and local project import and export. The dashboard tools view starts expanded.",
+        "Existing local project storage and simulator controls are unchanged. Device and renderer checks remain separate."
+      ]
+    },
     {
       "version": "0.6.42",
       "date": "2026-12-24",
