@@ -1,7 +1,7 @@
 name: Model 04 targeted browser acceptance
 on:
   push:
-    branches: [main, qa/model04-browser-acceptance-20261228]
+    branches: [main, 'qa/model04-*']
     paths: ['index.html', 'model04-layers.js', 'model3d.js', 'studio3d.js', 'model-previews.js', 'vendor/**', '.github/workflows/model04-targeted-acceptance.yml']
   workflow_dispatch:
 permissions:
@@ -44,6 +44,8 @@ jobs:
           const waitActive=()=>page.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:45000});
           try {
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+            assert.equal(await page.locator('#modelToolsToggle').getAttribute('aria-expanded'),'false');
+            assert.equal(await page.locator('#modelTools').isVisible(),false);
             await waitActive();
             observations.initial={studio:await stats(),xray:await page.locator('#xray').isChecked()};
             await openPanel('right');
@@ -54,7 +56,11 @@ jobs:
             assert.equal(await page.locator('#tasks details[open]').count(),0);
             await screenshot('01-panel');
             await page.evaluate(()=>window.VERTEXConstruction.setCompleted('p1',['excavation']));
+            if(await page.locator('#modelToolsToggle').getAttribute('aria-expanded')==='false') await page.locator('#modelToolsToggle').click();
+            await page.locator('#modelTools').waitFor({state:'visible'});
+            assert.equal(await page.locator('#modelToolsToggle').getAttribute('aria-expanded'),'true');
             await page.locator('#settingsOpen').click();
+            await page.locator('#settingsDialog').waitFor({state:'visible'});
             await page.locator('#modelLibrary input[value="layered"]').check();
             await page.locator('#settingsApply').click();
             const selected=await state();
@@ -118,6 +124,25 @@ jobs:
             await page.locator('#expandGroups').click();
             assert.equal(await page.locator('#tasks details:not([open])').count(),0);
             await screenshot('08-tablet-layout');
+            // Separate fresh browser context for the embedded tools entry point.
+            const embedded=await browser.newPage({viewport:{width:1180,height:820},deviceScaleFactor:1});
+            embedded.on('pageerror', e=>errors.push(e.message));
+            try {
+              await embedded.goto('http://127.0.0.1:8765/?tools=1',{waitUntil:'networkidle'});
+              assert.equal(await embedded.locator('#modelToolsToggle').getAttribute('aria-expanded'),'true');
+              await embedded.locator('#modelTools').waitFor({state:'visible'});
+              assert.equal(await embedded.locator('#modelTools a, #modelTools button').count(),7);
+              for(const control of await embedded.locator('#modelTools a, #modelTools button').all()) assert.equal(await control.isVisible(),true);
+              await embedded.waitForFunction(()=>window.VERTEXStudio?.stats().active===true,{},{timeout:45000});
+              await embedded.screenshot({path:out+'/09-embedded-tools.png',fullPage:true,timeout:30000});
+              await embedded.locator('#settingsOpen').click();
+              await embedded.locator('#settingsDialog').waitFor({state:'visible'});
+              observations.embedded={toolsExpanded:true,actions:7,studioActive:true,settingsVisible:true};
+              await embedded.screenshot({path:out+'/10-embedded-settings.png',fullPage:true,timeout:30000});
+            } catch(e) {
+              try{await embedded.screenshot({path:out+'/embedded-failure.png',fullPage:true,timeout:30000})}catch{}
+              throw e;
+            } finally {await embedded.close()}
             assert.deepEqual(errors,[]);
           } catch(e) {
             observations.failure={message:String(e),stack:e.stack};
