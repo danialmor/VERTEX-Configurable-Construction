@@ -1,7 +1,16 @@
 {
-  "version": "0.6.45",
+  "version": "0.6.46",
   "date": "2026-12-30",
   "history": [
+    {
+      "version": "0.6.46",
+      "date": "2026-12-30",
+      "title": "MSP-BI structural activity list by level",
+      "changes": [
+        "Open structural schedule rows from the level strip. Focus the highest level with recorded work even if earlier packages are missing.",
+        "Keep partial progress separate from completed components. Browser and renderer checks pending."
+      ]
+    },
     {
       "version": "0.6.45",
       "date": "2026-12-30",

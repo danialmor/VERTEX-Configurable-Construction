@@ -1,3 +1,8 @@
+## 0.6.46 — MSP-BI structural activity list by level
+
+- Open structural schedule rows from the level strip. Focus the highest level with recorded work even if earlier packages are missing.
+- Keep partial progress separate from completed components. Browser and renderer checks pending.
+
 ## 0.6.45 — Dashboard model and workspace spacing
 
 - Align side panels with the header and keep consistent outer spacing.
