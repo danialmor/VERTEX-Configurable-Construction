@@ -1,3 +1,9 @@
+## 0.6.45 — Dashboard model and workspace spacing
+
+- Align side panels with the header and keep consistent outer spacing.
+- Allow MSP-BI to supply a read-only Model 04 projection and dashboard colours. Standalone project storage stays separate.
+- Browser and renderer verification pending at build time.
+
 ## 0.6.44 — V-Theme for Construction 09
 
 - Choose a light or dark palette from Themes in the header. VERTEX original restores the native simulator style for that mode.

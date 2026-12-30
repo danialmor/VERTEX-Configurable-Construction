@@ -16,3 +16,20 @@ html[data-vxt] .view button{background:#182537;color:#e9f1fb}
 #themeOpen{min-height:38px;display:inline-flex;align-items:center;gap:7px}
 #themeOpen:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--t-accent,var(--gold));box-shadow:inset 0 0 0 1px #80808044}
 @media(max-width:540px){#themeOpen{min-height:44px;padding:5px 8px}#themeOpen:before{display:none}}
+
+/* The dashboard supplies these tokens at runtime. Only the simulator owns the canvas. */
+html.msp-model body{background:transparent!important;color:var(--text);font-family:var(--host-font,system-ui)}
+.msp-model:not(.model-ready) #dashboardLayout{visibility:hidden}
+.msp-model body>header,.msp-model :is(#modelTools,#releaseNotice,#prev,#next,#reset,#reset+p,#add,#apply,#modelSettings,#complete,#manualActivityNote,#codeHelp,#recordsPanel,#ref,#project),.msp-model #leftContent>label:first-child,.msp-model .nextbox{display:none!important}
+.msp-model #dashboardLayout{padding:0;gap:8px;--records-width:0px;grid-template-columns:var(--left-width) minmax(0,1fr) var(--right-width)}
+.msp-model #dashboardLayout>.rightpanel{grid-column:3}
+.msp-model body :is(.panel,.side-head,.scene,.toolbar,.timeline,.activity-group,.view,.legend){background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important}
+.msp-model body .panel{border-radius:var(--host-radius,18px)}
+.msp-model body :is(button,input,select,.activity-group>summary,.bar,.task){background:var(--host-control)!important;border-color:var(--line)!important;color:var(--text)!important;font-family:inherit;border-radius:10px}
+.msp-model body :is(button:hover,button[aria-pressed=true],.task.done,.timeline .done){background:var(--host-active)!important;color:var(--host-on)!important}
+.msp-model body :is(small,.note,.muted,.scene-title){color:var(--muted)!important}
+.msp-model body .scene-title{background:var(--host-control);border-radius:12px;padding:7px 10px;text-shadow:none}
+.msp-model body #sceneTitle{color:var(--text)}
+.msp-model body .timeline button:disabled{opacity:.8}
+.msp-model body .view{--text:var(--host-ink);--muted:var(--host-muted);--panel:var(--host-panel)}
+@media(max-width:900px){.msp-model #dashboardLayout{grid-template-columns:40px minmax(0,1fr) 40px;gap:5px}}
