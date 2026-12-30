@@ -937,6 +937,11 @@
       "revision": "d7edcbd9f2d384c1c31cd9d49286238cf5004839",
       "percent": 60,
       "note": "Model 04 basement cabinet grille trim extends 2 mm downward within backing, increasing vertical overlap from 4 to 6 mm while preserving upper edge, footprint, material, component count and layer IDs. Full JavaScript function-body syntax parse and 72 isolated dimensional assertions passed across six datums and three slots. Actual mesh/browser validation and release metadata synchronization pending; no package completion claimed."
+    },
+    {
+      "revision": "c60ba3f56d0f54e79079e019134cd6734071ebf6",
+      "percent": 60,
+      "note": "Model 04 rooftop condenser side grille horizontal rails extended from 870 to 874 mm, centered with 2 mm nominal overlap at each vertical rail. Outer perimeter, materials, component count and layer IDs unchanged. Full JavaScript function-body syntax parse and six nominal corner overlap assertions passed. Actual mesh/browser validation and release metadata synchronization pending; no package completion claimed."
     }
   ]
 }
